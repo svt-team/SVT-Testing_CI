@@ -1,0 +1,76 @@
+# SVT-AV1 and SVT-AV2 stability tests on the supermicro self-hosted runners (and jimmy for the AV1 Mac jobs).
+# Started by hand only: Actions -> Stability tests -> Run workflow, with a run code:
+#   first character:  0 = nightly, 1 = weekend, Q = quick check
+#   last two:         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both (SVT-AV1 first, then SVT-AV2)
+name: Stability tests
+run-name: ${{ inputs.code }} (AV1 ${{ inputs.av1_pr != '' && format('PR {0}', inputs.av1_pr) || inputs.av1_ref }}, AV2 ${{ inputs.av2_ref }})
+
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: run code (0 nightly, 1 weekend, Q quick check; A1 SVT-AV1, A2 SVT-AV2, A0 both)
+        type: choice
+        options: [0A0, 0A1, 0A2, 1A0, 1A1, 1A2, QA0, QA1, QA2]
+        default: 0A0
+      av1_ref:
+        description: AOMediaCodec/SVT-AV1 branch, tag or commit
+        default: main
+      av1_pr:
+        description: AOMediaCodec/SVT-AV1 pull request number instead of av1_ref (nightly/weekend only)
+        default: ''
+      av2_ref:
+        description: AOMediaCodec/SVT-AV2 branch, tag or commit
+        default: master
+      mac:
+        description: also run the SVT-AV1 Mac jobs (jimmy, R2R-Macos1)
+        type: boolean
+        default: true
+      quick_machine:
+        description: machine of the quick check (Ubuntu10-14 = supermicro1-5)
+        type: choice
+        options: [Ubuntu11, Ubuntu12, Ubuntu14, Ubuntu10, Ubuntu13]
+        default: Ubuntu11
+
+permissions:
+  contents: read
+
+# one run at a time: the SVT-AV1 Cleanup deletes the bitstreams of every run on the machine
+concurrency:
+  group: svt-stability
+  cancel-in-progress: false
+
+jobs:
+  av1-nightly:
+    if: ${{ inputs.code == '0A0' || inputs.code == '0A1' }}
+    uses: ./.github/workflows/av1-nightly.yml
+    with:
+      ref: ${{ inputs.av1_ref }}
+      pr: ${{ inputs.av1_pr }}
+      mac: ${{ inputs.mac }}
+
+  av1-weekend:
+    if: ${{ inputs.code == '1A0' || inputs.code == '1A1' }}
+    uses: ./.github/workflows/av1-weekend.yml
+    with:
+      ref: ${{ inputs.av1_ref }}
+      pr: ${{ inputs.av1_pr }}
+      mac: ${{ inputs.mac }}
+
+  av1-quick:
+    if: ${{ inputs.code == 'QA0' || inputs.code == 'QA1' }}
+    uses: ./.github/workflows/av1-quick-check.yml
+    with:
+      machine: ${{ inputs.quick_machine }}
+      mac: ${{ inputs.mac }}
+      ref: ${{ inputs.av1_ref }}
+
+  # after SVT-AV1 (pass or fail) when both run, so the two never share the machines
+  av2:
+    needs: [av1-nightly, av1-weekend, av1-quick]
+    if: ${{ !cancelled() && endsWith(inputs.code, 'A0') || !cancelled() && endsWith(inputs.code, 'A2') }}
+    uses: ./.github/workflows/av2.yml
+    with:
+      run: ${{ startsWith(inputs.code, '0') && 'nightly' || startsWith(inputs.code, '1') && 'weekend' || 'validate' }}
+      ref: ${{ inputs.av2_ref }}
+      machines: ${{ startsWith(inputs.code, 'Q') && format('["{0}"]', inputs.quick_machine) || '["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]' }}

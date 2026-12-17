@@ -1,0 +1,341 @@
+{
+ "c480": {
+  "file": "c480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "Sarnoff 852x480 8-bit natural"
+ },
+ "c480r": {
+  "file": "c480r.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "RAND 852x480 8-bit (high-detail synthetic)"
+ },
+ "c360": {
+  "file": "c360.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "station2 640x360 8-bit natural"
+ },
+ "c240": {
+  "file": "c240.y4m",
+  "w": 426,
+  "h": 240,
+  "args": [],
+  "desc": "mozzoom 426x240 8-bit (zoom motion)"
+ },
+ "c720": {
+  "file": "c720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "LiveMusic UGC 1280x720 8-bit"
+ },
+ "c1080": {
+  "file": "c1080.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "Netflix BoxingPractice 1920x1080 8-bit"
+ },
+ "c478_10": {
+  "file": "c478_10.y4m",
+  "w": 854,
+  "h": 478,
+  "args": [],
+  "desc": "BalloonFestival 854x478 10-bit (odd height)"
+ },
+ "c360_10": {
+  "file": "c360_10.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "red_kayak 640x360 10-bit natural"
+ },
+ "c720_10": {
+  "file": "c720_10.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "LiveMusic 1280x720 converted to 10-bit"
+ },
+ "c1080_10": {
+  "file": "c1080_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "Netflix Boat 1920x1080 10-bit"
+ },
+ "sc1080": {
+  "file": "sc1080.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "Slides1 1920x1080 8-bit screen content"
+ },
+ "sc1080b": {
+  "file": "sc1080b.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "MobileDeviceScreenSharing 1920x1080 8-bit screen content"
+ },
+ "sc720_10": {
+  "file": "sc720_10.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "Spreadsheet 1280x720 converted to 10-bit screen content"
+ },
+ "vert360": {
+  "file": "vert360.y4m",
+  "w": 202,
+  "h": 360,
+  "args": [],
+  "desc": "VerticalVideo 202x360 (portrait, odd width/2)"
+ },
+ "vert1080": {
+  "file": "vert1080.y4m",
+  "w": 1080,
+  "h": 1920,
+  "args": [],
+  "desc": "Vertical Frog 1080x1920 (portrait)"
+ },
+ "t128x64": {
+  "file": "t128x64.y4m",
+  "w": 128,
+  "h": 64,
+  "args": [],
+  "desc": "128x64 tiny"
+ },
+ "t64x128": {
+  "file": "t64x128.y4m",
+  "w": 64,
+  "h": 128,
+  "args": [],
+  "desc": "64x128 tiny"
+ },
+ "o177x145": {
+  "file": "o177x145.y4m",
+  "w": 177,
+  "h": 145,
+  "args": [],
+  "desc": "177x145 odd size (crop of c480)"
+ },
+ "o66x34": {
+  "file": "o66x34.y4m",
+  "w": 66,
+  "h": 34,
+  "args": [],
+  "desc": "66x34 odd size"
+ },
+ "t16x16": {
+  "file": "t16x16.y4m",
+  "w": 16,
+  "h": 16,
+  "args": [],
+  "desc": "16x16"
+ },
+ "t8x8": {
+  "file": "t8x8.y4m",
+  "w": 8,
+  "h": 8,
+  "args": [],
+  "desc": "8x8"
+ },
+ "t2x2": {
+  "file": "t2x2.y4m",
+  "w": 2,
+  "h": 2,
+  "args": [],
+  "desc": "2x2"
+ },
+ "t1x1": {
+  "file": "t1x1.y4m",
+  "w": 1,
+  "h": 1,
+  "args": [],
+  "desc": "1x1 (4:2:0 with odd size)"
+ },
+ "black480": {
+  "file": "black480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "flat black 852x480"
+ },
+ "noise480": {
+  "file": "noise480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "random noise 852x480"
+ },
+ "scene480": {
+  "file": "scene480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "15 frames Sarnoff + 15 frames RAND (hard scene cut)"
+ },
+ "corrupt480": {
+  "file": "corrupt480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "corrupted_source 852x480 from the AV1 junk test"
+ },
+ "still360": {
+  "file": "still360.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "BlueSky 360p (still image tests, 1 frame used)"
+ },
+ "c480_422": {
+  "file": "c480_422.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "c480 as 4:2:2 8-bit"
+ },
+ "c480_444": {
+  "file": "c480_444.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "c480 as 4:4:4 8-bit"
+ },
+ "c480_422_10": {
+  "file": "c480_422_10.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "c480 as 4:2:2 10-bit"
+ },
+ "c480_444_10": {
+  "file": "c480_444_10.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "c480 as 4:4:4 10-bit"
+ },
+ "c720_422": {
+  "file": "c720_422.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "c720 as 4:2:2 8-bit"
+ },
+ "c720_444_10": {
+  "file": "c720_444_10.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "c720 as 4:4:4 10-bit"
+ },
+ "sc1080_444": {
+  "file": "sc1080_444.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "Slides1 as 4:4:4 8-bit (screen content)"
+ },
+ "mv2_480": {
+  "file": "mv2_480.y4m",
+  "w": 832,
+  "h": 480,
+  "args": [],
+  "desc": "2 views interleaved (c480 crops, 16 px apart)"
+ },
+ "mv3_480": {
+  "file": "mv3_480.y4m",
+  "w": 832,
+  "h": 480,
+  "args": [],
+  "desc": "3 views interleaved"
+ },
+ "mv4_480": {
+  "file": "mv4_480.y4m",
+  "w": 832,
+  "h": 480,
+  "args": [],
+  "desc": "4 views interleaved"
+ },
+ "mv2_478_10": {
+  "file": "mv2_478_10.y4m",
+  "w": 832,
+  "h": 478,
+  "args": [],
+  "desc": "2 views interleaved, 10-bit (c478_10 crops)"
+ },
+ "mv2_720": {
+  "file": "mv2_720.y4m",
+  "w": 1248,
+  "h": 720,
+  "args": [],
+  "desc": "2 views interleaved (c720 crops)"
+ },
+ "c480_yuv": {
+  "file": "c480.yuv",
+  "w": 852,
+  "h": 480,
+  "args": [
+   "-w",
+   "852",
+   "-h",
+   "480",
+   "--fps-num",
+   "25",
+   "--fps-denom",
+   "1"
+  ],
+  "desc": "c480 as raw .yuv"
+ },
+ "c478_10_yuv": {
+  "file": "c478_10.yuv",
+  "w": 854,
+  "h": 478,
+  "args": [
+   "-w",
+   "854",
+   "-h",
+   "478",
+   "--fps-num",
+   "24",
+   "--fps-denom",
+   "1",
+   "--input-depth",
+   "10"
+  ],
+  "desc": "c478_10 as raw .yuv"
+ },
+ "c480_422_yuv": {
+  "file": "c480_422.yuv",
+  "w": 852,
+  "h": 480,
+  "args": [
+   "-w",
+   "852",
+   "-h",
+   "480",
+   "--fps-num",
+   "25",
+   "--fps-denom",
+   "1",
+   "--color-format",
+   "422"
+  ],
+  "desc": "c480 4:2:2 raw .yuv"
+ },
+ "c480_tail15": {
+  "file": "c480_tail15.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "frames 15-29 of c480 (reference for --skip 15)"
+ }
+}

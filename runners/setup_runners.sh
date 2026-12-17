@@ -1,0 +1,53 @@
+#!/bin/bash
+# Installs, or moves to this repo, the 4 GitHub Actions self-hosted runners of one supermicro (4 copies = 4 jobs at
+# once). They run as gitlab-runner, so the jobs keep their access to /home/CI_Script, the clip library and
+# /dev/shm/bitstreams. A runner copy that is registered to another repo (Mo-Amine93/SVT-AV1-nightly-weekend) is
+# stopped, unregistered locally and registered here; its folder and runner version are kept.
+#
+#   sudo bash setup_runners.sh            # label from the host name: supermicro1-5 = Ubuntu10-14
+#
+# It asks for the registration token: repo Settings -> Actions -> Runners -> New self-hosted runner (the token after
+# --token on that page; it works for 1 hour and for all the machines).
+set -euo pipefail
+
+REPO_URL=https://github.com/svt-team/SVT-Testing_CI
+VER=2.338.2
+SHA256=baebf204307bac6193480852732f0aba2ae97b6c5597c244f4d5558390147c40   # from the v2.338.2 release notes
+RUNNER_USER=gitlab-runner
+BASE=/home/gitlab-runner
+TGZ=$BASE/actions-runner-linux-x64-$VER.tar.gz
+
+[ "$(id -u)" = 0 ] || { echo "run it with sudo"; exit 1; }
+H=$(hostname)
+case "$H" in supermicro[1-5]) LABEL=Ubuntu$((9 + ${H#supermicro})) ;; *) LABEL=${1:?"usage: sudo bash $0 [Ubuntu10..14]"} ;; esac
+echo "$H -> label $LABEL, repo $REPO_URL"
+
+read -rsp "Registration token: " TOKEN; echo
+
+for i in 1 2 3 4; do
+    D=$BASE/actions-runner-$i
+    if [ -f "$D/.runner" ]; then
+        if grep -q "\"gitHubUrl\": \"$REPO_URL\"" "$D/.runner"; then echo "$D is already registered here, skipping"; continue; fi
+        echo "$D: moving from $(grep -o '"gitHubUrl": "[^"]*' "$D/.runner" | cut -d'"' -f4)"
+        cd "$D"
+        ./svc.sh stop || true
+        ./svc.sh uninstall || true
+        rm -f .runner .credentials .credentials_rsaparams .service
+    else
+        if [ ! -f "$TGZ" ]; then
+            sudo -u $RUNNER_USER curl -fsSL -o "$TGZ" \
+                "https://github.com/actions/runner/releases/download/v$VER/actions-runner-linux-x64-$VER.tar.gz"
+            echo "$SHA256  $TGZ" | sha256sum -c -
+        fi
+        sudo -u $RUNNER_USER mkdir -p "$D"
+        sudo -u $RUNNER_USER tar xzf "$TGZ" -C "$D"
+        [ "$i" = 1 ] && "$D/bin/installdependencies.sh"
+    fi
+    cd "$D"
+    sudo -u $RUNNER_USER ./config.sh --unattended --url "$REPO_URL" --token "$TOKEN" \
+        --name "$H-$i" --labels "$LABEL" --work _work --replace
+    ./svc.sh install $RUNNER_USER
+    ./svc.sh start
+done
+
+echo "Done. Check: repo Settings -> Actions -> Runners should list $H-1..4 as Idle with label $LABEL."
