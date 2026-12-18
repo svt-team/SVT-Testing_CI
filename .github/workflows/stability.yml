@@ -1,36 +1,51 @@
 # SVT-AV1 and SVT-AV2 stability tests on the supermicro self-hosted runners (and jimmy for the AV1 Mac jobs).
-# Started by hand only: Actions -> Stability tests -> Run workflow, with a run code:
-#   first character:  0 = nightly, 1 = weekend, Q = quick check
-#   last two:         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both (SVT-AV1 first, then SVT-AV2)
+#
+# Start:  Actions -> Stability tests -> Run workflow. Pick the run, the SVT-AV1 / SVT-AV2 branch, tag or commit,
+#         then "Run workflow". The run codes: 0 = nightly, 1 = weekend, Q = quick check;
+#         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both (SVT-AV1 first, then SVT-AV2).
+# Stop:   open the run, "Cancel workflow" (top right). The runners kill the jobs' processes on the machines.
+#
+# The first job ("What this run tests") turns each branch into its commit, so every job of the run tests the same
+# commit even if the branch moves during a 16-46 h run, and writes the run's header (commits, machines).
 name: Stability tests
-run-name: ${{ inputs.code }} (AV1 ${{ inputs.av1_pr != '' && format('PR {0}', inputs.av1_pr) || inputs.av1_ref }}, AV2 ${{ inputs.av2_ref }})
+run-name: >-
+  ${{ inputs.run }}${{ contains(inputs.run, 'SVT-AV1') && format(' · AV1 {0}', inputs.av1_pr != '' && format('PR #{0}', inputs.av1_pr) || inputs.av1_ref) || '' }}${{ contains(inputs.run, 'SVT-AV2') && format(' · AV2 {0}', inputs.av2_ref) || '' }}
 
 on:
   workflow_dispatch:
     inputs:
-      code:
-        description: run code (0 nightly, 1 weekend, Q quick check; A1 SVT-AV1, A2 SVT-AV2, A0 both)
+      run:
+        description: Run
         type: choice
-        options: [0A0, 0A1, 0A2, 1A0, 1A1, 1A2, QA0, QA1, QA2]
-        default: 0A0
+        options:
+          - '0A0 nightly: SVT-AV1 + SVT-AV2'
+          - '0A1 nightly: SVT-AV1'
+          - '0A2 nightly: SVT-AV2'
+          - '1A0 weekend: SVT-AV1 + SVT-AV2'
+          - '1A1 weekend: SVT-AV1'
+          - '1A2 weekend: SVT-AV2'
+          - 'QA0 quick check: SVT-AV1 + SVT-AV2'
+          - 'QA1 quick check: SVT-AV1'
+          - 'QA2 quick check: SVT-AV2'
+        default: '0A0 nightly: SVT-AV1 + SVT-AV2'
       av1_ref:
-        description: AOMediaCodec/SVT-AV1 branch, tag or commit
+        description: SVT-AV1 branch, tag or commit
         default: main
       av1_pr:
-        description: AOMediaCodec/SVT-AV1 pull request number instead of av1_ref (nightly/weekend only)
+        description: SVT-AV1 pull request number (optional, tested instead of the branch; nightly/weekend only)
         default: ''
       av2_ref:
-        description: AOMediaCodec/SVT-AV2 branch, tag or commit
+        description: SVT-AV2 branch, tag or commit
         default: master
       mac:
-        description: also run the SVT-AV1 Mac jobs (jimmy, R2R-Macos1)
+        description: Run the SVT-AV1 Mac jobs (jimmy)
         type: boolean
         default: true
       quick_machine:
-        description: machine of the quick check (Ubuntu10-14 = supermicro1-5)
+        description: Quick check machine
         type: choice
-        options: [Ubuntu11, Ubuntu12, Ubuntu14, Ubuntu10, Ubuntu13]
-        default: Ubuntu11
+        options: [supermicro2, supermicro3, supermicro5, supermicro1, supermicro4]
+        default: supermicro2
 
 permissions:
   contents: read
@@ -41,36 +56,120 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  plan:
+    name: What this run tests
+    runs-on: ubuntu-latest
+    outputs:
+      code: ${{ steps.plan.outputs.code }}
+      av2_run: ${{ steps.plan.outputs.av2_run }}
+      av1_ref: ${{ steps.plan.outputs.av1_ref }}
+      av2_ref: ${{ steps.plan.outputs.av2_ref }}
+      quick_label: ${{ steps.plan.outputs.quick_label }}
+      av2_machines: ${{ steps.plan.outputs.av2_machines }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ inputs.run }}
+          AV1_REF: ${{ inputs.av1_ref }}
+          AV1_PR: ${{ inputs.av1_pr }}
+          AV2_REF: ${{ inputs.av2_ref }}
+          MAC: ${{ inputs.mac }}
+          QUICK: ${{ inputs.quick_machine }}
+        run: |
+          set -eo pipefail
+          code=${RUN:0:3}
+          case $code in
+            0*) kind=nightly; av2_run=nightly ;;
+            1*) kind=weekend; av2_run=weekend ;;
+            *)  kind=quick;   av2_run=validate ;;
+          esac
+          case $code in *A0) av1=1; av2=1 ;; *A1) av1=1; av2= ;; *A2) av1=; av2=1 ;; esac
+          quick_label=Ubuntu$((9 + ${QUICK#supermicro}))
+          if [ $kind = quick ]; then av2_machines="[\"$quick_label\"]"
+          else av2_machines='["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]'; fi
+
+          md() { sed 's/|/\\|/g'; }
+          commit() {  # repo ref -> sha, line
+            local j
+            j=$(gh api "repos/$1/commits/$2" 2>/dev/null) || { echo "::error::'$2' is not a branch, tag or commit of $1"; return 1; }
+            sha=$(jq -r .sha <<<"$j")
+            line="[\`${sha:0:9}\`](https://github.com/$1/commit/$sha) $(jq -r '.commit.message | split("\n")[0]' <<<"$j" | md) ($(jq -r .commit.committer.date <<<"$j" | tr T ' ' | cut -c1-16) UTC)"
+          }
+          rows=()
+          av1_ref=$AV1_REF; av2_ref=$AV2_REF
+          if [ -n "$av1" ]; then
+            if [ -n "$AV1_PR" ]; then
+              [[ $AV1_PR =~ ^[0-9]+$ ]] || { echo "::error::the SVT-AV1 pull request must be a number"; exit 1; }
+              [ $kind != quick ] || { echo "::error::the quick check takes a branch, tag or commit, not a pull request"; exit 1; }
+              j=$(gh api "repos/AOMediaCodec/SVT-AV1/pulls/$AV1_PR" 2>/dev/null) || { echo "::error::SVT-AV1 has no pull request #$AV1_PR"; exit 1; }
+              rows+=("| SVT-AV1 | pull request [#$AV1_PR](https://github.com/AOMediaCodec/SVT-AV1/pull/$AV1_PR) $(jq -r .title <<<"$j" | md), head \`$(jq -r .head.sha <<<"$j" | cut -c1-9)\` now (each job tests the head when it starts) |")
+            else
+              commit AOMediaCodec/SVT-AV1 "$AV1_REF"; av1_ref=$sha
+              rows+=("| SVT-AV1 | \`$AV1_REF\` = $line |")
+            fi
+          fi
+          if [ -n "$av2" ]; then
+            commit AOMediaCodec/SVT-AV2 "$AV2_REF"; av2_ref=$sha
+            rows+=("| SVT-AV2 | \`$AV2_REF\` = $line |")
+          fi
+          mac=; [ -n "$av1" ] && [ "$MAC" = true ] && mac=" + jimmy (Mac)"
+          case $kind in
+            quick) rows+=("| Machines | $QUICK$mac |") ;;
+            *) [ -n "$av1" ] && rows+=("| Machines SVT-AV1 | supermicro1, 2, 3, 5$mac |")
+               [ -n "$av2" ] && rows+=("| Machines SVT-AV2 | supermicro2, 3, 4, 5$([ -n "$av1" ] && echo ', after SVT-AV1') |") ;;
+          esac
+          if [ -n "$av1" ]; then
+            where=$([ $kind = quick ] && echo "$QUICK" || echo "supermicro1, 2, 3 and 5")
+            rows+=("| Note | SVT-AV1 empties /dev/shm/bitstreams on $where |")
+          fi
+          {
+            echo "## $RUN"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            printf '%s\n' "${rows[@]}"
+            echo
+            echo "To stop the run: **Cancel workflow**, top right of this page."
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          {
+            echo "code=$code"; echo "av2_run=$av2_run"; echo "av1_ref=$av1_ref"; echo "av2_ref=$av2_ref"
+            echo "quick_label=$quick_label"; echo "av2_machines=$av2_machines"
+          } >> "$GITHUB_OUTPUT"
+
   av1-nightly:
-    if: ${{ inputs.code == '0A0' || inputs.code == '0A1' }}
+    needs: plan
+    if: ${{ needs.plan.outputs.code == '0A0' || needs.plan.outputs.code == '0A1' }}
     uses: ./.github/workflows/av1-nightly.yml
     with:
-      ref: ${{ inputs.av1_ref }}
+      ref: ${{ needs.plan.outputs.av1_ref }}
       pr: ${{ inputs.av1_pr }}
       mac: ${{ inputs.mac }}
 
   av1-weekend:
-    if: ${{ inputs.code == '1A0' || inputs.code == '1A1' }}
+    needs: plan
+    if: ${{ needs.plan.outputs.code == '1A0' || needs.plan.outputs.code == '1A1' }}
     uses: ./.github/workflows/av1-weekend.yml
     with:
-      ref: ${{ inputs.av1_ref }}
+      ref: ${{ needs.plan.outputs.av1_ref }}
       pr: ${{ inputs.av1_pr }}
       mac: ${{ inputs.mac }}
 
   av1-quick:
-    if: ${{ inputs.code == 'QA0' || inputs.code == 'QA1' }}
+    needs: plan
+    if: ${{ needs.plan.outputs.code == 'QA0' || needs.plan.outputs.code == 'QA1' }}
     uses: ./.github/workflows/av1-quick-check.yml
     with:
-      machine: ${{ inputs.quick_machine }}
+      machine: ${{ needs.plan.outputs.quick_label }}
       mac: ${{ inputs.mac }}
-      ref: ${{ inputs.av1_ref }}
+      ref: ${{ needs.plan.outputs.av1_ref }}
 
   # after SVT-AV1 (pass or fail) when both run, so the two never share the machines
   av2:
-    needs: [av1-nightly, av1-weekend, av1-quick]
-    if: ${{ !cancelled() && endsWith(inputs.code, 'A0') || !cancelled() && endsWith(inputs.code, 'A2') }}
+    needs: [plan, av1-nightly, av1-weekend, av1-quick]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (endsWith(needs.plan.outputs.code, 'A0') || endsWith(needs.plan.outputs.code, 'A2')) }}
     uses: ./.github/workflows/av2.yml
     with:
-      run: ${{ startsWith(inputs.code, '0') && 'nightly' || startsWith(inputs.code, '1') && 'weekend' || 'validate' }}
-      ref: ${{ inputs.av2_ref }}
-      machines: ${{ startsWith(inputs.code, 'Q') && format('["{0}"]', inputs.quick_machine) || '["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]' }}
+      run: ${{ needs.plan.outputs.av2_run }}
+      ref: ${{ needs.plan.outputs.av2_ref }}
+      machines: ${{ needs.plan.outputs.av2_machines }}

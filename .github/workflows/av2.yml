@@ -69,7 +69,7 @@ jobs:
           retention-days: 30
 
   summary:
-    name: SVT-AV2 ${{ inputs.run }} summary
+    name: SVT-AV2 summary (all machines)
     needs: [run]
     if: ${{ !cancelled() && inputs.run != 'validate' }}
     runs-on: ubuntu-latest
