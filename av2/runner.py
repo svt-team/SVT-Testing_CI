@@ -44,7 +44,7 @@ class machine_slot:
                     return self
                 except OSError:
                     f.close()
-            time.sleep(2
+            time.sleep(2)
         return self
 
     def __exit__(self, *a):
