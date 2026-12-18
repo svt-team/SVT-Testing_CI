@@ -37,9 +37,11 @@ if [ -f /Library/LaunchDaemons/$OLD_NAME.plist ]; then
     launchctl bootout system/$OLD_NAME 2>/dev/null || true
     rm -f /Library/LaunchDaemons/$OLD_NAME.plist
 fi
-if [ -f "$D/.runner" ] && ! grep -q "\"gitHubUrl\": \"$REPO_URL\"" "$D/.runner"; then
-    echo "$D: moving from $(grep -o '"gitHubUrl": "[^"]*' "$D/.runner" | cut -d'"' -f4)"
-    rm -f "$D/.runner" "$D/.credentials" "$D/.credentials_rsaparams"
+# runner 2.33x keeps a second copy of the registration in .runner_migrated; config.sh refuses while either exists
+CFG=$D/.runner; [ -f "$CFG" ] || CFG=$D/.runner_migrated
+if [ -f "$CFG" ] && ! grep -q "\"gitHubUrl\": \"$REPO_URL\"" "$CFG"; then
+    echo "$D: moving from $(grep -o '"gitHubUrl": "[^"]*' "$CFG" | cut -d'"' -f4)"
+    rm -f "$D/.runner" "$D/.runner_migrated" "$D/.credentials" "$D/.credentials_rsaparams"
 fi
 
 if [ -f "$D/.runner" ]; then

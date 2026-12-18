@@ -26,14 +26,16 @@ read -rsp "Registration token: " TOKEN; echo
 
 for i in 1 2 3 4; do
     D=$BASE/actions-runner-$i
-    if [ -f "$D/.runner" ]; then
-        if grep -q "\"gitHubUrl\": \"$REPO_URL\"" "$D/.runner"; then echo "$D is already registered here, skipping"; continue; fi
-        echo "$D: moving from $(grep -o '"gitHubUrl": "[^"]*' "$D/.runner" | cut -d'"' -f4)"
+    # runner 2.33x keeps a second copy of the registration in .runner_migrated; config.sh refuses while either exists
+    CFG=$D/.runner; [ -f "$CFG" ] || CFG=$D/.runner_migrated
+    if [ -f "$CFG" ]; then
+        if grep -q "\"gitHubUrl\": \"$REPO_URL\"" "$CFG"; then echo "$D is already registered here, skipping"; continue; fi
+        echo "$D: moving from $(grep -o '"gitHubUrl": "[^"]*' "$CFG" | cut -d'"' -f4)"
         cd "$D"
         ./svc.sh stop || true
         ./svc.sh uninstall || true
-        rm -f .runner .credentials .credentials_rsaparams .service
-    else
+        rm -f .runner .runner_migrated .credentials .credentials_rsaparams .service
+    elif [ ! -x "$D/config.sh" ]; then
         if [ ! -f "$TGZ" ]; then
             sudo -u $RUNNER_USER curl -fsSL -o "$TGZ" \
                 "https://github.com/actions/runner/releases/download/v$VER/actions-runner-linux-x64-$VER.tar.gz"
