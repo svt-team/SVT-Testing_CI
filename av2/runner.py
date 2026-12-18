@@ -10,7 +10,7 @@ Layout under ROOT (the folder of this script):
   work/<case>#<k>/          kept only when the task fails
 A task that already has a result is skipped, so the runner can be restarted.
 """
-import argparse, hashlib, json, os, re, shutil, signal, subprocess, sys, threading, time
+import argparse, fcntl, hashlib, json, os, re, shutil, signal, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -23,6 +23,33 @@ CFG_KEYS = {"--keyint": "Keyint", "--hierarchical-levels": "HierarchicalLevels",
             "--fast-decode": "FastDecode", "--enable-tf": "EnableTf"}
 mem_lock = threading.Lock()
 print_lock = threading.Lock()
+# Several runners on one machine (the CI's test jobs): SVT_SLOTS_DIR + SVT_SLOTS make them share the machine,
+# at most SVT_SLOTS encodes at once over all of them, and one memory gate for all of them.
+SLOTS_DIR = os.environ.get("SVT_SLOTS_DIR", "")
+SLOTS = int(os.environ.get("SVT_SLOTS", "0") or 0)
+live = set()  # process groups of the running encoders/decoders, killed when the job is cancelled
+live_lock = threading.Lock()
+
+
+class machine_slot:
+    """One of the SVT_SLOTS encode slots of the machine (a flock on SVT_SLOTS_DIR/slot<i>); no-op if unset."""
+    def __enter__(self):
+        self.f = None
+        while SLOTS_DIR and SLOTS > 0:
+            for i in range(SLOTS):
+                f = open(os.path.join(SLOTS_DIR, "slot%d" % i), "w")
+                try:
+                    fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    self.f = f
+                    return self
+                except OSError:
+                    f.close()
+            time.sleep(2
+        return self
+
+    def __exit__(self, *a):
+        if self.f:
+            self.f.close()
 
 
 def md5(path):
@@ -55,10 +82,17 @@ def need_gb(case, clipinfo):
 def wait_for_memory(gb, reserve=8.0):
     # one task at a time passes the gate, then gives a big encoder a moment to allocate before the next one checks
     with mem_lock:
-        while mem_avail_gb() < gb + reserve:
-            time.sleep(5)
-        if gb >= 3.0:
-            time.sleep(2)
+        f = open(os.path.join(SLOTS_DIR, "memory"), "w") if SLOTS_DIR else None
+        try:
+            if f:
+                fcntl.flock(f, fcntl.LOCK_EX)
+            while mem_avail_gb() < gb + reserve:
+                time.sleep(5)
+            if gb >= 3.0:
+                time.sleep(2)
+        finally:
+            if f:
+                f.close()
 
 
 def run(cmd, cwd, timeout, stdin_path=None):
@@ -68,6 +102,8 @@ def run(cmd, cwd, timeout, stdin_path=None):
     with open(log_path, "wb") as logf:
         p = subprocess.Popen(cmd, cwd=cwd, stdout=logf, stderr=subprocess.STDOUT,
                              stdin=subprocess.PIPE if stdin_path else subprocess.DEVNULL, start_new_session=True)
+        with live_lock:
+            live.add(p.pid)
         feeder = None
         if stdin_path:
             def feed():
@@ -93,6 +129,9 @@ def run(cmd, cwd, timeout, stdin_path=None):
                 pass
             p.wait()
             rc = None
+        finally:
+            with live_lock:
+                live.discard(p.pid)
     with open(log_path, "rb") as f:
         log = f.read().decode(errors="replace")
     os.remove(log_path)
@@ -329,7 +368,8 @@ def main():
 
     def one(t):
         try:
-            r = do_task(t[0], t[1], clipinfo, opts)
+            with machine_slot():
+                r = do_task(t[0], t[1], clipinfo, opts)
         except Exception as e:  # runner bug: record it, never stop the run
             r = dict(task="%s#%d" % (t[0]["id"], t[1]), outcome="RUNNER_ERROR", detail=repr(e))
             with open(os.path.join(RES, r["task"] + ".json"), "w") as f:
@@ -342,6 +382,18 @@ def main():
                 print("[%d/%d %5.0fs] %-8s %s %s" % (done[0], total, time.time() - t0, r["outcome"], r["task"],
                                                      r.get("detail", "")[:160]), flush=True)
 
+    def stop(sig, frame):  # Cancel workflow: the encoders run in their own sessions, kill them too
+        with live_lock:
+            for pid in list(live):
+                try:
+                    os.killpg(pid, signal.SIGKILL)
+                except OSError:
+                    pass
+        print("stopped by signal %d" % sig, flush=True)
+        os._exit(128 + sig)
+
+    signal.signal(signal.SIGTERM, stop)
+    signal.signal(signal.SIGINT, stop)
     print("%s: %d cases, %d tasks, %d jobs%s" % (os.uname()[1], len(ids), total, opts.jobs,
                                                  " (validate)" if opts.validate else ""), flush=True)
     with ThreadPoolExecutor(max_workers=opts.jobs) as ex:

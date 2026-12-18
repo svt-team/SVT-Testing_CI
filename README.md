@@ -38,9 +38,19 @@ the machines. A single job can be re-run from its own page.
 | 1A1 / 1A2 / 1A0 | weekend: SVT-AV1 / SVT-AV2 / both |
 | QA1 / QA2 / QA0 | quick check on one machine: SVT-AV1 / SVT-AV2 / both |
 
-With 0A0 and 1A0, each machine starts SVT-AV2 as soon as its own SVT-AV1 jobs are done (pass or fail), and
-supermicro4, which has no SVT-AV1 job, starts at once: a machine never runs the two together, and no machine waits
-for the slowest one. With QA0, SVT-AV2 starts when SVT-AV1 is done (same machine).
+SVT-AV2 runs like SVT-AV1, job by job, on each of its machines:
+
+1. **SVT-AV2 Cleanup**: kills SVT-AV2 processes left by a cancelled run, deletes the binaries of earlier runs.
+2. **SVT-AV2 Check**: tools, disk, memory, clip library; avmdec and the 30-frame clips (cached).
+3. **SVT-AV2 Build Release** and **Build Debug** (static), each checked with a short encode decoded by avmdec.
+4. **The test jobs**: one per test group (R2R, RateControl, Tools, GOP, ...; the big groups in parts, about 17
+   jobs per machine), 4 at a time on the machine's 4 runners, sharing its cores and memory. Each job has its own
+   table of cases and its own artifact.
+
+Steps 1-3 start with the run. With 0A0 and 1A0 the test jobs of a machine start as soon as that machine's own
+SVT-AV1 jobs are done (pass or fail), and supermicro4, which has no SVT-AV1 job, starts at once: a machine never
+runs the two test sets together, and no machine waits for the slowest one. With QA0 the SVT-AV2 tests start when
+the SVT-AV1 quick check is done (same machine).
 
 | Run | SVT-AV1 | SVT-AV2 |
 |---|---|---|
@@ -53,17 +63,18 @@ for the slowest one. With QA0, SVT-AV2 starts when SVT-AV1 is done (same machine
 - `.github/workflows/stability.yml`: the run form and dispatcher (the only workflow started by hand).
 - `.github/workflows/av1-nightly.yml`, `av1-weekend.yml`, `av1-quick-check.yml`: SVT-AV1, translated from the
   GitLab CI (aom-testing ci-build-testing 0fc9092); the tests are PyFeaturesControl.py in /home/CI_Script.
-- `.github/workflows/av2.yml`: SVT-AV2. Each machine builds SVT-AV2 Release + Debug (static) and runs its part of
-  the list with `av2/runner.py`; bitstreams are decoded with avmdec from AVM v1.0.0.
+- `.github/workflows/av2-prep.yml` (Cleanup, Check, Builds), `av2-test.yml` (the test jobs of one machine),
+  `av2-summary.yml` (all machines): SVT-AV2; bitstreams are decoded with avmdec from AVM v1.0.0.
 - `av2/`: the SVT-AV2 tests. `make_tests.py` writes `cases.jsonl` and the per-machine splits (`split_*_4m/`);
-  `TESTS_weekend.md` / `TESTS_nightly.md` list them. `ci_setup.sh` prepares a machine (avmdec and the 30-frame
-  clips are cached in `~/svt_ci_cache`), `ci_run.sh` runs and summarizes, `summarize.py` aggregates (r2r and
-  compare cases check md5s across their runs).
+  `TESTS_weekend.md` / `TESTS_nightly.md` list them. `ci_cleanup.sh`, `ci_check.sh` (avmdec and the 30-frame
+  clips are cached in `~/svt_ci_cache`), `ci_build.sh` are the first jobs; `ci_jobs.py` cuts a machine's list into
+  test jobs, `ci_job.sh` runs one with `runner.py`; `summarize.py` aggregates (r2r and compare cases check md5s
+  across their runs).
 - `runners/setup_runners.sh`, `runners/setup_runner_mac.sh`: install the runners, or move them here from another
   repo (`sudo bash setup_runners.sh` on each supermicro, `sudo bash setup_runner_mac.sh` on jimmy).
 
 ## SVT-AV2 results
 
-Each machine's job summary has its table; the `SVT-AV2 <run> summary` job has the table of all machines and
-fails if a case is not PASS. Artifacts: `av2-<run>-<label>` (results, logs, the work folders of failed cases) and
-`av2-<run>-summary` (summary.md, summary.csv).
+Each test job's summary has the table of its cases; the `SVT-AV2 summary (all machines)` job has the table of
+all machines and fails if a case is not PASS. Artifacts: `av2-<run>-<label>-<part>` (results, logs, the work
+folders of failed cases) and `av2-<run>-summary` (summary.md, summary.csv).

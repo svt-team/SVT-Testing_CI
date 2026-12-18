@@ -1,0 +1,68 @@
+# SVT-AV2 on one machine, part 2: the tests, one GitHub job per test group (big groups in parts, av2/ci_jobs.py),
+# 4 at a time on the machine's 4 runners, sharing its encode slots. Needs the binaries of av2-prep.yml.
+#   nightly:  M2 + M5, ~280 cases per machine      weekend: M0-M5, ~810 cases per machine
+#   validate: every case at 5 frames and M5, accept/reject only (quick check, one machine)
+name: SVT-AV2 tests
+
+on:
+  workflow_call:
+    inputs:
+      machine:
+        description: runner label of the machine (Ubuntu11..Ubuntu14)
+        type: string
+        required: true
+      run:
+        description: nightly, weekend or validate
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  AVM_TAG: v1.0.0
+
+jobs:
+  list:
+    name: SVT-AV2 job list (${{ inputs.machine }})
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.list.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - id: list
+        run: |
+          python3 av2/ci_jobs.py --mode ${{ inputs.run }} --label ${{ inputs.machine }} | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "parts=$(python3 av2/ci_jobs.py --mode ${{ inputs.run }} --label ${{ inputs.machine }} --matrix)" >> "$GITHUB_OUTPUT"
+
+  test:
+    name: SVT-AV2 ${{ inputs.run }} ${{ matrix.part.name }} (${{ inputs.machine }})
+    needs: list
+    runs-on: [self-hosted, '${{ inputs.machine }}']
+    timeout-minutes: 2880
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.list.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          persist-credentials: false
+      - name: Run the cases
+        run: bash ci/av2/ci_job.sh ${{ inputs.run }} ${{ inputs.machine }} ${{ matrix.part.key }} ${{ github.run_id }} "$RUNNER_TEMP/av2"
+      - name: Keep the results
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: av2-${{ inputs.run }}-${{ inputs.machine }}-${{ matrix.part.key }}
+          path: |
+            ${{ runner.temp }}/av2/part.txt
+            ${{ runner.temp }}/av2/run.log
+            ${{ runner.temp }}/av2/summary.*
+            ${{ runner.temp }}/av2/results*/
+            ${{ runner.temp }}/av2/work*/
+          if-no-files-found: ignore
+          retention-days: 30

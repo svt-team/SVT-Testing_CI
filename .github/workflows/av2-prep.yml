@@ -1,0 +1,77 @@
+# SVT-AV2 on one machine, part 1: Cleanup -> Check -> Build Release + Build Debug (each build ends with a smoke
+# encode decoded by avmdec). The binaries go to ~/svt_ci_cache/run-<run id>/ on the machine, where the test jobs
+# of av2-test.yml take them. Called by stability.yml (0A2, 1A2, QA0, QA2) and av1-nightly/av1-weekend (0A0, 1A0).
+name: SVT-AV2 prepare
+
+on:
+  workflow_call:
+    inputs:
+      machine:
+        description: runner label of the machine (Ubuntu11..Ubuntu14)
+        type: string
+        required: true
+      ref:
+        description: AOMediaCodec/SVT-AV2 commit to build
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+env:
+  AVM_TAG: v1.0.0
+
+jobs:
+  cleanup:
+    name: SVT-AV2 Cleanup (${{ inputs.machine }})
+    runs-on: [self-hosted, '${{ inputs.machine }}']
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          persist-credentials: false
+      - run: bash ci/av2/ci_cleanup.sh ${{ github.run_id }}
+
+  check:
+    name: SVT-AV2 Check (${{ inputs.machine }})
+    needs: cleanup
+    runs-on: [self-hosted, '${{ inputs.machine }}']
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          persist-credentials: false
+      - name: Tools, disk, memory, avmdec, clips
+        run: bash ci/av2/ci_check.sh ${{ github.run_id }}
+
+  build:
+    name: SVT-AV2 Build ${{ matrix.type }} (${{ inputs.machine }})
+    needs: check
+    runs-on: [self-hosted, '${{ inputs.machine }}']
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        type: [Release, Debug]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: ci
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: AOMediaCodec/SVT-AV2
+          ref: ${{ inputs.ref }}
+          path: svt-av2
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Build svtav2 ${{ matrix.type }} and smoke check
+        run: bash ci/av2/ci_build.sh svt-av2 ${{ matrix.type }} ${{ github.run_id }}
+      - uses: actions/upload-artifact@v7
+        if: ${{ failure() }}
+        with:
+          name: av2-build-${{ matrix.type }}-${{ inputs.machine }}
+          path: build_${{ matrix.type }}.log
+          retention-days: 30
