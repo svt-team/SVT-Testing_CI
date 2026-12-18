@@ -38,7 +38,9 @@ the machines. A single job can be re-run from its own page.
 | 1A1 / 1A2 / 1A0 | weekend: SVT-AV1 / SVT-AV2 / both |
 | QA1 / QA2 / QA0 | quick check on one machine: SVT-AV1 / SVT-AV2 / both |
 
-With A0, SVT-AV2 starts when SVT-AV1 is done, so the two never share the machines.
+With 0A0 and 1A0, each machine starts SVT-AV2 as soon as its own SVT-AV1 jobs are done (pass or fail), and
+supermicro4, which has no SVT-AV1 job, starts at once: a machine never runs the two together, and no machine waits
+for the slowest one. With QA0, SVT-AV2 starts when SVT-AV1 is done (same machine).
 
 | Run | SVT-AV1 | SVT-AV2 |
 |---|---|---|

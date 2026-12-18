@@ -18,6 +18,10 @@ on:
         description: also run the Mac jobs (jimmy, runner label R2R-Macos1)
         type: boolean
         default: true
+      av2_ref:
+        description: SVT-AV2 commit to test on supermicro2-5, each machine after its own SVT-AV1 jobs (code 1A0; empty = none)
+        type: string
+        default: ''
 
 permissions:
   contents: read
@@ -2766,3 +2770,50 @@ jobs:
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
           python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+
+  # SVT-AV2 weekend (code 1A0): each machine starts its SVT-AV2 part as soon as its own SVT-AV1 jobs are done,
+  # pass or fail, so no machine waits for the slowest one; supermicro4 has no SVT-AV1 job and starts at once.
+  # Each needs list = cleanup + the jobs above whose runs-on is that machine's label: keep it in step when a job
+  # moves to another machine. The summary of all machines is the av2-summary job of stability.yml.
+  av2-supermicro2:
+    name: SVT-AV2 supermicro2
+    needs: [cleanup, lane-ubuntu11-1, lane-ubuntu11-2, lane-ubuntu11-3, lane-ubuntu11-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' }}
+    uses: ./.github/workflows/av2.yml
+    with:
+      run: weekend
+      ref: ${{ inputs.av2_ref }}
+      machines: '["Ubuntu11"]'
+      summary: false
+
+  av2-supermicro3:
+    name: SVT-AV2 supermicro3
+    needs: [cleanup, lane-ubuntu12-1, lane-ubuntu12-2, lane-ubuntu12-3, lane-ubuntu12-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' }}
+    uses: ./.github/workflows/av2.yml
+    with:
+      run: weekend
+      ref: ${{ inputs.av2_ref }}
+      machines: '["Ubuntu12"]'
+      summary: false
+
+  av2-supermicro4:
+    name: SVT-AV2 supermicro4
+    if: ${{ !cancelled() && inputs.av2_ref != '' }}
+    uses: ./.github/workflows/av2.yml
+    with:
+      run: weekend
+      ref: ${{ inputs.av2_ref }}
+      machines: '["Ubuntu13"]'
+      summary: false
+
+  av2-supermicro5:
+    name: SVT-AV2 supermicro5
+    needs: [cleanup, lane-ubuntu14-1, lane-ubuntu14-2, lane-ubuntu14-3, lane-ubuntu14-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' }}
+    uses: ./.github/workflows/av2.yml
+    with:
+      run: weekend
+      ref: ${{ inputs.av2_ref }}
+      machines: '["Ubuntu14"]'
+      summary: false

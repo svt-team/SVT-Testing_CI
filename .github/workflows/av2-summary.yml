@@ -1,0 +1,41 @@
+# Summary of all the SVT-AV2 machines of a run: the table of every case from the artifacts av2-<run>-<label>.
+# Called by av2.yml, and by stability.yml for 0A0/1A0 (there each machine's SVT-AV2 job runs inside the SVT-AV1
+# workflow, right after that machine's SVT-AV1 jobs).
+name: SVT-AV2 summary
+
+on:
+  workflow_call:
+    inputs:
+      run:
+        description: nightly or weekend
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  summary:
+    name: SVT-AV2 summary (all machines)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: av2-${{ inputs.run }}-*
+          path: art
+      - name: Summarize all machines
+        run: |
+          python3 av2/summarize.py $(printf -- '--list %s ' av2/split_${{ inputs.run }}_4m/*.txt) --out . \
+            --title "SVT-AV2 ${{ inputs.run }}: all machines" art/*/results | tee -a "$GITHUB_STEP_SUMMARY"
+          rc=${PIPESTATUS[0]}
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: av2-${{ inputs.run }}-summary
+          path: summary.*
+          retention-days: 90

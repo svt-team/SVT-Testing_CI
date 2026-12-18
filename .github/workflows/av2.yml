@@ -1,4 +1,5 @@
-# SVT-AV2 stability tests on the self-hosted runners. Called by stability.yml (codes 0A0/0A2, 1A0/1A2, QA0/QA2).
+# SVT-AV2 stability tests on the self-hosted runners. Called by stability.yml (0A2, 1A2, QA0, QA2) and, one machine
+# per call, by av1-nightly.yml / av1-weekend.yml (0A0, 1A0: each machine right after its own SVT-AV1 jobs).
 # Each machine builds AOMediaCodec/SVT-AV2 (Release + Debug, static) and runs its part of the list with
 # av2/runner.py: 30 frames per case, decoded with avmdec (AVM v1.0.0), r2r and compare cases on one machine.
 #   nightly:  M2 + M5, 1128 cases, ~1.5 h      weekend: M0-M5, 3250 cases, ~9 h (one Debug M0 case ~15 h)
@@ -20,6 +21,10 @@ on:
         description: JSON list of runner labels (nightly/weekend need the 4 of av2/split_*_4m)
         type: string
         default: '["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]'
+      summary:
+        description: also write the summary of all machines (false when the caller writes it, see av2-summary.yml)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -69,28 +74,8 @@ jobs:
           retention-days: 30
 
   summary:
-    name: SVT-AV2 summary (all machines)
     needs: [run]
-    if: ${{ !cancelled() && inputs.run != 'validate' }}
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: av2-${{ inputs.run }}-*
-          path: art
-      - name: Summarize all machines
-        run: |
-          python3 av2/summarize.py $(printf -- '--list %s ' av2/split_${{ inputs.run }}_4m/*.txt) --out . \
-            --title "SVT-AV2 ${{ inputs.run }}: all machines" art/*/results | tee -a "$GITHUB_STEP_SUMMARY"
-          rc=${PIPESTATUS[0]}
-          cat summary.md >> "$GITHUB_STEP_SUMMARY"
-          exit $rc
-      - uses: actions/upload-artifact@v7
-        if: ${{ !cancelled() }}
-        with:
-          name: av2-${{ inputs.run }}-summary
-          path: summary.*
-          retention-days: 90
+    if: ${{ !cancelled() && inputs.run != 'validate' && inputs.summary }}
+    uses: ./.github/workflows/av2-summary.yml
+    with:
+      run: ${{ inputs.run }}

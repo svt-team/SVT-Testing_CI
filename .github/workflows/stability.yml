@@ -2,7 +2,8 @@
 #
 # Start:  Actions -> Stability tests -> Run workflow. Pick the run, the SVT-AV1 / SVT-AV2 branch, tag or commit,
 #         then "Run workflow". The run codes: 0 = nightly, 1 = weekend, Q = quick check;
-#         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both (SVT-AV1 first, then SVT-AV2).
+#         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both (nightly/weekend: each machine starts SVT-AV2 when its own
+#         SVT-AV1 jobs are done, supermicro4 at once; quick check: SVT-AV1 first, then SVT-AV2).
 # Stop:   open the run, "Cancel workflow" (top right). The runners kill the jobs' processes on the machines.
 #
 # The first job ("What this run tests") turns each branch into its commit, so every job of the run tests the same
@@ -117,7 +118,7 @@ jobs:
           case $kind in
             quick) rows+=("| Machines | $QUICK$mac |") ;;
             *) [ -n "$av1" ] && rows+=("| Machines SVT-AV1 | supermicro1, 2, 3, 5$mac |")
-               [ -n "$av2" ] && rows+=("| Machines SVT-AV2 | supermicro2, 3, 4, 5$([ -n "$av1" ] && echo ', after SVT-AV1') |") ;;
+               [ -n "$av2" ] && rows+=("| Machines SVT-AV2 | supermicro2, 3, 4, 5$([ -n "$av1" ] && echo '; supermicro4 at once, supermicro2, 3 and 5 each when its own SVT-AV1 jobs are done') |") ;;
           esac
           if [ -n "$av1" ]; then
             where=$([ $kind = quick ] && echo "$QUICK" || echo "supermicro1, 2, 3 and 5")
@@ -145,6 +146,8 @@ jobs:
       ref: ${{ needs.plan.outputs.av1_ref }}
       pr: ${{ inputs.av1_pr }}
       mac: ${{ inputs.mac }}
+      # 0A0: the SVT-AV2 jobs run inside this workflow, each machine right after its own SVT-AV1 jobs
+      av2_ref: ${{ needs.plan.outputs.code == '0A0' && needs.plan.outputs.av2_ref || '' }}
 
   av1-weekend:
     needs: plan
@@ -154,6 +157,8 @@ jobs:
       ref: ${{ needs.plan.outputs.av1_ref }}
       pr: ${{ inputs.av1_pr }}
       mac: ${{ inputs.mac }}
+      # 1A0: the SVT-AV2 jobs run inside this workflow, each machine right after its own SVT-AV1 jobs
+      av2_ref: ${{ needs.plan.outputs.code == '1A0' && needs.plan.outputs.av2_ref || '' }}
 
   av1-quick:
     needs: plan
@@ -164,12 +169,20 @@ jobs:
       mac: ${{ inputs.mac }}
       ref: ${{ needs.plan.outputs.av1_ref }}
 
-  # after SVT-AV1 (pass or fail) when both run, so the two never share the machines
+  # SVT-AV2 alone (0A2, 1A2, QA2), or the quick check after SVT-AV1 (QA0, pass or fail: same machine)
   av2:
-    needs: [plan, av1-nightly, av1-weekend, av1-quick]
-    if: ${{ !cancelled() && needs.plan.result == 'success' && (endsWith(needs.plan.outputs.code, 'A0') || endsWith(needs.plan.outputs.code, 'A2')) }}
+    needs: [plan, av1-quick]
+    if: ${{ !cancelled() && needs.plan.result == 'success' && (endsWith(needs.plan.outputs.code, 'A2') || needs.plan.outputs.code == 'QA0') }}
     uses: ./.github/workflows/av2.yml
     with:
       run: ${{ needs.plan.outputs.av2_run }}
       ref: ${{ needs.plan.outputs.av2_ref }}
       machines: ${{ needs.plan.outputs.av2_machines }}
+
+  # 0A0 / 1A0: the table of all four SVT-AV2 machines, once the last one is done
+  av2-summary:
+    needs: [plan, av1-nightly, av1-weekend]
+    if: ${{ !cancelled() && (needs.plan.outputs.code == '0A0' || needs.plan.outputs.code == '1A0') }}
+    uses: ./.github/workflows/av2-summary.yml
+    with:
+      run: ${{ needs.plan.outputs.av2_run }}
