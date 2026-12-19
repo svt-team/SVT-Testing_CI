@@ -30,14 +30,18 @@ if [ "$MODE" = validate ]; then
   # buffered_input #1 is --nb 30: rejected only because validate encodes 5 frames (it passes in the real runs)
   KNOWN='^buffered_input__p[0-5]__c480_yuv#1$'
   bad=$(awk '/^  NOT PASS/ {print $3}' run.log | grep -v -E "$KNOWN" || true)
-  { echo "### SVT-AV2 validate $PART on $H"; grep '^DONE' run.log; echo
+  ok=0; grep -q '^DONE' run.log && [ -z "$bad" ] && ok=1
+  { if [ $ok = 1 ]; then echo "## ✅ PASS: SVT-AV2 validate $PART on $H"; else echo "## ❌ FAIL: SVT-AV2 validate $PART on $H"; fi
+    echo; grep '^DONE' run.log || echo "runner.py did not finish"; echo
     if [ -n "$bad" ]; then echo "Unexpected NOT PASS:"; echo '```'; echo "$bad"; echo '```'; else echo "No unexpected NOT PASS."; fi
   } >> "$SUM"
-  grep -q '^DONE' run.log && [ -z "$bad" ]
+  touch .summary_done
+  [ $ok = 1 ]
 else
   nice -n 5 python3 -u runner.py --list part.txt --jobs "$SVT_SLOTS" 2>&1 | tee run.log
   python3 summarize.py --list part.txt --out . --title "SVT-AV2 $MODE $PART on $H" results
   rc=$?
-  cat summary.md >> "$SUM"
+  { python3 "$KIT/verdict.py" summary.csv "SVT-AV2 $MODE $PART on $H"; echo; cat summary.md; } >> "$SUM"
+  touch .summary_done
   exit $rc
 fi

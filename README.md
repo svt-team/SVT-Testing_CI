@@ -73,8 +73,19 @@ the SVT-AV1 quick check is done (same machine).
 - `runners/setup_runners.sh`, `runners/setup_runner_mac.sh`: install the runners, or move them here from another
   repo (`sudo bash setup_runners.sh` on each supermicro, `sudo bash setup_runner_mac.sh` on jimmy).
 
-## SVT-AV2 results
+## Results
 
-Each test job's summary has the table of its cases; the `SVT-AV2 summary (all machines)` job has the table of
-all machines and fails if a case is not PASS. Artifacts: `av2-<run>-<label>-<part>` (results, logs, the work
-folders of failed cases) and `av2-<run>-summary` (summary.md, summary.csv).
+Every job's summary (the job page, or the run page: GitHub shows a few summaries and a *Load summary* link for
+the others) starts with **✅ PASS** or **❌ FAIL**:
+
+- SVT-AV1 test jobs: a table of the job's tests (result, build, presets, encodes, time) and, for each failed test,
+  why: crash, run-to-run mismatch, bad decode, bitrate deviation, PSNR, missing clips or a script error, with the
+  bitstreams and command lines PyFeaturesControl.py reported (`av1/run_test.sh`, `av1/job_summary.py`).
+- SVT-AV2 test jobs: how many cases passed, then the table of the cases that did not, with the reason and the
+  command line (`av2/verdict.py`, `av2/summarize.py`).
+- Cleanup, Check and Build jobs: on a failure, the error lines and the last lines of the output
+  (`av1/job_result.sh`). A job stopped by a timeout or a cancel says so, with the last lines of its output.
+
+The `SVT-AV2 summary (all machines)` job has the table of all machines and fails if a case is not PASS. SVT-AV2
+artifacts: `av2-<run>-<label>-<part>` (results, logs, the work folders of failed cases) and `av2-<run>-summary`
+(summary.md, summary.csv).

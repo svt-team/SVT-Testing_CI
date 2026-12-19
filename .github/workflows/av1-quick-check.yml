@@ -35,8 +35,15 @@ jobs:
       matrix:
         machine: ['${{ inputs.machine }}']
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Cleanup
         run: |
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           if pgrep -f "[P]yFeaturesControl.py" > /dev/null; then echo "A PyFeaturesControl run is still active on this machine, not deleting its bitstreams"; exit 1; fi
           rm -rf /home/Nightly_Script/bitstreams/
           rm -rf /home/Weekend_Script/bitstreams/
@@ -52,6 +59,9 @@ jobs:
           curl "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master" | cut -d '"' -f 40 | base64 -d > /home/CI_Script/PyIssueTracker.py
           chmod +x /home/CI_Script/PyFeaturesControl.py
           chmod +x /home/CI_Script/PyIssueTracker.py
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (${{ matrix.machine }})" 
 
   build:
     name: Linux (18.04, static)
@@ -64,9 +74,15 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build with GCC 11 in the aom-testing ubuntu2004 image (as SVT-AV1's own GitLab Linux builds)
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           docker run --rm -v "$PWD:/src" -w /src -e CC=gcc-11 -e CXX=g++-11 \
             -e CFLAGS="-Werror -Wshadow -pipe" \
             -e CXXFLAGS="-Werror -Wshadow -pipe" \
@@ -84,6 +100,9 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Linux (18.04, static)" build
 
   build-debug:
     name: Linux (18.04, static, debug)
@@ -96,9 +115,15 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build with GCC 11 in the aom-testing ubuntu2004 image (as SVT-AV1's own GitLab Linux builds)
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           docker run --rm -v "$PWD:/src" -w /src -e CC=gcc-11 -e CXX=g++-11 \
             -e CFLAGS="-Werror -Wshadow -pipe" \
             -e CXXFLAGS="-Werror -Wshadow -pipe" \
@@ -116,14 +141,24 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Linux (18.04, static, debug)" build
 
   cleanup-mac:
     name: Cleanup (mac)
     if: ${{ inputs.mac }}
     runs-on: [self-hosted, R2R-Macos1]
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Cleanup
         run: |
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           rm -rf /Users/Nightly_Script/bitstreams || true
           rm -rf /Users/Weekend_Script/bitstreams || true
           rm -rf /Users/CI_Script/bitstreams || true
@@ -132,6 +167,9 @@ jobs:
           curl -sSLo /Users/CI_Script/PyFeaturesControl.py "https://gitlab.com/api/v4/projects/21956795/repository/files/.gitlab%2Fworkflows%2Fweekend-testing%2FPyFeaturesControl%2Epy/raw?ref=ci-build-testing"
           curl -sSLo /Users/CI_Script/PyIssueTracker.py "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master"
           chmod +x /Users/CI_Script/PyFeaturesControl.py /Users/CI_Script/PyIssueTracker.py
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (mac)" 
 
   build-mac:
     name: macOS (Release)
@@ -145,13 +183,19 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build
         env:
           CFLAGS: -Werror -Wshadow -pipe
           CXXFLAGS: -Werror -Wshadow -pipe
           LDFLAGS: -Werror -Wshadow -pipe
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           cmake --version
           nasm -v || { echo "Install nasm on the Mac (brew install nasm)"; exit 1; }
           cmake -B Build -DREPRODUCIBLE_BUILDS=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=/usr/local
@@ -165,6 +209,9 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "macOS (Release)" build
 
   lane-1:
     name: Lane 1 (6 tests one after another, as in weekend.yml)
@@ -173,6 +220,12 @@ jobs:
     runs-on: [self-hosted, '${{ inputs.machine }}']
     timeout-minutes: 180
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -196,7 +249,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "R2R Ubuntu10 Low Delay: [0, 5, --pred-struct 1, CBR-1lp-1p-10bit_r2r_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug A: [1, still_image_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -206,7 +259,7 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug A: [1, still_image_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug A: [1, SuperResQThres_%s_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -216,7 +269,7 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug A: [1, SuperResQThres_%s_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug A: [1, RateControl_%s_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -226,7 +279,7 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug A: [1, RateControl_%s_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug B: [1, scd_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -236,7 +289,7 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug B: [1, scd_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug B: [1, MultiPass_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -246,7 +299,10 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug B: [1, MultiPass_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   lane-2:
     name: Lane 2 (4 tests one after another, as in weekend.yml)
@@ -255,6 +311,12 @@ jobs:
     runs-on: [self-hosted, '${{ inputs.machine }}']
     timeout-minutes: 180
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -274,7 +336,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "R2R Ubuntu12 Fast Decode: [0, 5, --fast-decode 1, CBR-1lp-1p-10bit_r2r_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11 Part Three: [0, MetadataSignaling_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -284,7 +346,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11 Part Three: [0, MetadataSignaling_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Part Five: [0, rc_on_hang_check_HL4]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -294,7 +356,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Part Five: [0, rc_on_hang_check_HL4]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Part Three: [0, gop_64_Encoder_Hang_Issue1708]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -304,7 +366,10 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Part Three: [0, gop_64_Encoder_Hang_Issue1708]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   lane-3:
     name: Lane 3 (3 tests one after another, as in weekend.yml)
@@ -313,6 +378,12 @@ jobs:
     runs-on: [self-hosted, '${{ inputs.machine }}']
     timeout-minutes: 180
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -335,7 +406,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "R2R Ubuntu13 MR: [0, 4, VBR-1lp-1p-10bit-MR_r2r_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "R2R Ubuntu13 MR: [0, 4, CBR-1lp-1p-10bit-MR_r2r_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 244
@@ -346,7 +417,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "R2R Ubuntu13 MR: [0, 4, CBR-1lp-1p-10bit-MR_r2r_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu12 debug B: [1, FAIL_resize_mode_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -356,7 +427,10 @@ jobs:
         run: |
           cp -f bin/linux-static-debug/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static-debug/SvtAv1DecApp ] || { cp -f bin/linux-static-debug/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu12 debug B: [1, FAIL_resize_mode_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   lane-4:
     name: Lane 4 (20 tests one after another, as in weekend.yml)
@@ -365,6 +439,12 @@ jobs:
     runs-on: [self-hosted, '${{ inputs.machine }}']
     timeout-minutes: 180
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -382,7 +462,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11: [0, MBR_off_CRF_compare]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11: [0, skip_30_frames_compare_ref]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -392,7 +472,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11: [0, skip_30_frames_compare_ref]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11: [0, config_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -402,7 +482,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11: [0, config_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10: [0, non-lp_comparison_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 143
@@ -412,7 +492,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10: [0, non-lp_comparison_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10: [0, recon_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 274
@@ -422,7 +502,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10: [0, recon_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11 Compare: [0, MBR_on_CRF_compare]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -432,7 +512,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11 Compare: [0, MBR_on_CRF_compare]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11 Compare: [0, config_compare]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -442,7 +522,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11 Compare: [0, config_compare]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu11 Compare: [0, skip_30_frames_compare]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -452,7 +532,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu11 Compare: [0, skip_30_frames_compare]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, recon_compare]"
         if: ${{ !cancelled() }}
         timeout-minutes: 215
@@ -462,7 +542,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, recon_compare]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, lp_comparison_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 185
@@ -472,7 +552,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, lp_comparison_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_BitstreamLevel_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -482,7 +562,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_BitstreamLevel_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_BufferedInput_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -492,7 +572,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_BufferedInput_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_ClientBufferSize_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -502,7 +582,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_ClientBufferSize_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_ClientOptimalBufferSize_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -512,7 +592,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_ClientOptimalBufferSize_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_Injector_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -522,7 +602,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_Injector_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_MaxSectionPct_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -532,7 +612,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_MaxSectionPct_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_MinQpAllowed_test_QP%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -542,7 +622,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_MinQpAllowed_test_QP%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_skip_60_frames_test]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -552,7 +632,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_skip_60_frames_test]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_QuantMatrix_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -562,7 +642,7 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_QuantMatrix_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
       - name: "Features Ubuntu10 Compare: [0, FAIL_FastDecode_test_%s]"
         if: ${{ !cancelled() }}
         timeout-minutes: 120
@@ -572,7 +652,10 @@ jobs:
         run: |
           cp -f bin/linux-static/SvtAv1EncApp . && chmod +x SvtAv1EncApp
           [ ! -f bin/linux-static/SvtAv1DecApp ] || { cp -f bin/linux-static/SvtAv1DecApp . && chmod +x SvtAv1DecApp; }
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "Features Ubuntu10 Compare: [0, FAIL_FastDecode_test_%s]" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-still-image:
     name: Mac arm_still_image
@@ -585,6 +668,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -595,7 +684,10 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_still_image" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-rtc-test:
     name: Mac arm_rtc_test
@@ -608,6 +700,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -618,7 +716,10 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_rtc_test" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-rtc-r2r-test:
     name: Mac arm_rtc_r2r_test
@@ -631,6 +732,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -641,4 +748,7 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_rtc_r2r_test" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"

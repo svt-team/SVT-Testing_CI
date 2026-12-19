@@ -39,8 +39,15 @@ jobs:
       matrix:
         machine: [Ubuntu10, Ubuntu11, Ubuntu12, Ubuntu14]
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Cleanup
         run: |
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           if pgrep -f "[P]yFeaturesControl.py" > /dev/null; then echo "A PyFeaturesControl run is still active on this machine, not deleting its bitstreams"; exit 1; fi
           rm -rf /home/Nightly_Script/bitstreams/
           rm -rf /home/Weekend_Script/bitstreams/
@@ -56,6 +63,9 @@ jobs:
           curl "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master" | cut -d '"' -f 40 | base64 -d > /home/CI_Script/PyIssueTracker.py
           chmod +x /home/CI_Script/PyFeaturesControl.py
           chmod +x /home/CI_Script/PyIssueTracker.py
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (${{ matrix.machine }})" 
 
   build:
     name: Linux (18.04, static)
@@ -68,9 +78,15 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build with GCC 11 in the aom-testing ubuntu2004 image (as SVT-AV1's own GitLab Linux builds)
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           docker run --rm -v "$PWD:/src" -w /src -e CC=gcc-11 -e CXX=g++-11 \
             -e CFLAGS="-Werror -Wshadow -pipe" \
             -e CXXFLAGS="-Werror -Wshadow -pipe" \
@@ -88,6 +104,9 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Linux (18.04, static)" build
 
   build-avx512:
     name: Linux (18.04, static, avx512)
@@ -100,9 +119,15 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build with GCC 11 in the aom-testing ubuntu2004 image (as SVT-AV1's own GitLab Linux builds)
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           docker run --rm -v "$PWD:/src" -w /src -e CC=gcc-11 -e CXX=g++-11 \
             -e CFLAGS="-Werror -Wshadow -pipe" \
             -e CXXFLAGS="-Werror -Wshadow -pipe" \
@@ -120,6 +145,9 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Linux (18.04, static, avx512)" build
 
   build-debug:
     name: Linux (18.04, static, debug)
@@ -132,9 +160,15 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build with GCC 11 in the aom-testing ubuntu2004 image (as SVT-AV1's own GitLab Linux builds)
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           docker run --rm -v "$PWD:/src" -w /src -e CC=gcc-11 -e CXX=g++-11 \
             -e CFLAGS="-Werror -Wshadow -pipe" \
             -e CXXFLAGS="-Werror -Wshadow -pipe" \
@@ -152,14 +186,24 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Linux (18.04, static, debug)" build
 
   cleanup-mac:
     name: Cleanup (mac)
     if: ${{ inputs.mac }}
     runs-on: [self-hosted, R2R-Macos1]
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Cleanup
         run: |
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           rm -rf /Users/Nightly_Script/bitstreams || true
           rm -rf /Users/Weekend_Script/bitstreams || true
           rm -rf /Users/CI_Script/bitstreams || true
@@ -168,6 +212,9 @@ jobs:
           curl -sSLo /Users/CI_Script/PyFeaturesControl.py "https://gitlab.com/api/v4/projects/21956795/repository/files/.gitlab%2Fworkflows%2Fweekend-testing%2FPyFeaturesControl%2Epy/raw?ref=ci-build-testing"
           curl -sSLo /Users/CI_Script/PyIssueTracker.py "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master"
           chmod +x /Users/CI_Script/PyFeaturesControl.py /Users/CI_Script/PyIssueTracker.py
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (mac)" 
 
   build-mac:
     name: macOS (Release)
@@ -181,13 +228,19 @@ jobs:
           ref: ${{ env.SVT_REF }}
           fetch-depth: 0
           fetch-tags: true
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - name: Build
         env:
           CFLAGS: -Werror -Wshadow -pipe
           CXXFLAGS: -Werror -Wshadow -pipe
           LDFLAGS: -Werror -Wshadow -pipe
         run: |
-          echo "Testing AOMediaCodec/SVT-AV1 $SVT_REF = $(git rev-parse HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+          exec > >(tee -a "$RUNNER_TEMP/step.log") 2>&1
           cmake --version
           nasm -v || { echo "Install nasm on the Mac (brew install nasm)"; exit 1; }
           cmake -B Build -DREPRODUCIBLE_BUILDS=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX=/usr/local
@@ -201,6 +254,9 @@ jobs:
             SvtAv1EncApp
             SvtAv1DecApp
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "macOS (Release)" build
 
   r2r-ubuntu13:
     name: ${{ matrix.label }}
@@ -223,6 +279,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -232,7 +294,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu13-part-two:
     name: ${{ matrix.label }}
@@ -252,6 +317,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -261,7 +332,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu13-crf:
     name: ${{ matrix.label }}
@@ -280,6 +354,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -289,7 +369,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu13-mr:
     name: ${{ matrix.label }}
@@ -314,6 +397,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -323,7 +412,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu13-mr-1lp:
     name: ${{ matrix.label }}
@@ -341,6 +433,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -350,7 +448,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu13-highlp:
     name: ${{ matrix.label }}
@@ -370,6 +471,12 @@ jobs:
       debug: ${{ matrix.debug }}
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -379,7 +486,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu10-low-delay:
     name: ${{ matrix.label }}
@@ -403,6 +513,12 @@ jobs:
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
       special_param: ${{ matrix.special_param }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -412,7 +528,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu10-fast-decode2:
     name: ${{ matrix.label }}
@@ -438,6 +557,12 @@ jobs:
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
       special_param: ${{ matrix.special_param }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -447,7 +572,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   r2r-ubuntu12-fast-decode:
     name: ${{ matrix.label }}
@@ -473,6 +601,12 @@ jobs:
       cpu_use_divisor: ${{ matrix.cpu_use_divisor }}
       special_param: ${{ matrix.special_param }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -482,7 +616,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m 0 --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10:
     name: ${{ matrix.label }}
@@ -547,6 +684,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -556,7 +699,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-compare:
     name: ${{ matrix.label }}
@@ -584,6 +730,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -593,7 +745,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-two:
     name: ${{ matrix.label }}
@@ -610,6 +765,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -619,7 +780,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-three:
     name: ${{ matrix.label }}
@@ -636,6 +800,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -645,7 +815,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-four:
     name: ${{ matrix.label }}
@@ -663,6 +836,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -672,7 +851,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-five:
     name: ${{ matrix.label }}
@@ -691,6 +873,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -700,7 +888,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-six:
     name: ${{ matrix.label }}
@@ -719,6 +910,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -728,7 +925,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-seven:
     name: ${{ matrix.label }}
@@ -751,6 +951,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -760,7 +966,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu10-part-eight:
     name: ${{ matrix.label }}
@@ -794,6 +1003,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -803,7 +1018,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11:
     name: ${{ matrix.label }}
@@ -860,6 +1078,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -869,7 +1093,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-part-two:
     name: ${{ matrix.label }}
@@ -901,6 +1128,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -910,7 +1143,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-part-three:
     name: ${{ matrix.label }}
@@ -931,6 +1167,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -940,7 +1182,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-part-four:
     name: ${{ matrix.label }}
@@ -965,6 +1210,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -974,7 +1225,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-part-five:
     name: ${{ matrix.label }}
@@ -1004,6 +1258,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1013,7 +1273,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-part-six:
     name: ${{ matrix.label }}
@@ -1034,6 +1297,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1043,7 +1312,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu11-compare:
     name: ${{ matrix.label }}
@@ -1062,6 +1334,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1071,7 +1349,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   avx2-comparison-ubuntu11:
     name: avx2 comparison Ubuntu11
@@ -1083,6 +1364,12 @@ jobs:
       test: avx2_comparison
       debug: 0
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1092,7 +1379,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "avx2 comparison Ubuntu11" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   avx512-comparison-ubuntu11:
     name: avx512 comparison Ubuntu11
@@ -1103,6 +1393,12 @@ jobs:
       test: avx512_comparison
       debug: 0
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static-avx512
@@ -1112,7 +1408,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "avx512 comparison Ubuntu11" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   sse42-comparison-ubuntu11:
     name: sse42 comparison Ubuntu11
@@ -1123,6 +1422,12 @@ jobs:
       test: sse4_2_comparison
       debug: 0
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1132,7 +1437,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "sse42 comparison Ubuntu11" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   c-comparison-ubuntu11:
     name: c comparison Ubuntu11
@@ -1143,6 +1451,12 @@ jobs:
       test: c_comparison
       debug: 0
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static
@@ -1152,7 +1466,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "c comparison Ubuntu11" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu12-debug-a:
     name: ${{ matrix.label }}
@@ -1204,6 +1521,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static-debug
@@ -1213,7 +1536,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   features-ubuntu12-debug-b:
     name: ${{ matrix.label }}
@@ -1262,6 +1588,12 @@ jobs:
       test: ${{ matrix.test }}
       debug: ${{ matrix.debug }}
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: linux-static-debug
@@ -1271,7 +1603,10 @@ jobs:
           [ ! -f SvtAv1DecApp ] || chmod +x SvtAv1DecApp
           cp /home/CI_Script/PyFeaturesControl.py .
           cp /home/CI_Script/scripts/yuv_library.py .
-          python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+          bash ci/av1/run_test.sh "${{ matrix.label }}" python2 PyFeaturesControl.py -t $test -d $debug -p "$special_param" -m $WEEKEND --cpu_use_divisor "$cpu_use_divisor"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-still-image:
     name: Mac arm_still_image
@@ -1284,6 +1619,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -1294,7 +1635,10 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_still_image" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-rtc-test:
     name: Mac arm_rtc_test
@@ -1307,6 +1651,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -1317,7 +1667,10 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_rtc_test" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   mac-arm-rtc-r2r-test:
     name: Mac arm_rtc_r2r_test
@@ -1330,6 +1683,12 @@ jobs:
       debug: 0
       cpu_use_divisor: 3
     steps:
+      - name: Get the CI scripts
+        uses: actions/checkout@v7
+        with:
+          path: ci
+          sparse-checkout: av1
+          persist-credentials: false
       - uses: actions/download-artifact@v8
         with:
           name: macos-release
@@ -1340,9 +1699,12 @@ jobs:
           cp /Users/CI_Script/PyFeaturesControl.py . || true
           test -f /Users/CI_Script/scripts/yuv_library.py && cp /Users/CI_Script/scripts/yuv_library.py . || true
           which python2 && python2 -V
-          python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
+          bash ci/av1/run_test.sh "Mac arm_rtc_r2r_test" python2 PyFeaturesControl.py -t "$test" -d "${debug:-0}" -p "${special_param:-}" -m "${WEEKEND:-nightly}" --cpu_use_divisor "${cpu_use_divisor:-3}"
 
   # Jobs commented out in the GitLab file (kept out here too): Mac still_image_test, Mac arm_c_comparison, Mac arm_neon_comparison
+      - name: Results
+        if: ${{ always() }}
+        run: python3 ci/av1/job_summary.py "$RUNNER_TEMP/av1_results" >> "$GITHUB_STEP_SUMMARY"
 
   # SVT-AV2 nightly (code 0A0), per machine: Cleanup, Check and the two Builds start at once with SVT-AV1
   # (av2-prep.yml); the SVT-AV2 test jobs (av2-test.yml) start as soon as that machine's own SVT-AV1 jobs are

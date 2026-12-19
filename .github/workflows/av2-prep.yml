@@ -31,7 +31,12 @@ jobs:
         with:
           path: ci
           persist-credentials: false
-      - run: bash ci/av2/ci_cleanup.sh ${{ github.run_id }}
+      - name: Cleanup
+        shell: bash
+        run: bash ci/av2/ci_cleanup.sh ${{ github.run_id }} 2>&1 | tee "$RUNNER_TEMP/step.log"
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "SVT-AV2 Cleanup (${{ inputs.machine }})"
 
   check:
     name: SVT-AV2 Check (${{ inputs.machine }})
@@ -44,7 +49,11 @@ jobs:
           path: ci
           persist-credentials: false
       - name: Tools, disk, memory, avmdec, clips
-        run: bash ci/av2/ci_check.sh ${{ github.run_id }}
+        shell: bash
+        run: bash ci/av2/ci_check.sh ${{ github.run_id }} 2>&1 | tee "$RUNNER_TEMP/step.log"
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "SVT-AV2 Check (${{ inputs.machine }})"
 
   build:
     name: SVT-AV2 Build ${{ matrix.type }} (${{ inputs.machine }})
@@ -68,10 +77,14 @@ jobs:
           fetch-depth: 1
           persist-credentials: false
       - name: Build svtav2 ${{ matrix.type }} and smoke check
-        run: bash ci/av2/ci_build.sh svt-av2 ${{ matrix.type }} ${{ github.run_id }}
+        shell: bash
+        run: bash ci/av2/ci_build.sh svt-av2 ${{ matrix.type }} ${{ github.run_id }} 2>&1 | tee "$RUNNER_TEMP/step.log"
       - uses: actions/upload-artifact@v7
         if: ${{ failure() }}
         with:
           name: av2-build-${{ matrix.type }}-${{ inputs.machine }}
           path: build_${{ matrix.type }}.log
           retention-days: 30
+      - name: Result
+        if: ${{ always() }}
+        run: bash ci/av1/job_result.sh "${{ job.status }}" "SVT-AV2 Build ${{ matrix.type }} (${{ inputs.machine }})"

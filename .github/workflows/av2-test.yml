@@ -52,7 +52,14 @@ jobs:
           path: ci
           persist-credentials: false
       - name: Run the cases
-        run: bash ci/av2/ci_job.sh ${{ inputs.run }} ${{ inputs.machine }} ${{ matrix.part.key }} ${{ github.run_id }} "$RUNNER_TEMP/av2"
+        shell: bash
+        run: bash ci/av2/ci_job.sh ${{ inputs.run }} ${{ inputs.machine }} ${{ matrix.part.key }} ${{ github.run_id }} "$RUNNER_TEMP/av2" 2>&1 | tee "$RUNNER_TEMP/step.log"
+      - name: Result
+        # only when the job stopped before writing its table of cases (timeout, cancel, setup error)
+        if: ${{ always() }}
+        run: |
+          [ -f "$RUNNER_TEMP/av2/.summary_done" ] || bash ci/av1/job_result.sh "${{ job.status }}" \
+            "SVT-AV2 ${{ inputs.run }} ${{ matrix.part.name }} (${{ inputs.machine }}): stopped before the end" - "$RUNNER_TEMP/step.log"
       - name: Keep the results
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
