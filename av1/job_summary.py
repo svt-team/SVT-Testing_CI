@@ -5,6 +5,7 @@ PyFeaturesControl.py printed). Reads what av1/run_test.sh kept:
 """
 import ast
 import glob
+import json
 import os
 import re
 import sys
@@ -23,6 +24,25 @@ def read_meta(path):
                 k, v = line.rstrip('\n').split('=', 1)
                 m[k] = v
     return m
+
+
+def read_hangs(path):
+    """Message lines for the hung encodes av1/hang_watch.py wrote to <prefix>.hang."""
+    msgs = []
+    if not os.path.exists(path):
+        return msgs
+    with open(path, errors='replace') as f:
+        for line in f:
+            try:
+                h = json.loads(line)
+            except ValueError:
+                continue
+            msgs += ['%s %s; ran %s min, %s s of CPU' % (h.get('prog', ''), h.get('why', ''), h.get('run_min', '?'),
+                                                         h.get('cpu_s', '?')),
+                     '  threads (state, wait point): %s' % (h.get('threads') or '-'),
+                     '  last output: %s' % (h.get('progress') or '-'),
+                     '  command: %s' % clean(h.get('cmd', ''))]
+    return msgs
 
 
 def clean(line):
@@ -146,6 +166,12 @@ def main():
                 why = [('This test expects the encoder to reject the settings; it did not', [x for x in lines if x.strip()][-25:])]
             if not why:
                 why = [('Exit code %s; last lines of the output' % rc, [x for x in lines if x.strip()][-25:])]
+        hangs = read_hangs(mp[:-5] + '.hang')
+        if hangs:
+            if res == '✅ PASS':
+                res, why = '❌ FAIL', []
+            why = [('Encode hung: stopped by the hang detector (av1/hang_watch.py)', hangs)] + \
+                  [w for w in why if not w[0].startswith(('Exit code', 'Stopped'))]
         if res != '✅ PASS':
             nfail += 1
             details.append((res, label, m, why))
@@ -168,7 +194,7 @@ def main():
         if m.get('params'):
             out.append('Extra options: `%s`\n' % m['params'])
         for reason, msgs in why:
-            n_msg = len([x for x in msgs if not x.startswith('Bitstream name')])
+            n_msg = len([x for x in msgs if not x.startswith(('Bitstream name', ' '))])
             out.append('**%s**%s' % (reason, ' (%d)' % n_msg if n_msg > 1 and not reason.startswith(('Exit code', 'Stopped')) else ''))
             if msgs:
                 shown = msgs[:MAX_LINES]
