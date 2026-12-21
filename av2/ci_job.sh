@@ -10,7 +10,9 @@ MODE=${1:?mode}; LABEL=${2:?label}; PART=${3:?part}; ID=${4:?run id}; D=${5:?job
 CACHE=${SVT_CI_CACHE:-$HOME/svt_ci_cache}
 AVM=$CACHE/avmdec-${AVM_TAG:-v1.0.0}
 SUM=${GITHUB_STEP_SUMMARY:-/dev/null}
-H=$(hostname)
+H=$LABEL
+# the run number shifts the clip rotation (every job of a run gets the same list; the next run takes the next clips)
+if [ -n "${SVT_AV2_SEED:-}" ]; then python3 "$KIT/make_tests.py" --seed "$SVT_AV2_SEED" --quiet || exit 1; fi
 rm -rf "$D"; mkdir -p "$D/bin"
 cp "$KIT"/runner.py "$KIT"/summarize.py "$KIT"/cases.jsonl "$KIT"/clips.json "$D"/
 ln -s "$CACHE/run-$ID/bin/rel" "$D/bin/rel"

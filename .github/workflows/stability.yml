@@ -1,10 +1,10 @@
-# SVT-AV1 and SVT-AV2 stability tests on the supermicro self-hosted runners (and jimmy for the AV1 Mac jobs).
+# SVT-AV1 and SVT-AV2 stability tests on the self-hosted runners Ubuntu10-14 (and R2R-Macos1 for the AV1 Mac jobs).
 #
 # Start:  Actions -> Stability tests -> Run workflow. Pick the run, the SVT-AV1 / SVT-AV2 branch, tag or commit,
 #         then "Run workflow". The run codes: 0 = nightly, 1 = weekend, Q = quick check;
 #         A1 = SVT-AV1, A2 = SVT-AV2, A0 = both. SVT-AV2 on each machine: Cleanup -> Check -> Build Release +
 #         Debug at the start, then its test jobs (one per test group); with A0 the test jobs of a machine wait for
-#         that machine's SVT-AV1 jobs (supermicro4 has none; quick check: SVT-AV1 first).
+#         that machine's SVT-AV1 jobs (Ubuntu13 has none; quick check: SVT-AV1 first).
 # Stop:   open the run, "Cancel workflow" (top right). The runners kill the jobs' processes on the machines.
 #
 # The first job ("What this run tests") turns each branch into its commit, so every job of the run tests the same
@@ -40,14 +40,14 @@ on:
         description: SVT-AV2 branch, tag or commit
         default: master
       mac:
-        description: Run the SVT-AV1 Mac jobs (jimmy)
+        description: Run the SVT-AV1 Mac jobs (R2R-Macos1)
         type: boolean
         default: true
       quick_machine:
         description: Quick check machine
         type: choice
-        options: [supermicro2, supermicro3, supermicro5, supermicro1, supermicro4]
-        default: supermicro2
+        options: [Ubuntu11, Ubuntu12, Ubuntu14, Ubuntu10, Ubuntu13]
+        default: Ubuntu11
 
 permissions:
   contents: read
@@ -87,7 +87,7 @@ jobs:
             *)  kind=quick;   av2_run=validate ;;
           esac
           case $code in *A0) av1=1; av2=1 ;; *A1) av1=1; av2= ;; *A2) av1=; av2=1 ;; esac
-          quick_label=Ubuntu$((9 + ${QUICK#supermicro}))
+          quick_label=$QUICK
           if [ $kind = quick ]; then av2_machines="[\"$quick_label\"]"
           else av2_machines='["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]'; fi
 
@@ -115,16 +115,12 @@ jobs:
             commit AOMediaCodec/SVT-AV2 "$AV2_REF"; av2_ref=$sha
             rows+=("| SVT-AV2 | \`$AV2_REF\` = $line |")
           fi
-          mac=; [ -n "$av1" ] && [ "$MAC" = true ] && mac=" + jimmy (Mac)"
+          mac=; [ -n "$av1" ] && [ "$MAC" = true ] && mac=" + R2R-Macos1 (Mac)"
           case $kind in
             quick) rows+=("| Machines | $QUICK$mac |") ;;
-            *) [ -n "$av1" ] && rows+=("| Machines SVT-AV1 | supermicro1, 2, 3, 5$mac |")
-               [ -n "$av2" ] && rows+=("| Machines SVT-AV2 | supermicro2, 3, 4, 5$([ -n "$av1" ] && echo '; prepared at the start, tests on supermicro4 at once, on supermicro2, 3 and 5 each when its own SVT-AV1 jobs are done') |") ;;
+            *) [ -n "$av1" ] && rows+=("| Machines SVT-AV1 | Ubuntu10, 11, 12, 14$mac |")
+               [ -n "$av2" ] && rows+=("| Machines SVT-AV2 | Ubuntu11, 12, 13, 14$([ -n "$av1" ] && echo '; prepared at the start, tests on Ubuntu13 at once, on Ubuntu11, 12 and 14 each when its own SVT-AV1 jobs are done') |") ;;
           esac
-          if [ -n "$av1" ]; then
-            where=$([ $kind = quick ] && echo "$QUICK" || echo "supermicro1, 2, 3 and 5")
-            rows+=("| Note | SVT-AV1 empties /dev/shm/bitstreams on $where |")
-          fi
           {
             echo "## $RUN"
             echo

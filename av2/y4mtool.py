@@ -7,6 +7,7 @@
   y4mtool.py views   out.y4m W H X0,X1,..  in.y4m   (multi-view: crops of W x H at the X offsets, interleaved per time instant)
   y4mtool.py toyuv   in.y4m out.yuv
   y4mtool.py wrap    in.yuv out.y4m W H FPS FMT     (FMT 420, 420p10 ...; raw -> y4m)
+  y4mtool.py wrapcut in.yuv out.y4m W H NUM:DEN FMT COUNT   (raw -> y4m, the first COUNT frames only)
   y4mtool.py gen     out.y4m W H N black|noise
   y4mtool.py info    in.y4m
 """
@@ -150,6 +151,21 @@ def main():
                 if len(d) < size:
                     break
                 o.write(b"FRAME\n" + d)
+        os.replace(dst + ".tmp", dst)
+    elif op == "wrapcut":
+        src, dst, w, ht, fps, fmt, count = a[1], a[2], int(a[3]), int(a[4]), a[5], a[6], int(a[7])
+        size = geom({"w": w, "h": ht, "c": fmt})[5]
+        extra = " XYSCSS=%s" % fmt.upper() if "p1" in fmt else ""
+        n = 0
+        with open(src, "rb") as f, open(dst + ".tmp", "wb") as o:
+            o.write(("YUV4MPEG2 W%d H%d F%s Ip A1:1 C%s%s\n" % (w, ht, fps, fmt, extra)).encode())
+            while n < count:
+                d = f.read(size)
+                if len(d) < size:
+                    break
+                o.write(b"FRAME\n" + d)
+                n += 1
+        assert n == count, "%s has only %d frames" % (src, n)
         os.replace(dst + ".tmp", dst)
     elif op == "gen":
         dst, w, ht, n, kind = a[1], int(a[2]), int(a[3]), int(a[4]), a[5]

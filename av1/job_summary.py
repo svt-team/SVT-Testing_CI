@@ -159,8 +159,7 @@ def main():
     else:
         head = '## ❌ FAIL: ' + ('%d of %d tests did not pass' % (nfail, n) if n > 1 else first)
     out.append(head)
-    host = read_meta(metas[0]).get('host', '')
-    out.append('\n%s%s\n' % (version or 'SVT-AV1', ' on %s' % host if host else ''))
+    out.append('\n%s\n' % (version or 'SVT-AV1'))
     out.append('| Result | Test | Build | Presets | Encodes | Time |')
     out.append('|---|---|---|---|---|---|')
     out.extend(rows)

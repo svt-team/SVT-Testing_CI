@@ -20,6 +20,7 @@ permissions:
 
 env:
   AVM_TAG: v1.0.0
+  SVT_LABEL: ${{ inputs.machine }}   # the machine in job summaries (runner label)
 
 jobs:
   cleanup:

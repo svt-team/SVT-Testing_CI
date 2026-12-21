@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """SVT-AV2 manual stability run: runs the cases of one machine.
 
-  python3 runner.py --list split_4m/supermicro2.txt --jobs 24          # the real run
+  python3 runner.py --list split_weekend_4m/Ubuntu11.txt --jobs 24          # the real run
   python3 runner.py --list all --validate --jobs 30                      # quick accept/reject check (5 frames, M5)
 
 Layout under ROOT (the folder of this script):
@@ -238,7 +238,7 @@ def do_task(case, k, clipinfo, opts):
     chk = case["check"]
     want_recon = not opts.validate and chk in ("conform", "nocrash", "multipass") or (chk in ("r2r", "compare") and k == 0)
     want_recon = want_recon and not opts.validate
-    r = dict(task=tid, case=case["id"], test=case["test"], k=k, check=chk, host=os.uname()[1], outcome="", detail="",
+    r = dict(task=tid, case=case["id"], test=case["test"], k=k, check=chk, host=(os.environ.get("SVT_LABEL") or os.uname()[1]), outcome="", detail="",
              enc_md5=None, dec_md5=None, recon_md5=None, seconds=0.0, cmd="")
     timeout = 600 if opts.validate else case["timeout"]
     wait_for_memory(need_gb(case, clipinfo) if not opts.validate else 1.0)
@@ -394,7 +394,7 @@ def main():
 
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
-    print("%s: %d cases, %d tasks, %d jobs%s" % (os.uname()[1], len(ids), total, opts.jobs,
+    print("%s: %d cases, %d tasks, %d jobs%s" % ((os.environ.get("SVT_LABEL") or os.uname()[1]), len(ids), total, opts.jobs,
                                                  " (validate)" if opts.validate else ""), flush=True)
     with ThreadPoolExecutor(max_workers=opts.jobs) as ex:
         list(ex.map(one, tasks))

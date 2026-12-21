@@ -1,5 +1,5 @@
 #!/bin/bash
-# Installs, or moves to this repo, the GitHub Actions self-hosted runner on jimmy (Mac mini M2).
+# Installs, or moves to this repo, the GitHub Actions self-hosted runner of the Mac (label R2R-Macos1).
 # One runner (8 GB RAM), label R2R-Macos1, run as gitlab-runner like the GitLab Mac runner. It is installed as a
 # LaunchDaemon so it runs with nobody logged in (GitHub's own svc.sh on macOS makes a LaunchAgent, which only runs
 # while that user is logged in).
@@ -49,13 +49,13 @@ if [ -f "$D/.runner" ]; then
 elif [ -x "$D/config.sh" ]; then
     cd "$D"
     sudo -u $RUNNER_USER env HOME=$BASE PATH="$RUN_PATH" PYENV_ROOT=$BASE/.pyenv ./config.sh --unattended \
-        --url "$REPO_URL" --token "$TOKEN" --name jimmy-1 --labels R2R-Macos1 --work _work --replace
+        --url "$REPO_URL" --token "$TOKEN" --name R2R-Macos1-1 --labels R2R-Macos1 --work _work --replace
 else
     sudo -u $RUNNER_USER mkdir -p "$D"
     sudo -u $RUNNER_USER tar xzf "$TGZ" -C "$D"
     cd "$D"
     sudo -u $RUNNER_USER env HOME=$BASE PATH="$RUN_PATH" PYENV_ROOT=$BASE/.pyenv ./config.sh --unattended \
-        --url "$REPO_URL" --token "$TOKEN" --name jimmy-1 --labels R2R-Macos1 --work _work
+        --url "$REPO_URL" --token "$TOKEN" --name R2R-Macos1-1 --labels R2R-Macos1 --work _work
 fi
 
 cat > "$PLIST" <<EOF
@@ -84,4 +84,4 @@ chown root:wheel "$PLIST"
 chmod 644 "$PLIST"
 launchctl bootstrap system "$PLIST" 2>/dev/null || launchctl kickstart -k system/$NAME
 
-echo "Done. Check: repo Settings -> Actions -> Runners should list jimmy-1 as Idle with label R2R-Macos1."
+echo "Done. Check: repo Settings -> Actions -> Runners should list R2R-Macos1-1 as Idle with label R2R-Macos1."

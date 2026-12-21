@@ -21,6 +21,8 @@ permissions:
 
 env:
   AVM_TAG: v1.0.0
+  SVT_LABEL: ${{ inputs.machine }}   # the machine in job summaries (runner label)
+  SVT_AV2_SEED: ${{ github.run_number }}   # shifts the clip rotation: each run takes the next SVT-AV1 clips
 
 jobs:
   list:
@@ -34,6 +36,7 @@ jobs:
           persist-credentials: false
       - id: list
         run: |
+          python3 av2/make_tests.py --seed "$SVT_AV2_SEED" --quiet
           python3 av2/ci_jobs.py --mode ${{ inputs.run }} --label ${{ inputs.machine }} | tee -a "$GITHUB_STEP_SUMMARY"
           echo "parts=$(python3 av2/ci_jobs.py --mode ${{ inputs.run }} --label ${{ inputs.machine }} --matrix)" >> "$GITHUB_OUTPUT"
 

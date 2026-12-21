@@ -13,7 +13,7 @@ SUM=${GITHUB_STEP_SUMMARY:-/dev/null}
 MIN_DISK_GB=${MIN_DISK_GB:-50}
 bad=0
 row() { echo "| $1 | $2 | $3 |" | tee -a "$SUM"; [ "$3" = OK ] || bad=1; }
-{ echo "### SVT-AV2 Check on $(hostname)"; echo "| Check | Found | |"; echo "|---|---|---|"; } | tee -a "$SUM"
+{ echo "### SVT-AV2 Check on ${SVT_LABEL:-$(hostname)}"; echo "| Check | Found | |"; echo "|---|---|---|"; } | tee -a "$SUM"
 for t in git cmake make gcc g++ ninja nasm python3 flock md5sum; do
   if command -v $t >/dev/null; then row "$t" "$($t --version 2>&1 | head -1 | cut -c1-60)" OK
   else row "$t" "missing" FAIL; fi
@@ -47,7 +47,7 @@ fi
 row "avmdec" "AVM $AVM_TAG, md5 $(md5sum < "$AVM" | cut -c1-8)" OK
 echo "== clips"
 mkdir -p "$CACHE/clips" "$CACHE/kit"
-cp "$KIT"/prep_clips.sh "$KIT"/y4mtool.py "$CACHE/kit/"
+cp "$KIT"/prep_clips.sh "$KIT"/y4mtool.py "$KIT"/av1_clips.tsv "$CACHE/kit/"
 ln -sfn "$CACHE/clips" "$CACHE/kit/clips"
 (cd "$CACHE/kit" && bash prep_clips.sh)          # makes only the clips that are missing
 n=$(python3 -c "import json,os,sys; c=json.load(open('$KIT/clips.json')); m=[v['file'] for v in c.values() if not os.path.exists(os.path.join('$CACHE/clips', v['file']))]; print(len(c)-len(m), 'of', len(c), *m[:5])")

@@ -1,122 +1,1354 @@
 {
- "c480": {
-  "file": "c480.y4m",
+ "corrupt480": {
+  "file": "corrupt480.y4m",
   "w": 852,
   "h": 480,
   "args": [],
-  "desc": "Sarnoff 852x480 8-bit natural"
+  "desc": "SVT-AV1 8bit,8bit_VBR: 8bit/corrupted_source_852x480_100frame.y4m"
  },
- "c480r": {
-  "file": "c480r.y4m",
-  "w": 852,
-  "h": 480,
-  "args": [],
-  "desc": "RAND 852x480 8-bit (high-detail synthetic)"
- },
- "c360": {
-  "file": "c360.y4m",
-  "w": 640,
-  "h": 360,
-  "args": [],
-  "desc": "station2 640x360 8-bit natural"
- },
- "c240": {
-  "file": "c240.y4m",
-  "w": 426,
-  "h": 240,
-  "args": [],
-  "desc": "mozzoom 426x240 8-bit (zoom motion)"
- },
- "c720": {
-  "file": "c720.y4m",
-  "w": 1280,
-  "h": 720,
-  "args": [],
-  "desc": "LiveMusic UGC 1280x720 8-bit"
- },
- "c1080": {
-  "file": "c1080.y4m",
+ "aspen_1080p_60f_10bit": {
+  "file": "aspen_1080p_60f_10bit.y4m",
   "w": 1920,
   "h": 1080,
   "args": [],
-  "desc": "Netflix BoxingPractice 1920x1080 8-bit"
+  "desc": "SVT-AV1 10bit: 10bit/aspen_1080p_60f_10bit.yuv"
+ },
+ "Cactus_10bit_1920x1080_50Hz_P420": {
+  "file": "Cactus_10bit_1920x1080_50Hz_P420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit,10bit_VBR: 10bit/Cactus_10bit_1920x1080_50Hz_P420.yuv"
+ },
+ "DOTA2_60f_420_10bit": {
+  "file": "DOTA2_60f_420_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 1080p_clipset,60f_clipset,bufferInput_clipset,filmgrain10bit_clips,test_set_seq_table,undershoot_clipset: test_set_seq_table/10bit/DOTA2_60f_420_10bit.yuv"
+ },
+ "ducks_take_off_1080p50_60f_10bit": {
+  "file": "ducks_take_off_1080p50_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/ducks_take_off_1080p50_60f_10bit.yuv"
+ },
+ "guitar_hdr_amazon_1080p": {
+  "file": "guitar_hdr_amazon_1080p.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/guitar_hdr_amazon_1080p.y4m"
+ },
+ "MINECRAFT_60f_420_10bit": {
+  "file": "MINECRAFT_60f_420_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/MINECRAFT_60f_420_10bit.yuv"
+ },
+ "Netflix_Boat_1920x1080_60fps_8bit_420_60f_10bit": {
+  "file": "Netflix_Boat_1920x1080_60fps_8bit_420_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/Netflix_Boat_1920x1080_60fps_8bit_420_60f_10bit.yuv"
+ },
+ "Netflix_FoodMarket_1920x1080_60fps_8bit_420_60f_10bit": {
+  "file": "Netflix_FoodMarket_1920x1080_60fps_8bit_420_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 1080p_clipset,10bit,60f_clipset,bufferInput_clipset,filmgrain10bit_clips,test_set_seq_table,undershoot_clipset: 10bit/Netflix_FoodMarket_1920x1080_60fps_8bit_420_60f_10bit.yuv"
+ },
+ "Netflix_SquareAndTimelapse_1920x1080_60fps_8bit_420_60f_10bit": {
+  "file": "Netflix_SquareAndTimelapse_1920x1080_60fps_8bit_420_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/Netflix_SquareAndTimelapse_1920x1080_60fps_8bit_420_60f_10bit.yuv"
+ },
+ "rush_hour_1080p25_60f_10bit": {
+  "file": "rush_hour_1080p25_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/rush_hour_1080p25_60f_10bit.yuv"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_0": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_0.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_0.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_1": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_1.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_1.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_10": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_10.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_11": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_11.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_11.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_12": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_12.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_12.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_13": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_13.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_13.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_14": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_14.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_14.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_15": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_15.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_15.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_16": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_16.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_16.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_17": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_17.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_17.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_18": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_18.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_18.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_19": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_19.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_19.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_2": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_2.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_20": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_20.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_20.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_21": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_21.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_21.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_22": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_22.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_22.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_23": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_23.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_23.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_24": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_24.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_24.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_25": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_25.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_25.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_26": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_26.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_26.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_27": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_27.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_27.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_28": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_28.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_28.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_29": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_29.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_29.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_3": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_3.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_3.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_30": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_30.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_30.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_31": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_31.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_31.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_4": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_4.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_4.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_5": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_5.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_5.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_6": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_6.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_6.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_7": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_7.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_7.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_8": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_8.y4m"
+ },
+ "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_9": {
+  "file": "SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_9.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_9.y4m"
+ },
+ "STARCRAFT_60f_420_10bit": {
+  "file": "STARCRAFT_60f_420_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit_VBR: 10bit_VBR/STARCRAFT_60f_420_10bit.yuv"
+ },
+ "touchdown_pass_1080p_60f_10bit": {
+  "file": "touchdown_pass_1080p_60f_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/touchdown_pass_1080p_60f_10bit.yuv"
+ },
+ "Animation_1080P-4be3_horizontal_clip_1_k_4": {
+  "file": "Animation_1080P-4be3_horizontal_clip_1_k_4.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/Animation_1080P-4be3_horizontal_clip_1_k_4.y4m"
+ },
+ "AOV5_1920x1080_60_8bit_420": {
+  "file": "AOV5_1920x1080_60_8bit_420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/AOV5_1920x1080_60_8bit_420.y4m"
+ },
+ "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_15": {
+  "file": "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_15.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_15.y4m"
+ },
+ "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_25": {
+  "file": "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_25.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_25.y4m"
+ },
+ "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_35": {
+  "file": "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_35.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_35.y4m"
+ },
+ "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_45": {
+  "file": "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_45.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_45.y4m"
+ },
+ "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_5": {
+  "file": "Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_5.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_5.y4m"
+ },
+ "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_0": {
+  "file": "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_0.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_0.y4m"
+ },
+ "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_10": {
+  "file": "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_10.y4m"
+ },
+ "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_20": {
+  "file": "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_20.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_20.y4m"
+ },
+ "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_25": {
+  "file": "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_25.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_25.y4m"
+ },
+ "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_5": {
+  "file": "Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_5.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_5.y4m"
+ },
+ "CosmosLaundromat_2k24p_HDR_P3PQ_0": {
+  "file": "CosmosLaundromat_2k24p_HDR_P3PQ_0.y4m",
+  "w": 2048,
+  "h": 858,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CosmosLaundromat_2k24p_HDR_P3PQ_0.y4m"
+ },
+ "CosmosLaundromat_2k24p_HDR_P3PQ_15": {
+  "file": "CosmosLaundromat_2k24p_HDR_P3PQ_15.y4m",
+  "w": 2048,
+  "h": 858,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CosmosLaundromat_2k24p_HDR_P3PQ_15.y4m"
+ },
+ "CosmosLaundromat_2k24p_HDR_P3PQ_25": {
+  "file": "CosmosLaundromat_2k24p_HDR_P3PQ_25.y4m",
+  "w": 2048,
+  "h": 858,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CosmosLaundromat_2k24p_HDR_P3PQ_25.y4m"
+ },
+ "CosmosLaundromat_2k24p_HDR_P3PQ_35": {
+  "file": "CosmosLaundromat_2k24p_HDR_P3PQ_35.y4m",
+  "w": 2048,
+  "h": 858,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CosmosLaundromat_2k24p_HDR_P3PQ_35.y4m"
+ },
+ "CosmosLaundromat_2k24p_HDR_P3PQ_5": {
+  "file": "CosmosLaundromat_2k24p_HDR_P3PQ_5.y4m",
+  "w": 2048,
+  "h": 858,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CosmosLaundromat_2k24p_HDR_P3PQ_5.y4m"
+ },
+ "crowd_run_1080p50_8bit": {
+  "file": "crowd_run_1080p50_8bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 capped_CRF_deviation_clipset: capped_CRF/crowd_run_1080p50_8bit.y4m"
+ },
+ "Gaming_1080P-2927_horizontal_clip_2_k_10": {
+  "file": "Gaming_1080P-2927_horizontal_clip_2_k_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/Gaming_1080P-2927_horizontal_clip_2_k_10.y4m"
+ },
+ "Gaming_1080P-2e97_horizontal_clip_2_k_8": {
+  "file": "Gaming_1080P-2e97_horizontal_clip_2_k_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/Gaming_1080P-2e97_horizontal_clip_2_k_8.y4m"
+ },
+ "Gaming_1080P-4865_horizontal_clip_1_k_1": {
+  "file": "Gaming_1080P-4865_horizontal_clip_1_k_1.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/Gaming_1080P-4865_horizontal_clip_1_k_1.y4m"
+ },
+ "Gaming_1080P-51fc_horizontal_clip_2_k_2": {
+  "file": "Gaming_1080P-51fc_horizontal_clip_2_k_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/Gaming_1080P-51fc_horizontal_clip_2_k_2.y4m"
+ },
+ "HowTo_1080P-13aa_horizontal_clip_1_k_8": {
+  "file": "HowTo_1080P-13aa_horizontal_clip_1_k_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,8bit_VBR: 8bit/HowTo_1080P-13aa_horizontal_clip_1_k_8.y4m"
+ },
+ "life_1080p30_60f": {
+  "file": "life_1080p30_60f.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 1080p_clipset,60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/life_1080p30_60f.yuv"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_0": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_0.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_0.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_10": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_10.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_20": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_20.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_20.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_30": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_30.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_30.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_40": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_40.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_40.y4m"
+ },
+ "Netflix_BoxingPractice_1920x1080_8bit_60Hz_P420": {
+  "file": "Netflix_BoxingPractice_1920x1080_8bit_60Hz_P420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Netflix_BoxingPractice_1920x1080_8bit_60Hz_P420.y4m"
+ },
+ "Netflix_SquareAndTimelapse_1920x1080_8bit_60Hz_P420": {
+  "file": "Netflix_SquareAndTimelapse_1920x1080_8bit_60Hz_P420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Netflix_SquareAndTimelapse_1920x1080_8bit_60Hz_P420.y4m"
+ },
+ "Netflix_WindAndNature_1920x1080_8bit_60Hz_P420": {
+  "file": "Netflix_WindAndNature_1920x1080_8bit_60Hz_P420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Netflix_WindAndNature_1920x1080_8bit_60Hz_P420.y4m"
+ },
+ "rush_hour_1080p25_60f": {
+  "file": "rush_hour_1080p25_60f.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 1080p_clipset,60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/rush_hour_1080p25_60f.yuv"
+ },
+ "Skater227_1920x1080_30fps_8bit": {
+  "file": "Skater227_1920x1080_30fps_8bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 4ss_clips_for_hang_check,long_clip_set: long_clip/Skater227_1920x1080_30fps_8bit.y4m"
+ },
+ "Sports_1080P-6571_horizontal_clip_0_k_4": {
+  "file": "Sports_1080P-6571_horizontal_clip_0_k_4.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-6571_horizontal_clip_0_k_4.y4m"
+ },
+ "Sports_1080P-6710_horizontal_clip_0_k_1": {
+  "file": "Sports_1080P-6710_horizontal_clip_0_k_1.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-6710_horizontal_clip_0_k_1.y4m"
+ },
+ "Sports_1080P-7203_horizontal_clip_0_k_8": {
+  "file": "Sports_1080P-7203_horizontal_clip_0_k_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-7203_horizontal_clip_0_k_8.y4m"
+ },
+ "Sports_1080P-76a2_horizontal_clip_1_k_3": {
+  "file": "Sports_1080P-76a2_horizontal_clip_1_k_3.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-76a2_horizontal_clip_1_k_3.y4m"
+ },
+ "Sports_1080P-78fa_horizontal_clip_2_k_2": {
+  "file": "Sports_1080P-78fa_horizontal_clip_2_k_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-78fa_horizontal_clip_2_k_2.y4m"
+ },
+ "STARCRAFT_60f_420": {
+  "file": "STARCRAFT_60f_420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/STARCRAFT_60f_420.yuv"
+ },
+ "TelevisionClip_1080P-0604_horizontal_clip_0_k_2": {
+  "file": "TelevisionClip_1080P-0604_horizontal_clip_0_k_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 1080p_clipset,8bit,test_set_seq_table,undershoot_clipset: 8bit/TelevisionClip_1080P-0604_horizontal_clip_0_k_2.y4m"
+ },
+ "TelevisionClip_1080P-3758_horizontal_clip_0_k_1": {
+  "file": "TelevisionClip_1080P-3758_horizontal_clip_0_k_1.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-3758_horizontal_clip_0_k_1.y4m"
+ },
+ "TelevisionClip_1080P-3758_horizontal_clip_1_k_4": {
+  "file": "TelevisionClip_1080P-3758_horizontal_clip_1_k_4.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-3758_horizontal_clip_1_k_4.y4m"
+ },
+ "TelevisionClip_1080P-401e_horizontal_clip_2_k_8": {
+  "file": "TelevisionClip_1080P-401e_horizontal_clip_2_k_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-401e_horizontal_clip_2_k_8.y4m"
+ },
+ "TelevisionClip_1080P-4c24_horizontal_clip_0_k_5": {
+  "file": "TelevisionClip_1080P-4c24_horizontal_clip_0_k_5.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-4c24_horizontal_clip_0_k_5.y4m"
+ },
+ "TelevisionClip_1080P-5278_horizontal_clip_1_k_2": {
+  "file": "TelevisionClip_1080P-5278_horizontal_clip_1_k_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-5278_horizontal_clip_1_k_2.y4m"
+ },
+ "TelevisionClip_1080P-6282_horizontal_clip_1_k_4": {
+  "file": "TelevisionClip_1080P-6282_horizontal_clip_1_k_4.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-6282_horizontal_clip_1_k_4.y4m"
+ },
+ "TelevisionClip_1080P-63e6_horizontal_clip_2_k_2": {
+  "file": "TelevisionClip_1080P-63e6_horizontal_clip_2_k_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/TelevisionClip_1080P-63e6_horizontal_clip_2_k_2.y4m"
+ },
+ "Vlog_1080P-010b_horizontal_clip_1_k_5": {
+  "file": "Vlog_1080P-010b_horizontal_clip_1_k_5.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-010b_horizontal_clip_1_k_5.y4m"
+ },
+ "Vlog_1080P-1f0a_horizontal_clip_0_k_10": {
+  "file": "Vlog_1080P-1f0a_horizontal_clip_0_k_10.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-1f0a_horizontal_clip_0_k_10.y4m"
+ },
+ "Vlog_1080P-2cda_horizontal_clip_0_k_1": {
+  "file": "Vlog_1080P-2cda_horizontal_clip_0_k_1.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-2cda_horizontal_clip_0_k_1.y4m"
+ },
+ "Vlog_1080P-5904_horizontal_clip_0_k_7": {
+  "file": "Vlog_1080P-5904_horizontal_clip_0_k_7.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-5904_horizontal_clip_0_k_7.y4m"
+ },
+ "Vlog_1080P-5a19_horizontal_clip_0_k_8": {
+  "file": "Vlog_1080P-5a19_horizontal_clip_0_k_8.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-5a19_horizontal_clip_0_k_8.y4m"
+ },
+ "Vlog_1080P-75b0_horizontal_clip_0_k_7": {
+  "file": "Vlog_1080P-75b0_horizontal_clip_0_k_7.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vlog_1080P-75b0_horizontal_clip_0_k_7.y4m"
+ },
+ "Wheat_1920x1080": {
+  "file": "Wheat_1920x1080.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 4ss_clips_for_hang_check,8bit,long_clip_set: 8bit/Wheat_1920x1080.y4m"
+ },
+ "WorldCupFarSky_1920x1080_30p": {
+  "file": "WorldCupFarSky_1920x1080_30p.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/WorldCupFarSky_1920x1080_30p.y4m"
  },
  "c478_10": {
   "file": "c478_10.y4m",
   "w": 854,
   "h": 478,
   "args": [],
-  "desc": "BalloonFestival 854x478 10-bit (odd height)"
+  "desc": "SVT-AV1 10bit: 10bit/BalloonFestival_854x478_24fps_10bit.y4m"
  },
- "c360_10": {
-  "file": "c360_10.y4m",
-  "w": 640,
-  "h": 360,
-  "args": [],
-  "desc": "red_kayak 640x360 10-bit natural"
- },
- "c720_10": {
-  "file": "c720_10.y4m",
+ "dark720p_60f_10bit": {
+  "file": "dark720p_60f_10bit.y4m",
   "w": 1280,
   "h": 720,
   "args": [],
-  "desc": "LiveMusic 1280x720 converted to 10-bit"
+  "desc": "SVT-AV1 10bit,10bit_VBR: 10bit/dark720p_60f_10bit.yuv"
  },
- "c1080_10": {
-  "file": "c1080_10.y4m",
+ "gipsrestat720p_60f_10bit": {
+  "file": "gipsrestat720p_60f_10bit.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 10bit_VBR: 10bit_VBR/gipsrestat720p_60f_10bit.yuv"
+ },
+ "kirland360p_60f_10bit": {
+  "file": "kirland360p_60f_10bit.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 10bit,10bit_VBR: 10bit/kirland360p_60f_10bit.yuv"
+ },
+ "KristenAndSara_1280x720_60f_10bit": {
+  "file": "KristenAndSara_1280x720_60f_10bit.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 10bit: 10bit/KristenAndSara_1280x720_60f_10bit.yuv"
+ },
+ "Netflix_BarScene_1280x720_60fps_true_10bit_420_60f": {
+  "file": "Netflix_BarScene_1280x720_60fps_true_10bit_420_60f.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 60f_clipset,bufferInput_clipset,filmgrain10bit_clips,test_set_seq_table: test_set_seq_table/10bit/Netflix_BarScene_1280x720_60fps_true_10bit_420_60f.yuv"
+ },
+ "Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit": {
+  "file": "Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 10bit,10bit_VBR: 10bit/Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit.yuv"
+ },
+ "red_kayak_360p_60f_10bit": {
+  "file": "red_kayak_360p_60f_10bit.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 10bit,360p_clipset,60f_clipset,bufferInput_clipset,filmgrain10bit_clips,issue1939,test_set_seq_table,undershoot_clipset: 10bit/red_kayak_360p_60f_10bit.yuv"
+ },
+ "shields_640x360_60f_10bit": {
+  "file": "shields_640x360_60f_10bit.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 360p_clipset,60f_clipset,bufferInput_clipset,filmgrain10bit_clips,issue1939,test_set_seq_table,undershoot_clipset: test_set_seq_table/10bit/shields_640x360_60f_10bit.yuv"
+ },
+ "speed_bag_640x360_60f_10bit": {
+  "file": "speed_bag_640x360_60f_10bit.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 10bit,10bit_VBR: 10bit/speed_bag_640x360_60f_10bit.yuv"
+ },
+ "vidyo4_720p_60fps_60f_10bit": {
+  "file": "vidyo4_720p_60fps_60f_10bit.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 10bit,60f_clipset,bufferInput_clipset,filmgrain10bit_clips,test_set_seq_table,undershoot_clipset: 10bit/vidyo4_720p_60fps_60f_10bit.yuv"
+ },
+ "Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720": {
+  "file": "Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720.y4m"
+ },
+ "Animation_720p": {
+  "file": "Animation_720p.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Animation_720p.y4m"
+ },
+ "blue_sky_360p_60f": {
+  "file": "blue_sky_360p_60f.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 360p_clipset,60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/blue_sky_360p_60f.yuv"
+ },
+ "c480": {
+  "file": "c480.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "SVT-AV1 8bit,8bit_VBR: 8bit/Sarnoff_852x480_8bit_60Hz_P420_100frame.y4m"
+ },
+ "c480r": {
+  "file": "c480r.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "SVT-AV1 8bit,8bit_VBR: 8bit/RAND_852x480_8bit_30Hz_P420_100frame.y4m"
+ },
+ "c720": {
+  "file": "c720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-14af_horizontal_clip_0_k_6_1280x720.y4m"
+ },
+ "CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720": {
+  "file": "CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720.y4m"
+ },
+ "Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720": {
+  "file": "Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720.y4m"
+ },
+ "Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720": {
+  "file": "Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720.y4m"
+ },
+ "Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720": {
+  "file": "Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720.y4m"
+ },
+ "Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720": {
+  "file": "Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720.y4m"
+ },
+ "gipsrestat720p_60f": {
+  "file": "gipsrestat720p_60f.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/gipsrestat720p_60f.yuv"
+ },
+ "kirland360p_60f": {
+  "file": "kirland360p_60f.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 8bit_VBR: 8bit_VBR/kirland360p_60f.yuv"
+ },
+ "KristenAndSara_1280x720_60f": {
+  "file": "KristenAndSara_1280x720_60f.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/KristenAndSara_1280x720_60f.yuv"
+ },
+ "Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720": {
+  "file": "Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720.y4m"
+ },
+ "LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720": {
+  "file": "LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720.y4m"
+ },
+ "LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720": {
+  "file": "LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720.y4m"
+ },
+ "LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720": {
+  "file": "LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720.y4m"
+ },
+ "LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720": {
+  "file": "LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720.y4m"
+ },
+ "LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720": {
+  "file": "LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720.y4m"
+ },
+ "LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720": {
+  "file": "LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720.y4m"
+ },
+ "LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720": {
+  "file": "LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720.y4m"
+ },
+ "LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720": {
+  "file": "LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720.y4m"
+ },
+ "LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720": {
+  "file": "LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720.y4m"
+ },
+ "LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720": {
+  "file": "LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720.y4m"
+ },
+ "mozzoom_240p": {
+  "file": "mozzoom_240p.y4m",
+  "w": 426,
+  "h": 240,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/mozzoom_240p.y4m"
+ },
+ "MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720": {
+  "file": "MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720.y4m"
+ },
+ "MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720": {
+  "file": "MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720.y4m"
+ },
+ "MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720": {
+  "file": "MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720.y4m"
+ },
+ "Netflix_BarScene_640x360_lanc_8bit_60Hz_P420": {
+  "file": "Netflix_BarScene_640x360_lanc_8bit_60Hz_P420.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 issue1939: issue1939/Netflix_BarScene_640x360_lanc_8bit_60Hz_P420.y4m"
+ },
+ "Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f": {
+  "file": "Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f.yuv"
+ },
+ "NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720": {
+  "file": "NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720.y4m"
+ },
+ "NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720": {
+  "file": "NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720.y4m"
+ },
+ "NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720": {
+  "file": "NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720.y4m"
+ },
+ "NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720": {
+  "file": "NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720.y4m"
+ },
+ "PartyScene_832x480_50": {
+  "file": "PartyScene_832x480_50.y4m",
+  "w": 832,
+  "h": 480,
+  "args": [],
+  "desc": "SVT-AV1 partyScene_test_set: all_intra/PartyScene_832x480_50.y4m"
+ },
+ "Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720": {
+  "file": "Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720.y4m"
+ },
+ "Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720": {
+  "file": "Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720.y4m"
+ },
+ "Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720": {
+  "file": "Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720.y4m"
+ },
+ "Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720": {
+  "file": "Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720.y4m"
+ },
+ "station2_360p25_60f": {
+  "file": "station2_360p25_60f.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/station2_360p25_60f.yuv"
+ },
+ "testsrc_852x480_100frame_420p": {
+  "file": "testsrc_852x480_100frame_420p.y4m",
+  "w": 852,
+  "h": 480,
+  "args": [],
+  "desc": "SVT-AV1 8bit,8bit_VBR: 8bit/testsrc_852x480_100frame_420p.y4m"
+ },
+ "thaloundeskmtg360p_60f": {
+  "file": "thaloundeskmtg360p_60f.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 360p_clipset,60f_clipset,test_set_seq_table,undershoot_clipset: test_set_seq_table/8bit/thaloundeskmtg360p_60f.yuv"
+ },
+ "VerticalVideo_360P-579c": {
+  "file": "VerticalVideo_360P-579c.y4m",
+  "w": 600,
+  "h": 600,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_360P-579c.y4m"
+ },
+ "VerticalVideo_360P-52c1": {
+  "file": "VerticalVideo_360P-52c1.y4m",
+  "w": 202,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_360P-52c1.y4m"
+ },
+ "VerticalVideo_480P-419c": {
+  "file": "VerticalVideo_480P-419c.y4m",
+  "w": 480,
+  "h": 848,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_480P-419c.y4m"
+ },
+ "VerticalVideo_480P-51b7": {
+  "file": "VerticalVideo_480P-51b7.y4m",
+  "w": 608,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_480P-51b7.y4m"
+ },
+ "VerticalVideo_720P-44de": {
+  "file": "VerticalVideo_720P-44de.y4m",
+  "w": 720,
+  "h": 1280,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_720P-44de.y4m"
+ },
+ "VerticalVideo_720P-6580": {
+  "file": "VerticalVideo_720P-6580.y4m",
+  "w": 720,
+  "h": 1280,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/VerticalVideo_720P-6580.y4m"
+ },
+ "Vertical_DJ_1080x1920_24p": {
+  "file": "Vertical_DJ_1080x1920_24p.y4m",
+  "w": 1080,
+  "h": 1920,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vertical_DJ_1080x1920_24p.y4m"
+ },
+ "Vertical_Frog_24p_1080x1920": {
+  "file": "Vertical_Frog_24p_1080x1920.y4m",
+  "w": 1080,
+  "h": 1920,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vertical_Frog_24p_1080x1920.y4m"
+ },
+ "Vertical_Moon_5994_1080x1920": {
+  "file": "Vertical_Moon_5994_1080x1920.y4m",
+  "w": 1080,
+  "h": 1920,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Vertical_Moon_5994_1080x1920.y4m"
+ },
+ "BigBuckBunnyStudio_1920x1080_60p_8byuv420": {
+  "file": "BigBuckBunnyStudio_1920x1080_60p_8byuv420.y4m",
   "w": 1920,
   "h": 1080,
   "args": [],
-  "desc": "Netflix Boat 1920x1080 10-bit"
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/BigBuckBunnyStudio_1920x1080_60p_8byuv420.y4m"
+ },
+ "KristenAndSaraScreen_1920x1080_60p_8byuv420p": {
+  "file": "KristenAndSaraScreen_1920x1080_60p_8byuv420p.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/KristenAndSaraScreen_1920x1080_60p_8byuv420p.y4m"
+ },
+ "MobileDeviceScreenSharing": {
+  "file": "MobileDeviceScreenSharing.y4m",
+  "w": 1078,
+  "h": 2220,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/MobileDeviceScreenSharing.y4m"
+ },
+ "MobileDeviceScreenSharing_1078x2220_15fps": {
+  "file": "MobileDeviceScreenSharing_1078x2220_15fps.y4m",
+  "w": 1078,
+  "h": 2220,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/MobileDeviceScreenSharing_1078x2220_15fps.y4m"
+ },
+ "MobileDeviceScreenSharing_1080p": {
+  "file": "MobileDeviceScreenSharing_1080p.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/MobileDeviceScreenSharing_1080p.y4m"
+ },
+ "MobileDeviceScreenSharing_1080p_2": {
+  "file": "MobileDeviceScreenSharing_1080p_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/MobileDeviceScreenSharing_1080p_2.y4m"
  },
  "sc1080": {
   "file": "sc1080.y4m",
   "w": 1920,
   "h": 1080,
   "args": [],
-  "desc": "Slides1 1920x1080 8-bit screen content"
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/Slides1_1920x1080_30fps_8bit_420.y4m"
  },
- "sc1080b": {
-  "file": "sc1080b.y4m",
+ "SceneComposition_1": {
+  "file": "SceneComposition_1.y4m",
   "w": 1920,
   "h": 1080,
   "args": [],
-  "desc": "MobileDeviceScreenSharing 1920x1080 8-bit screen content"
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/SceneComposition_1.y4m"
+ },
+ "SceneComposition_1920x1080_15fps": {
+  "file": "SceneComposition_1920x1080_15fps.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/SceneComposition_1920x1080_15fps.y4m"
+ },
+ "SceneComposition_2": {
+  "file": "SceneComposition_2.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/SceneComposition_2.y4m"
+ },
+ "SceneComposition_3": {
+  "file": "SceneComposition_3.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/SceneComposition_3.y4m"
+ },
+ "Slides2_1920x1080_30fps_8bit_420": {
+  "file": "Slides2_1920x1080_30fps_8bit_420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/Slides2_1920x1080_30fps_8bit_420.y4m"
+ },
+ "Spreadsheet_1920x1080_30fps_8bit_420": {
+  "file": "Spreadsheet_1920x1080_30fps_8bit_420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 8bit,sc_test_set: 8bit/Spreadsheet_1920x1080_30fps_8bit_420.y4m"
+ },
+ "wikipedia_420": {
+  "file": "wikipedia_420.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 sc_test_set: sc_test_set/wikipedia_420.y4m"
+ },
+ "wikipedia_420_10bit": {
+  "file": "wikipedia_420_10bit.y4m",
+  "w": 1920,
+  "h": 1080,
+  "args": [],
+  "desc": "SVT-AV1 10bit,sc_test_set: 10bit/wikipedia_420_10bit.y4m"
+ },
+ "Agapanthus_Postbloom2": {
+  "file": "Agapanthus_Postbloom2.y4m",
+  "w": 1208,
+  "h": 948,
+  "args": [],
+  "desc": "SVT-AV1 still_image: ctc_f1_f2_still_image/Agapanthus_Postbloom2.y4m"
+ },
+ "Berlin-Fernsehturm": {
+  "file": "Berlin-Fernsehturm.y4m",
+  "w": 1290,
+  "h": 856,
+  "args": [],
+  "desc": "SVT-AV1 still_image: ctc_f1_f2_still_image/Berlin-Fernsehturm.y4m"
+ },
+ "Big_Easy_chair": {
+  "file": "Big_Easy_chair.y4m",
+  "w": 1196,
+  "h": 1008,
+  "args": [],
+  "desc": "SVT-AV1 still_image: ctc_f1_f2_still_image/Big_Easy_chair.y4m"
+ },
+ "BlueSky_360p25": {
+  "file": "BlueSky_360p25.y4m",
+  "w": 640,
+  "h": 360,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/BlueSky_360p25.y4m"
+ },
+ "Butterfly": {
+  "file": "Butterfly.y4m",
+  "w": 1420,
+  "h": 918,
+  "args": [],
+  "desc": "SVT-AV1 still_image: ctc_f1_f2_still_image/Butterfly.y4m"
+ },
+ "ControlledBurn_1280x720p30_420": {
+  "file": "ControlledBurn_1280x720p30_420.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/ControlledBurn_1280x720p30_420.y4m"
+ },
+ "DrivingPOV_1280x720p_5994_10bit_420": {
+  "file": "DrivingPOV_1280x720p_5994_10bit_420.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/DrivingPOV_1280x720p_5994_10bit_420.y4m"
+ },
+ "FourPeople_480x270_60": {
+  "file": "FourPeople_480x270_60.y4m",
+  "w": 480,
+  "h": 270,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/FourPeople_480x270_60.y4m"
+ },
+ "Johnny_1280x720_60": {
+  "file": "Johnny_1280x720_60.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/Johnny_1280x720_60.y4m"
+ },
+ "KristenAndSara_1280x720_60": {
+  "file": "KristenAndSara_1280x720_60.y4m",
+  "w": 1280,
+  "h": 720,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/KristenAndSara_1280x720_60.yuv"
+ },
+ "ParkJoy_480x270_50": {
+  "file": "ParkJoy_480x270_50.y4m",
+  "w": 480,
+  "h": 270,
+  "args": [],
+  "desc": "SVT-AV1 all_intra: all_intra/ParkJoy_480x270_50.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_128x64": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_128x64.y4m",
+  "w": 128,
+  "h": 64,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_128x64.y4m"
+ },
+ "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_64x128": {
+  "file": "Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_64x128.y4m",
+  "w": 64,
+  "h": 128,
+  "args": [],
+  "desc": "SVT-AV1 8bit: 8bit/Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_64x128.y4m"
  },
  "sc720_10": {
   "file": "sc720_10.y4m",
   "w": 1280,
   "h": 720,
   "args": [],
-  "desc": "Spreadsheet 1280x720 converted to 10-bit screen content"
- },
- "vert360": {
-  "file": "vert360.y4m",
-  "w": 202,
-  "h": 360,
-  "args": [],
-  "desc": "VerticalVideo 202x360 (portrait, odd width/2)"
- },
- "vert1080": {
-  "file": "vert1080.y4m",
-  "w": 1080,
-  "h": 1920,
-  "args": [],
-  "desc": "Vertical Frog 1080x1920 (portrait)"
- },
- "t128x64": {
-  "file": "t128x64.y4m",
-  "w": 128,
-  "h": 64,
-  "args": [],
-  "desc": "128x64 tiny"
- },
- "t64x128": {
-  "file": "t64x128.y4m",
-  "w": 64,
-  "h": 128,
-  "args": [],
-  "desc": "64x128 tiny"
+  "desc": "Spreadsheet (SVT-AV1 sc_test_set) scaled to 1280x720 10-bit"
  },
  "o177x145": {
   "file": "o177x145.y4m",
@@ -180,20 +1412,6 @@
   "h": 480,
   "args": [],
   "desc": "15 frames Sarnoff + 15 frames RAND (hard scene cut)"
- },
- "corrupt480": {
-  "file": "corrupt480.y4m",
-  "w": 852,
-  "h": 480,
-  "args": [],
-  "desc": "corrupted_source 852x480 from the AV1 junk test"
- },
- "still360": {
-  "file": "still360.y4m",
-  "w": 640,
-  "h": 360,
-  "args": [],
-  "desc": "BlueSky 360p (still image tests, 1 frame used)"
  },
  "c480_422": {
   "file": "c480_422.y4m",

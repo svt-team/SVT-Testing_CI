@@ -1,10 +1,10 @@
 #!/bin/bash
-# Installs, or moves to this repo, the 4 GitHub Actions self-hosted runners of one supermicro (4 copies = 4 jobs at
+# Installs, or moves to this repo, the 4 GitHub Actions self-hosted runners of one Linux machine (4 copies = 4 jobs at
 # once). They run as gitlab-runner, so the jobs keep their access to /home/CI_Script, the clip library and
 # /dev/shm/bitstreams. A runner copy that is registered to another repo (Mo-Amine93/SVT-AV1-nightly-weekend) is
 # stopped, unregistered locally and registered here; its folder and runner version are kept.
 #
-#   sudo bash setup_runners.sh            # label from the host name: supermicro1-5 = Ubuntu10-14
+#   sudo bash setup_runners.sh Ubuntu11   # the machine's runner label (Ubuntu10..Ubuntu14); runners <label>-1..4
 #
 # It asks for the registration token: repo Settings -> Actions -> Runners -> New self-hosted runner (the token after
 # --token on that page; it works for 1 hour and for all the machines).
@@ -18,9 +18,9 @@ BASE=/home/gitlab-runner
 TGZ=$BASE/actions-runner-linux-x64-$VER.tar.gz
 
 [ "$(id -u)" = 0 ] || { echo "run it with sudo"; exit 1; }
-H=$(hostname)
-case "$H" in supermicro[1-5]) LABEL=Ubuntu$((9 + ${H#supermicro})) ;; *) LABEL=${1:?"usage: sudo bash $0 [Ubuntu10..14]"} ;; esac
-echo "$H -> label $LABEL, repo $REPO_URL"
+LABEL=${1:?"usage: sudo bash $0 Ubuntu10..Ubuntu14 (the machine's runner label)"}
+case "$LABEL" in Ubuntu1[0-4]) ;; *) echo "label $LABEL: want Ubuntu10..Ubuntu14"; exit 1 ;; esac
+echo "label $LABEL, repo $REPO_URL"
 
 read -rsp "Registration token: " TOKEN; echo
 
@@ -47,9 +47,9 @@ for i in 1 2 3 4; do
     fi
     cd "$D"
     sudo -u $RUNNER_USER ./config.sh --unattended --url "$REPO_URL" --token "$TOKEN" \
-        --name "$H-$i" --labels "$LABEL" --work _work --replace
+        --name "$LABEL-$i" --labels "$LABEL" --work _work --replace
     ./svc.sh install $RUNNER_USER
     ./svc.sh start
 done
 
-echo "Done. Check: repo Settings -> Actions -> Runners should list $H-1..4 as Idle with label $LABEL."
+echo "Done. Check: repo Settings -> Actions -> Runners should list $LABEL-1..4 as Idle with label $LABEL."

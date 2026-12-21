@@ -15,11 +15,11 @@ on:
         type: string
         default: ''
       mac:
-        description: also run the Mac jobs (jimmy, runner label R2R-Macos1)
+        description: also run the Mac jobs (runner label R2R-Macos1)
         type: boolean
         default: true
       av2_ref:
-        description: SVT-AV2 commit to test on supermicro2-5, each machine after its own SVT-AV1 jobs (code 1A0; empty = none)
+        description: SVT-AV2 commit to test on Ubuntu11-14, each machine after its own SVT-AV1 jobs (code 1A0; empty = none)
         type: string
         default: ''
 
@@ -3006,72 +3006,72 @@ jobs:
 
   # SVT-AV2 weekend (code 1A0), per machine: Cleanup, Check and the two Builds start at once with SVT-AV1
   # (av2-prep.yml); the SVT-AV2 test jobs (av2-test.yml) start as soon as that machine's own SVT-AV1 jobs are
-  # done, pass or fail, so no machine waits for the slowest one; supermicro4 has no SVT-AV1 job. Each needs list
+  # done, pass or fail, so no machine waits for the slowest one; Ubuntu13 has no SVT-AV1 job. Each needs list
   # = the jobs above whose runs-on is that machine's label: keep it in step when a job moves to another machine.
   # The summary of all machines is the av2-summary job of stability.yml.
-  av2-prep-supermicro2:
-    name: SVT-AV2 prepare supermicro2
+  av2-prep-ubuntu11:
+    name: SVT-AV2 prepare Ubuntu11
     if: ${{ inputs.av2_ref != '' }}
     uses: ./.github/workflows/av2-prep.yml
     with:
       machine: Ubuntu11
       ref: ${{ inputs.av2_ref }}
 
-  av2-supermicro2:
-    name: SVT-AV2 tests supermicro2
-    needs: [av2-prep-supermicro2, cleanup, lane-ubuntu11-1, lane-ubuntu11-2, lane-ubuntu11-3, lane-ubuntu11-4]
-    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-supermicro2.result == 'success' }}
+  av2-ubuntu11:
+    name: SVT-AV2 tests Ubuntu11
+    needs: [av2-prep-ubuntu11, cleanup, lane-ubuntu11-1, lane-ubuntu11-2, lane-ubuntu11-3, lane-ubuntu11-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-ubuntu11.result == 'success' }}
     uses: ./.github/workflows/av2-test.yml
     with:
       machine: Ubuntu11
       run: weekend
 
-  av2-prep-supermicro3:
-    name: SVT-AV2 prepare supermicro3
+  av2-prep-ubuntu12:
+    name: SVT-AV2 prepare Ubuntu12
     if: ${{ inputs.av2_ref != '' }}
     uses: ./.github/workflows/av2-prep.yml
     with:
       machine: Ubuntu12
       ref: ${{ inputs.av2_ref }}
 
-  av2-supermicro3:
-    name: SVT-AV2 tests supermicro3
-    needs: [av2-prep-supermicro3, cleanup, lane-ubuntu12-1, lane-ubuntu12-2, lane-ubuntu12-3, lane-ubuntu12-4]
-    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-supermicro3.result == 'success' }}
+  av2-ubuntu12:
+    name: SVT-AV2 tests Ubuntu12
+    needs: [av2-prep-ubuntu12, cleanup, lane-ubuntu12-1, lane-ubuntu12-2, lane-ubuntu12-3, lane-ubuntu12-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-ubuntu12.result == 'success' }}
     uses: ./.github/workflows/av2-test.yml
     with:
       machine: Ubuntu12
       run: weekend
 
-  av2-prep-supermicro4:
-    name: SVT-AV2 prepare supermicro4
+  av2-prep-ubuntu13:
+    name: SVT-AV2 prepare Ubuntu13
     if: ${{ inputs.av2_ref != '' }}
     uses: ./.github/workflows/av2-prep.yml
     with:
       machine: Ubuntu13
       ref: ${{ inputs.av2_ref }}
 
-  av2-supermicro4:
-    name: SVT-AV2 tests supermicro4
-    needs: [av2-prep-supermicro4]
-    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-supermicro4.result == 'success' }}
+  av2-ubuntu13:
+    name: SVT-AV2 tests Ubuntu13
+    needs: [av2-prep-ubuntu13]
+    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-ubuntu13.result == 'success' }}
     uses: ./.github/workflows/av2-test.yml
     with:
       machine: Ubuntu13
       run: weekend
 
-  av2-prep-supermicro5:
-    name: SVT-AV2 prepare supermicro5
+  av2-prep-ubuntu14:
+    name: SVT-AV2 prepare Ubuntu14
     if: ${{ inputs.av2_ref != '' }}
     uses: ./.github/workflows/av2-prep.yml
     with:
       machine: Ubuntu14
       ref: ${{ inputs.av2_ref }}
 
-  av2-supermicro5:
-    name: SVT-AV2 tests supermicro5
-    needs: [av2-prep-supermicro5, cleanup, lane-ubuntu14-1, lane-ubuntu14-2, lane-ubuntu14-3, lane-ubuntu14-4]
-    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-supermicro5.result == 'success' }}
+  av2-ubuntu14:
+    name: SVT-AV2 tests Ubuntu14
+    needs: [av2-prep-ubuntu14, cleanup, lane-ubuntu14-1, lane-ubuntu14-2, lane-ubuntu14-3, lane-ubuntu14-4]
+    if: ${{ !cancelled() && inputs.av2_ref != '' && needs.av2-prep-ubuntu14.result == 'success' }}
     uses: ./.github/workflows/av2-test.yml
     with:
       machine: Ubuntu14

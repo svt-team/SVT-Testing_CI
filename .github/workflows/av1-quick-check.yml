@@ -1,5 +1,5 @@
 # SVT-AV1 quick check (~1 h): the real Cleanup and builds of the nightly, then 4 lanes like the weekend on one
-# machine (R2R, Low Delay, Fast Decode, MR, debug, features, reference + Compare tests) and the 3 Mac tests on jimmy.
+# machine (R2R, Low Delay, Fast Decode, MR, debug, features, reference + Compare tests) and the 3 Mac tests on R2R-Macos1.
 # Called by stability.yml (codes QA0 and QA1).
 name: SVT-AV1 quick check
 
@@ -7,11 +7,11 @@ on:
   workflow_call:
     inputs:
       machine:
-        description: runner label of the supermicro to check
+        description: runner label of the machine to check (Ubuntu10..Ubuntu14)
         type: string
         default: Ubuntu11
       mac:
-        description: also run the Mac jobs (jimmy, runner label R2R-Macos1)
+        description: also run the Mac jobs (runner label R2R-Macos1)
         type: boolean
         default: true
       ref:

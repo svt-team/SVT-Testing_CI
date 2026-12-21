@@ -2,7 +2,7 @@
 
 Encoder: SVT-AV2 master (built Release and Debug on each machine). Decoder: libavm `avmdec` v1.0.0 (the AV2 reference decoder; the same version SVT-AV2's own CI uses).
 
-Every encode is 30 frames (multi-view: 30 time instants), on 1 to 3 clips per test. The low-resolution clips rotate from test to test (8-bit: c480, c360, c480r, c240; 10-bit: c478_10, c360_10). 360 tests, 1128 cases, about 1592 encodes, split over the supermicro machines.
+Every encode is 30 frames (multi-view: 30 time instants), on 1 to 3 clips per test. The clips are the clips of the SVT-AV1 tests (y4m; the SVT-AV1 .yuv clips are wrapped as y4m with the same pixels; 4K left out). They rotate from test to test through the pools below, and each run starts where the previous one stopped (the run number shifts the rotation), so the runs go through all of them. AV2-only special clips (4:2:2/4:4:4, multi-view, tiny sizes, ...) are made from SVT-AV1 clips. 360 tests, 1128 cases, about 1592 encodes, split over the 4 SVT-AV2 machines (Ubuntu11-14). The clip names below are those of the list with run number 0.
 
 Base command: `svtav2 -i <clip> -b out.ivf -n 30 --progress 0 --preset <P> <options> -o recon.yuv`
 
@@ -21,25 +21,25 @@ A crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h
 
 ## Clips
 
-| Clip | Content |
+| Pool | In a clip list | Clips |
+|---|---|---|
+| CORRUPT | (named) | 1: `corrupt480` |
+| HD10 | @HD10 | 44: `aspen_1080p_60f_10bit`, `Cactus_10bit_1920x1080_50Hz_P420`, `DOTA2_60f_420_10bit`, `ducks_take_off_1080p50_60f_10bit`, `guitar_hdr_amazon_1080p`, `MINECRAFT_60f_420_10bit`, `Netflix_Boat_1920x1080_60fps_8bit_420_60f_10bit`, `Netflix_FoodMarket_1920x1080_60fps_8bit_420_60f_10bit`, `Netflix_SquareAndTimelapse_1920x1080_60fps_8bit_420_60f_10bit`, `rush_hour_1080p25_60f_10bit`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_0`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_1`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_10`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_11`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_12`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_13`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_14`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_15`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_16`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_17`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_18`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_19`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_2`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_20`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_21`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_22`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_23`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_24`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_25`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_26`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_27`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_28`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_29`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_3`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_30`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_31`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_4`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_5`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_6`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_7`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_8`, `SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_9`, `STARCRAFT_60f_420_10bit`, `touchdown_pass_1080p_60f_10bit` |
+| HD8 | @HD8 | 56: `Animation_1080P-4be3_horizontal_clip_1_k_4`, `AOV5_1920x1080_60_8bit_420`, `Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_15`, `Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_25`, `Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_35`, `Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_45`, `Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_5`, `Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_0`, `Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_10`, `Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_20`, `Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_25`, `Chimera_DCI4k5994p_HDR_P3PQ_1920x1080_5`, `CosmosLaundromat_2k24p_HDR_P3PQ_0`, `CosmosLaundromat_2k24p_HDR_P3PQ_15`, `CosmosLaundromat_2k24p_HDR_P3PQ_25`, `CosmosLaundromat_2k24p_HDR_P3PQ_35`, `CosmosLaundromat_2k24p_HDR_P3PQ_5`, `crowd_run_1080p50_8bit`, `Gaming_1080P-2927_horizontal_clip_2_k_10`, `Gaming_1080P-2e97_horizontal_clip_2_k_8`, `Gaming_1080P-4865_horizontal_clip_1_k_1`, `Gaming_1080P-51fc_horizontal_clip_2_k_2`, `HowTo_1080P-13aa_horizontal_clip_1_k_8`, `life_1080p30_60f`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_0`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_10`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_20`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_30`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_40`, `Netflix_BoxingPractice_1920x1080_8bit_60Hz_P420`, `Netflix_SquareAndTimelapse_1920x1080_8bit_60Hz_P420`, `Netflix_WindAndNature_1920x1080_8bit_60Hz_P420`, `rush_hour_1080p25_60f`, `Skater227_1920x1080_30fps_8bit`, `Sports_1080P-6571_horizontal_clip_0_k_4`, `Sports_1080P-6710_horizontal_clip_0_k_1`, `Sports_1080P-7203_horizontal_clip_0_k_8`, `Sports_1080P-76a2_horizontal_clip_1_k_3`, `Sports_1080P-78fa_horizontal_clip_2_k_2`, `STARCRAFT_60f_420`, `TelevisionClip_1080P-0604_horizontal_clip_0_k_2`, `TelevisionClip_1080P-3758_horizontal_clip_0_k_1`, `TelevisionClip_1080P-3758_horizontal_clip_1_k_4`, `TelevisionClip_1080P-401e_horizontal_clip_2_k_8`, `TelevisionClip_1080P-4c24_horizontal_clip_0_k_5`, `TelevisionClip_1080P-5278_horizontal_clip_1_k_2`, `TelevisionClip_1080P-6282_horizontal_clip_1_k_4`, `TelevisionClip_1080P-63e6_horizontal_clip_2_k_2`, `Vlog_1080P-010b_horizontal_clip_1_k_5`, `Vlog_1080P-1f0a_horizontal_clip_0_k_10`, `Vlog_1080P-2cda_horizontal_clip_0_k_1`, `Vlog_1080P-5904_horizontal_clip_0_k_7`, `Vlog_1080P-5a19_horizontal_clip_0_k_8`, `Vlog_1080P-75b0_horizontal_clip_0_k_7`, `Wheat_1920x1080`, `WorldCupFarSky_1920x1080_30p` |
+| LOW10 | @10 | 11: `c478_10`, `dark720p_60f_10bit`, `gipsrestat720p_60f_10bit`, `kirland360p_60f_10bit`, `KristenAndSara_1280x720_60f_10bit`, `Netflix_BarScene_1280x720_60fps_true_10bit_420_60f`, `Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit`, `red_kayak_360p_60f_10bit`, `shields_640x360_60f_10bit`, `speed_bag_640x360_60f_10bit`, `vidyo4_720p_60fps_60f_10bit` |
+| LOW8 | @8 | 44: `Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720`, `Animation_720p`, `blue_sky_360p_60f`, `c480`, `c480r`, `c720`, `CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720`, `Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720`, `Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720`, `Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720`, `Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720`, `gipsrestat720p_60f`, `kirland360p_60f`, `KristenAndSara_1280x720_60f`, `Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720`, `LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720`, `LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720`, `LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720`, `LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720`, `LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720`, `LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720`, `LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720`, `LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720`, `LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720`, `LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720`, `mozzoom_240p`, `MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720`, `MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720`, `MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720`, `Netflix_BarScene_640x360_lanc_8bit_60Hz_P420`, `Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f`, `NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720`, `NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720`, `NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720`, `NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720`, `PartyScene_832x480_50`, `Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720`, `Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720`, `Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720`, `Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720`, `station2_360p25_60f`, `testsrc_852x480_100frame_420p`, `thaloundeskmtg360p_60f`, `VerticalVideo_360P-579c` |
+| PORT | @PORT | 5: `VerticalVideo_360P-52c1`, `VerticalVideo_480P-419c`, `VerticalVideo_480P-51b7`, `VerticalVideo_720P-44de`, `VerticalVideo_720P-6580` |
+| PORTHD | @PORTHD | 3: `Vertical_DJ_1080x1920_24p`, `Vertical_Frog_24p_1080x1920`, `Vertical_Moon_5994_1080x1920` |
+| SC | @SC | 14: `BigBuckBunnyStudio_1920x1080_60p_8byuv420`, `KristenAndSaraScreen_1920x1080_60p_8byuv420p`, `MobileDeviceScreenSharing`, `MobileDeviceScreenSharing_1078x2220_15fps`, `MobileDeviceScreenSharing_1080p`, `MobileDeviceScreenSharing_1080p_2`, `sc1080`, `SceneComposition_1`, `SceneComposition_1920x1080_15fps`, `SceneComposition_2`, `SceneComposition_3`, `Slides2_1920x1080_30fps_8bit_420`, `Spreadsheet_1920x1080_30fps_8bit_420`, `wikipedia_420` |
+| SC10 | @SC10 | 1: `wikipedia_420_10bit` |
+| STILL | @STILL | 11: `Agapanthus_Postbloom2`, `Berlin-Fernsehturm`, `Big_Easy_chair`, `BlueSky_360p25`, `Butterfly`, `ControlledBurn_1280x720p30_420`, `DrivingPOV_1280x720p_5994_10bit_420`, `FourPeople_480x270_60`, `Johnny_1280x720_60`, `KristenAndSara_1280x720_60`, `ParkJoy_480x270_50` |
+| TINY | (named) | 2: `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_128x64`, `Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_64x128` |
+| SMALL8 | @s8 | 11: `blue_sky_360p_60f`, `c480`, `c480r`, `kirland360p_60f`, `mozzoom_240p`, `Netflix_BarScene_640x360_lanc_8bit_60Hz_P420`, `PartyScene_832x480_50`, `station2_360p25_60f`, `testsrc_852x480_100frame_420p`, `thaloundeskmtg360p_60f`, `VerticalVideo_360P-579c` |
+| SMALL10 | @s10 | 5: `c478_10`, `kirland360p_60f_10bit`, `red_kayak_360p_60f_10bit`, `shields_640x360_60f_10bit`, `speed_bag_640x360_60f_10bit` |
+
+| AV2-only special clip | Content |
 |---|---|
-| `c480` | Sarnoff 852x480 8-bit natural, 852x480 |
-| `c480r` | RAND 852x480 8-bit (high-detail synthetic), 852x480 |
-| `c360` | station2 640x360 8-bit natural, 640x360 |
-| `c240` | mozzoom 426x240 8-bit (zoom motion), 426x240 |
-| `c720` | LiveMusic UGC 1280x720 8-bit, 1280x720 |
-| `c1080` | Netflix BoxingPractice 1920x1080 8-bit, 1920x1080 |
-| `c478_10` | BalloonFestival 854x478 10-bit (odd height), 854x478 |
-| `c360_10` | red_kayak 640x360 10-bit natural, 640x360 |
-| `c720_10` | LiveMusic 1280x720 converted to 10-bit, 1280x720 |
-| `c1080_10` | Netflix Boat 1920x1080 10-bit, 1920x1080 |
-| `sc1080` | Slides1 1920x1080 8-bit screen content, 1920x1080 |
-| `sc1080b` | MobileDeviceScreenSharing 1920x1080 8-bit screen content, 1920x1080 |
-| `sc720_10` | Spreadsheet 1280x720 converted to 10-bit screen content, 1280x720 |
-| `vert360` | VerticalVideo 202x360 (portrait, odd width/2), 202x360 |
-| `vert1080` | Vertical Frog 1080x1920 (portrait), 1080x1920 |
-| `t128x64` | 128x64 tiny, 128x64 |
-| `t64x128` | 64x128 tiny, 64x128 |
+| `sc720_10` | Spreadsheet (SVT-AV1 sc_test_set) scaled to 1280x720 10-bit, 1280x720 |
 | `o177x145` | 177x145 odd size (crop of c480), 177x145 |
 | `o66x34` | 66x34 odd size, 66x34 |
 | `t16x16` | 16x16, 16x16 |
@@ -49,8 +49,6 @@ A crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h
 | `black480` | flat black 852x480, 852x480 |
 | `noise480` | random noise 852x480, 852x480 |
 | `scene480` | 15 frames Sarnoff + 15 frames RAND (hard scene cut), 852x480 |
-| `corrupt480` | corrupted_source 852x480 from the AV1 junk test, 852x480 |
-| `still360` | BlueSky 360p (still image tests, 1 frame used), 640x360 |
 | `c480_422` | c480 as 4:2:2 8-bit, 852x480 |
 | `c480_444` | c480 as 4:4:4 8-bit, 852x480 |
 | `c480_422_10` | c480 as 4:2:2 10-bit, 852x480 |
@@ -72,263 +70,263 @@ A crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| r2r_ra_crf_default_lp | r2r | `(defaults)` | M2,M5 | c480, c478_10 |  |
-| r2r_ra_crf_lp1 | r2r | `--lp 1` | M2,M5 | c360, c360_10 |  |
-| r2r_ra_crf_lp6 | r2r | `--lp 6` | M2,M5 | c480r, c478_10 |  |
-| r2r_ra_cqp | r2r | `--aq-mode 0 -q 120` | M2,M5 | c240, c360_10 |  |
-| r2r_vbr_1pass | r2r | `--rc 1 --tbr 1000` | M2,M5 | c480, c478_10 |  |
-| r2r_vbr_2pass | r2r | `--passes 2 --rc 1 --tbr 1000` | M2,M5 | c360, c360_10 |  |
-| r2r_capped_crf | r2r | `--mbr 1500` | M2,M5 | c480r, c478_10 |  |
-| r2r_ld_cbr | r2r | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | c240, c360_10 | experimental |
-| r2r_ld_crf | r2r | `--pred-struct 1` | M2,M5 | c480, c478_10 | experimental |
-| r2r_ai | r2r | `--pred-struct 0` | M2,M5 | c360, c360_10 | experimental |
-| r2r_fd1 | r2r | `--fast-decode 1` | M2,M5 | c480r, c478_10 |  |
-| r2r_fd2 | r2r | `--fast-decode 2` | M2,M5 | c240, c360_10 |  |
-| r2r_tune_vmaf | r2r | `--tune 5` | M2,M5 | c480, c478_10 |  |
+| r2r_ra_crf_default_lp | r2r | `(defaults)` | M2,M5 | LOW8: LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| r2r_ra_crf_lp1 | r2r | `--lp 1` | M2,M5 | LOW8: testsrc_852x480_100frame_420p, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| r2r_ra_crf_lp6 | r2r | `--lp 6` | M2,M5 | LOW8: kirland360p_60f, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| r2r_ra_cqp | r2r | `--aq-mode 0 -q 120` | M2,M5 | LOW8: CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720, LOW10: kirland360p_60f_10bit |  |
+| r2r_vbr_1pass | r2r | `--rc 1 --tbr 1000` | M2,M5 | LOW8: Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| r2r_vbr_2pass | r2r | `--passes 2 --rc 1 --tbr 1000` | M2,M5 | LOW8: LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720, LOW10: dark720p_60f_10bit |  |
+| r2r_capped_crf | r2r | `--mbr 1500` | M2,M5 | LOW8: NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| r2r_ld_cbr | r2r | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | LOW8: NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720, LOW10: c478_10 | experimental |
+| r2r_ld_crf | r2r | `--pred-struct 1` | M2,M5 | LOW8: KristenAndSara_1280x720_60f, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit | experimental |
+| r2r_ai | r2r | `--pred-struct 0` | M2,M5 | LOW8: blue_sky_360p_60f, LOW10: speed_bag_640x360_60f_10bit | experimental |
+| r2r_fd1 | r2r | `--fast-decode 1` | M2,M5 | LOW8: c480, LOW10: red_kayak_360p_60f_10bit |  |
+| r2r_fd2 | r2r | `--fast-decode 2` | M2,M5 | LOW8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| r2r_tune_vmaf | r2r | `--tune 5` | M2,M5 | LOW8: Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
 | r2r_422 | r2r | `(defaults)` | M2,M5 | c480_422, c480_422_10 |  |
 | r2r_444 | r2r | `(defaults)` | M2,M5 | c480_444, c480_444_10 |  |
 | r2r_multiview2 | r2r | `--num-views 2 --multiview-interleaved-input 1 --multiview-recon-interleaved 1` | M2,M5 | mv2_480, mv2_478_10 |  |
 | r2r_multiview4 | r2r | `--num-views 4 --multiview-interleaved-input 1 --multiview-recon-interleaved 1` | M2,M5 | mv4_480 |  |
-| r2r_screen_content | r2r | `(defaults)` | M2,M5 | sc1080, sc720_10 |  |
-| r2r_hd | r2r | `(defaults)` | M2,M5 | c1080, c1080_10 |  |
-| r2r_tiles | r2r | `--tile-columns 2 --tile-rows 1` | M2,M5 | c1080, c1080_10 |  |
+| r2r_screen_content | r2r | `(defaults)` | M2,M5 | SC: wikipedia_420, SC10: wikipedia_420_10bit |  |
+| r2r_hd | r2r | `(defaults)` | M2,M5 | HD8: Meridian_UHD4k5994_HDR_P3PQ_1920x1080_30, HD10: guitar_hdr_amazon_1080p |  |
+| r2r_tiles | r2r | `--tile-columns 2 --tile-rows 1` | M2,M5 | HD8: Sports_1080P-78fa_horizontal_clip_2_k_2, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_4 |  |
 
 ## Presets and Formats (24 tests)
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| preset_sweep | conform | `--lp 1` | M2,M5 | c360, c360_10, vert360 |  |
-| preset_sweep_sc | conform | `(defaults)` | M2,M5 | sc1080 |  |
-| preset_sweep_hd | conform | `(defaults)` | M2,M5 | c1080, c720_10 |  |
-| preset_6_clamped | compare | `--preset 5 \| --preset 6` | - | c480r |  |
-| preset_8_clamped | compare | `--preset 5 \| --preset 8` | - | c240 |  |
-| preset_11_clamped | compare | `--preset 5 \| --preset 11` | - | c480 |  |
-| preset_13_clamped | compare | `--preset 5 \| --preset 13` | - | c360 |  |
+| preset_sweep | conform | `--lp 1` | M2,M5 | LOW8: VerticalVideo_360P-579c, LOW10: vidyo4_720p_60fps_60f_10bit, PORT: VerticalVideo_360P-52c1 |  |
+| preset_sweep_sc | conform | `(defaults)` | M2,M5 | SC: MobileDeviceScreenSharing |  |
+| preset_sweep_hd | conform | `(defaults)` | M2,M5 | HD8: Vlog_1080P-5a19_horizontal_clip_0_k_8, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_22 |  |
+| preset_6_clamped | compare | `--preset 5 \| --preset 6` | - | LOW8: thaloundeskmtg360p_60f |  |
+| preset_8_clamped | compare | `--preset 5 \| --preset 8` | - | LOW8: NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720 |  |
+| preset_11_clamped | compare | `--preset 5 \| --preset 11` | - | LOW8: Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720 |  |
+| preset_13_clamped | compare | `--preset 5 \| --preset 13` | - | LOW8: mozzoom_240p |  |
 | chroma_422_444_all_presets | conform | `--lp 1` | M2,M5 | c480_422, c480_444, c480_422_10, c480_444_10 |  |
 | chroma_hd | conform | `--lp 1` | M2,M5 | c720_422, c720_444_10, sc1080_444 |  |
 | profile422_3 | conform | `--profile 3` | M2,M5 | c480_422, c480_422_10 |  |
 | profile422_31 | conform | `--profile 31` | M2,M5 | c480_422, c480_422_10 |  |
 | profile444_4 | conform | `--profile 4` | M2,M5 | c480_444, c480_444_10 |  |
 | profile444_31 | conform | `--profile 31` | M2,M5 | c480_444, c480_444_10 |  |
-| profile420_0 | conform | `--profile 0` | M2,M5 | c480r, c478_10 |  |
-| profile420_1 | conform | `--profile 1` | M2,M5 | c240, c360_10 |  |
-| profile420_2 | conform | `--profile 2` | M2,M5 | c480, c478_10 |  |
-| profile420_31 | conform | `--profile 31` | M2,M5 | c360, c360_10 |  |
+| profile420_0 | conform | `--profile 0` | M2,M5 | LOW8: Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720, LOW10: kirland360p_60f_10bit |  |
+| profile420_1 | conform | `--profile 1` | M2,M5 | LOW8: Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| profile420_2 | conform | `--profile 2` | M2,M5 | LOW8: c720, LOW10: dark720p_60f_10bit |  |
+| profile420_31 | conform | `--profile 31` | M2,M5 | LOW8: PartyScene_832x480_50, LOW10: gipsrestat720p_60f_10bit |  |
 | profile_auto_422 | conform | `--profile 0` | M2,M5 | c480_422 | Automatically updating to profile 3 |
 | profile_auto_444 | conform | `--profile 3` | M2,M5 | c480_444 | Automatically updating to profile 4 |
 | raw_yuv_input | conform | `(defaults)` | M2,M5 | c480_yuv, c478_10_yuv, c480_422_yuv |  |
 | y4m_vs_yuv | compare | `(none) \| @YUV` | M2,M5 | c480 |  |
-| stdin_vs_file | compare | `(none) \| @STDIN` | M2,M5 | c480r |  |
-| obu_vs_ivf | compare | `--ivf \| --obu` | M2,M5 | c240 |  |
-| portrait | conform | `--lp 1` | M2,M5 | vert360, vert1080 |  |
+| stdin_vs_file | compare | `(none) \| @STDIN` | M2,M5 | LOW8: Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720 |  |
+| obu_vs_ivf | compare | `--ivf \| --obu` | M2,M5 | LOW8: LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720 |  |
+| portrait | conform | `--lp 1` | M2,M5 | PORT: VerticalVideo_480P-419c, PORTHD: Vertical_DJ_1080x1920_24p |  |
 
 ## RateControl (76 tests)
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| qindex_0 | conform | `-q 0` | M2,M5 | c480, c478_10 |  |
-| qindex_1 | conform | `-q 1` | M2,M5 | c360, c360_10 |  |
-| qindex_40 | conform | `-q 40` | M2,M5 | c480r, c478_10 |  |
-| qindex_120 | conform | `-q 120` | M2,M5 | c240, c360_10 |  |
-| qindex_200 | conform | `-q 200` | M2,M5 | c480, c478_10 |  |
-| qindex_255 | conform | `-q 255` | M2,M5 | c360, c360_10 |  |
-| qindex10_-48 | conform | `-q -48` | M2,M5 | c478_10, c720_10 |  |
-| qindex10_-20 | conform | `-q -20` | M2,M5 | c478_10, c720_10 |  |
-| crf_60 | conform | `--crf 60` | M2,M5 | c480r, c478_10 |  |
-| crf_180 | conform | `--crf 180` | M2,M5 | c240, c360_10 |  |
-| cqp_60@aq-mode_0 | conform | `--aq-mode 0 --cqp 60` | M2,M5 | c480, c478_10 |  |
-| cqp_180@aq-mode_0 | conform | `--aq-mode 0 --cqp 180` | M2,M5 | c360, c360_10 |  |
-| tbr_100@rc_1 | conform | `--rc 1 --tbr 100` | M2,M5 | c480r, c478_10 |  |
-| tbr_1000@rc_1 | conform | `--rc 1 --tbr 1000` | M2,M5 | c240, c360_10 |  |
-| tbr_10000@rc_1 | conform | `--rc 1 --tbr 10000` | M2,M5 | c480, c478_10 |  |
-| tbr_100@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 100` | M2,M5 | c360, c360_10 | experimental |
-| tbr_1000@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | c480r, c478_10 | experimental |
-| tbr_5000@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 5000` | M2,M5 | c240, c360_10 | experimental |
-| vbr_multipass | multipass | `--rc 1 --tbr 1000` | M2,M5 | c480, c478_10 |  |
-| vbr_passes2 | conform | `--passes 2 --rc 1 --tbr 1000` | M2,M5 | c360, c360_10 |  |
-| mbr_300@rc_0 | conform | `--rc 0 --mbr 300` | M2,M5 | c480r, c478_10 |  |
-| mbr_1500@rc_0 | conform | `--rc 0 --mbr 1500` | M2,M5 | c240, c360_10 |  |
-| mbr_100000@rc_0 | conform | `--rc 0 --mbr 100000` | M2,M5 | c480, c478_10 |  |
-| mbr-overshoot-pct_0@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 0` | M2,M5 | c360, c360_10 |  |
-| mbr-overshoot-pct_50@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 50` | M2,M5 | c480r, c478_10 |  |
-| mbr-overshoot-pct_100@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 100` | M2,M5 | c240, c360_10 |  |
-| min-qp_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --min-qp 1` | M2,M5 | c480, c478_10 |  |
-| min-qp_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --min-qp 100` | M2,M5 | c360, c360_10 |  |
-| max-qp_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-qp 100` | M2,M5 | c480r, c478_10 |  |
-| max-qp_255@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-qp 255` | M2,M5 | c240, c360_10 |  |
-| undershoot-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 0` | M2,M5 | c480, c478_10 |  |
-| undershoot-pct_50@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 50` | M2,M5 | c360, c360_10 |  |
-| undershoot-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 100` | M2,M5 | c480r, c478_10 |  |
-| overshoot-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 0` | M2,M5 | c240, c360_10 |  |
-| overshoot-pct_50@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 50` | M2,M5 | c480, c478_10 |  |
-| overshoot-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 100` | M2,M5 | c360, c360_10 |  |
-| minsection-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --minsection-pct 0` | M2,M5 | c480r, c478_10 |  |
-| minsection-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --minsection-pct 100` | M2,M5 | c240, c360_10 |  |
-| maxsection-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 0` | M2,M5 | c480, c478_10 |  |
-| maxsection-pct_500@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 500` | M2,M5 | c360, c360_10 |  |
-| maxsection-pct_10000@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 10000` | M2,M5 | c480r, c478_10 |  |
-| max-intra-bitrate-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 0` | M2,M5 | c240, c360_10 |  |
-| max-intra-bitrate-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 100` | M2,M5 | c480, c478_10 |  |
-| max-intra-bitrate-pct_300@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 300` | M2,M5 | c360, c360_10 |  |
-| max-inter-bitrate-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-inter-bitrate-pct 0` | M2,M5 | c480r, c478_10 |  |
-| max-inter-bitrate-pct_300@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-inter-bitrate-pct 300` | M2,M5 | c240, c360_10 |  |
-| recode-loop_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 0` | M2,M5 | c480, c478_10 |  |
-| recode-loop_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 1` | M2,M5 | c360, c360_10 |  |
-| recode-loop_2@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 2` | M2,M5 | c480r, c478_10 |  |
-| recode-loop_4@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 4` | M2,M5 | c240, c360_10 |  |
-| gop-constraint-rc_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --gop-constraint-rc 1` | M2,M5 | c480, c478_10 |  |
-| buf-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 20` | M2,M5 | c360, c360_10 | experimental |
-| buf-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 1000` | M2,M5 | c480r, c478_10 | experimental |
-| buf-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 10000` | M2,M5 | c240, c360_10 | experimental |
-| buf-initial-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 20` | M2,M5 | c480, c478_10 | experimental |
-| buf-initial-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 1000` | M2,M5 | c360, c360_10 | experimental |
-| buf-initial-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 10000` | M2,M5 | c480r, c478_10 | experimental |
-| buf-optimal-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 20` | M2,M5 | c240, c360_10 | experimental |
-| buf-optimal-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 1000` | M2,M5 | c480, c478_10 | experimental |
-| buf-optimal-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 10000` | M2,M5 | c360, c360_10 | experimental |
-| max-inter-bitrate-pct_100@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --max-inter-bitrate-pct 100` | M2,M5 | c480r, c478_10 | experimental |
-| use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1` | M2,M5 | c240, c360_10 |  |
-| use-fixed-qindex-offsets_2 | conform | `--use-fixed-qindex-offsets 2` | M2,M5 | c480, c478_10 |  |
-| key-frame-qindex-offset_-64@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset -64` | M2,M5 | c360, c360_10 |  |
-| key-frame-qindex-offset_0@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset 0` | M2,M5 | c480r, c478_10 |  |
-| key-frame-qindex-offset_63@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset 63` | M2,M5 | c240, c360_10 |  |
-| qindex-offsets_0_4_8_12_16@hierarchical-levels_4_use-fixed-qindex-offsets_1 | conform | `--hierarchical-levels 4 --use-fixed-qindex-offsets 1 --qindex-offsets 0,4,8,12,16` | M2,M5 | c480, c478_10 |  |
-| qindex-offsets_-64_-32_0_32_63@hierarchical-levels_4_use-fixed-qindex-offsets_1 | conform | `--hierarchical-levels 4 --use-fixed-qindex-offsets 1 --qindex-offsets -64,-32,0,32,63` | M2,M5 | c360, c360_10 |  |
-| lambda-scale-factors_128_128_128_128_128_128_128 | conform | `--lambda-scale-factors 128,128,128,128,128,128,128` | M2,M5 | c480r, c478_10 |  |
-| lambda-scale-factors_64_128_256_128_128_128_512 | conform | `--lambda-scale-factors 64,128,256,128,128,128,512` | M2,M5 | c240, c360_10 |  |
-| qpfile | conform | `--use-q-file 1 --qpfile @QPFILE` | M2,M5 | c480, c478_10 |  |
-| aq-mode_0@rc_0 | conform | `--rc 0 --aq-mode 0` | M2,M5 | c360, c360_10 |  |
-| aq-mode_2@rc_0 | conform | `--rc 0 --aq-mode 2` | M2,M5 | c480r, c478_10 |  |
-| startup-qp-offset_-63 | conform | `--startup-qp-offset -63` | M2,M5 | c240, c360_10 |  |
-| startup-qp-offset_0 | conform | `--startup-qp-offset 0` | M2,M5 | c480, c478_10 |  |
-| startup-qp-offset_63 | conform | `--startup-qp-offset 63` | M2,M5 | c360, c360_10 |  |
+| qindex_0 | conform | `-q 0` | M2,M5 | LOW8: LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720, LOW10: c478_10 |  |
+| qindex_1 | conform | `-q 1` | M2,M5 | LOW8: station2_360p25_60f, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| qindex_40 | conform | `-q 40` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| qindex_120 | conform | `-q 120` | M2,M5 | LOW8: Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| qindex_200 | conform | `-q 200` | M2,M5 | LOW8: MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| qindex_255 | conform | `-q 255` | M2,M5 | LOW8: LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| qindex10_-48 | conform | `-q -48` | M2,M5 | LOW10: vidyo4_720p_60fps_60f_10bit, LOW10: kirland360p_60f_10bit |  |
+| qindex10_-20 | conform | `-q -20` | M2,M5 | LOW10: shields_640x360_60f_10bit, LOW10: dark720p_60f_10bit |  |
+| crf_60 | conform | `--crf 60` | M2,M5 | LOW8: MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| crf_180 | conform | `--crf 180` | M2,M5 | LOW8: LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720, LOW10: c478_10 |  |
+| cqp_60@aq-mode_0 | conform | `--aq-mode 0 --cqp 60` | M2,M5 | LOW8: LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| cqp_180@aq-mode_0 | conform | `--aq-mode 0 --cqp 180` | M2,M5 | LOW8: NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| tbr_100@rc_1 | conform | `--rc 1 --tbr 100` | M2,M5 | LOW8: Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| tbr_1000@rc_1 | conform | `--rc 1 --tbr 1000` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| tbr_10000@rc_1 | conform | `--rc 1 --tbr 10000` | M2,M5 | LOW8: c480r, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| tbr_100@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 100` | M2,M5 | LOW8: LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit | experimental |
+| tbr_1000@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | LOW8: Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720, LOW10: kirland360p_60f_10bit | experimental |
+| tbr_5000@pred-struct_1_rc_2 | conform | `--pred-struct 1 --rc 2 --tbr 5000` | M2,M5 | LOW8: MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720, LOW10: shields_640x360_60f_10bit | experimental |
+| vbr_multipass | multipass | `--rc 1 --tbr 1000` | M2,M5 | LOW8: Animation_720p, LOW10: dark720p_60f_10bit |  |
+| vbr_passes2 | conform | `--passes 2 --rc 1 --tbr 1000` | M2,M5 | LOW8: gipsrestat720p_60f, LOW10: gipsrestat720p_60f_10bit |  |
+| mbr_300@rc_0 | conform | `--rc 0 --mbr 300` | M2,M5 | LOW8: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f, LOW10: c478_10 |  |
+| mbr_1500@rc_0 | conform | `--rc 0 --mbr 1500` | M2,M5 | LOW8: Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| mbr_100000@rc_0 | conform | `--rc 0 --mbr 100000` | M2,M5 | LOW8: LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| mbr-overshoot-pct_0@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 0` | M2,M5 | LOW8: testsrc_852x480_100frame_420p, LOW10: red_kayak_360p_60f_10bit |  |
+| mbr-overshoot-pct_50@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 50` | M2,M5 | LOW8: kirland360p_60f, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| mbr-overshoot-pct_100@rc_0_mbr_800 | conform | `--rc 0 --mbr 800 --mbr-overshoot-pct 100` | M2,M5 | LOW8: CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| min-qp_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --min-qp 1` | M2,M5 | LOW8: Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| min-qp_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --min-qp 100` | M2,M5 | LOW8: LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720, LOW10: kirland360p_60f_10bit |  |
+| max-qp_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-qp 100` | M2,M5 | LOW8: NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| max-qp_255@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-qp 255` | M2,M5 | LOW8: NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720, LOW10: dark720p_60f_10bit |  |
+| undershoot-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 0` | M2,M5 | LOW8: KristenAndSara_1280x720_60f, LOW10: gipsrestat720p_60f_10bit |  |
+| undershoot-pct_50@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 50` | M2,M5 | LOW8: blue_sky_360p_60f, LOW10: c478_10 |  |
+| undershoot-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --undershoot-pct 100` | M2,M5 | LOW8: c480, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| overshoot-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 0` | M2,M5 | LOW8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420, LOW10: speed_bag_640x360_60f_10bit |  |
+| overshoot-pct_50@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 50` | M2,M5 | LOW8: Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| overshoot-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --overshoot-pct 100` | M2,M5 | LOW8: VerticalVideo_360P-579c, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| minsection-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --minsection-pct 0` | M2,M5 | LOW8: thaloundeskmtg360p_60f, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| minsection-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --minsection-pct 100` | M2,M5 | LOW8: NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| maxsection-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 0` | M2,M5 | LOW8: Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720, LOW10: kirland360p_60f_10bit |  |
+| maxsection-pct_500@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 500` | M2,M5 | LOW8: mozzoom_240p, LOW10: shields_640x360_60f_10bit |  |
+| maxsection-pct_10000@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --maxsection-pct 10000` | M2,M5 | LOW8: Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720, LOW10: dark720p_60f_10bit |  |
+| max-intra-bitrate-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 0` | M2,M5 | LOW8: Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| max-intra-bitrate-pct_100@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 100` | M2,M5 | LOW8: c720, LOW10: c478_10 |  |
+| max-intra-bitrate-pct_300@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-intra-bitrate-pct 300` | M2,M5 | LOW8: PartyScene_832x480_50, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| max-inter-bitrate-pct_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-inter-bitrate-pct 0` | M2,M5 | LOW8: Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| max-inter-bitrate-pct_300@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --max-inter-bitrate-pct 300` | M2,M5 | LOW8: LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| recode-loop_0@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 0` | M2,M5 | LOW8: LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| recode-loop_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 1` | M2,M5 | LOW8: station2_360p25_60f, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| recode-loop_2@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 2` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| recode-loop_4@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --recode-loop 4` | M2,M5 | LOW8: Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720, LOW10: kirland360p_60f_10bit |  |
+| gop-constraint-rc_1@rc_1_tbr_1000 | conform | `--rc 1 --tbr 1000 --gop-constraint-rc 1` | M2,M5 | LOW8: MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| buf-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 20` | M2,M5 | LOW8: LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720, LOW10: dark720p_60f_10bit | experimental |
+| buf-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 1000` | M2,M5 | LOW8: MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720, LOW10: gipsrestat720p_60f_10bit | experimental |
+| buf-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-sz 10000` | M2,M5 | LOW8: LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720, LOW10: c478_10 | experimental |
+| buf-initial-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 20` | M2,M5 | LOW8: LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit | experimental |
+| buf-initial-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 1000` | M2,M5 | LOW8: NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720, LOW10: speed_bag_640x360_60f_10bit | experimental |
+| buf-initial-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-initial-sz 10000` | M2,M5 | LOW8: Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720, LOW10: red_kayak_360p_60f_10bit | experimental |
+| buf-optimal-sz_20@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 20` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f | experimental |
+| buf-optimal-sz_1000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 1000` | M2,M5 | LOW8: c480r, LOW10: KristenAndSara_1280x720_60f_10bit | experimental |
+| buf-optimal-sz_10000@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --buf-optimal-sz 10000` | M2,M5 | LOW8: LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit | experimental |
+| max-inter-bitrate-pct_100@pred-struct_1_rc_2_tbr_1000 | conform | `--pred-struct 1 --rc 2 --tbr 1000 --max-inter-bitrate-pct 100` | M2,M5 | LOW8: Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720, LOW10: kirland360p_60f_10bit | experimental |
+| use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1` | M2,M5 | LOW8: MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| use-fixed-qindex-offsets_2 | conform | `--use-fixed-qindex-offsets 2` | M2,M5 | LOW8: Animation_720p, LOW10: dark720p_60f_10bit |  |
+| key-frame-qindex-offset_-64@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset -64` | M2,M5 | LOW8: gipsrestat720p_60f, LOW10: gipsrestat720p_60f_10bit |  |
+| key-frame-qindex-offset_0@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset 0` | M2,M5 | LOW8: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f, LOW10: c478_10 |  |
+| key-frame-qindex-offset_63@use-fixed-qindex-offsets_1 | conform | `--use-fixed-qindex-offsets 1 --key-frame-qindex-offset 63` | M2,M5 | LOW8: Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| qindex-offsets_0_4_8_12_16@hierarchical-levels_4_use-fixed-qindex-offsets_1 | conform | `--hierarchical-levels 4 --use-fixed-qindex-offsets 1 --qindex-offsets 0,4,8,12,16` | M2,M5 | LOW8: LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| qindex-offsets_-64_-32_0_32_63@hierarchical-levels_4_use-fixed-qindex-offsets_1 | conform | `--hierarchical-levels 4 --use-fixed-qindex-offsets 1 --qindex-offsets -64,-32,0,32,63` | M2,M5 | LOW8: testsrc_852x480_100frame_420p, LOW10: red_kayak_360p_60f_10bit |  |
+| lambda-scale-factors_128_128_128_128_128_128_128 | conform | `--lambda-scale-factors 128,128,128,128,128,128,128` | M2,M5 | LOW8: kirland360p_60f, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| lambda-scale-factors_64_128_256_128_128_128_512 | conform | `--lambda-scale-factors 64,128,256,128,128,128,512` | M2,M5 | LOW8: CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| qpfile | conform | `--use-q-file 1 --qpfile @QPFILE` | M2,M5 | LOW8: Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| aq-mode_0@rc_0 | conform | `--rc 0 --aq-mode 0` | M2,M5 | LOW8: LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720, LOW10: kirland360p_60f_10bit |  |
+| aq-mode_2@rc_0 | conform | `--rc 0 --aq-mode 2` | M2,M5 | LOW8: NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| startup-qp-offset_-63 | conform | `--startup-qp-offset -63` | M2,M5 | LOW8: NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720, LOW10: dark720p_60f_10bit |  |
+| startup-qp-offset_0 | conform | `--startup-qp-offset 0` | M2,M5 | LOW8: KristenAndSara_1280x720_60f, LOW10: gipsrestat720p_60f_10bit |  |
+| startup-qp-offset_63 | conform | `--startup-qp-offset 63` | M2,M5 | LOW8: blue_sky_360p_60f, LOW10: c478_10 |  |
 
 ## GOP (33 tests)
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| pred-struct_0 | conform | `--pred-struct 0` | M2,M5 | c480r, c478_10 | experimental |
-| pred-struct_1 | conform | `--pred-struct 1` | M2,M5 | c240, c360_10 | experimental |
-| pred-struct_2 | conform | `--pred-struct 2` | M2,M5 | c480, c478_10 |  |
-| keyint_-2 | conform | `--keyint -2` | M2,M5 | c360, c360_10 |  |
-| keyint_-1 | conform | `--keyint -1` | M2,M5 | c480r, c478_10 |  |
-| keyint_0 | conform | `--keyint 0` | M2,M5 | c240, c360_10 |  |
-| keyint_8 | conform | `--keyint 8` | M2,M5 | c480, c478_10 |  |
-| keyint_16 | conform | `--keyint 16` | M2,M5 | c360, c360_10 |  |
-| keyint_1s | conform | `--keyint 1s` | M2,M5 | c480r, c478_10 |  |
-| keyint_1 | conform | `--keyint 1` | M2,M5 | c240, c360_10 | experimental |
-| irefresh-type_1@keyint_16 | conform | `--keyint 16 --irefresh-type 1` | M2,M5 | c480, c478_10 |  |
-| irefresh-type_2@keyint_16 | conform | `--keyint 16 --irefresh-type 2` | M2,M5 | c360, c360_10 |  |
-| hierarchical-levels_0 | conform | `--hierarchical-levels 0` | M2,M5 | c480r, c478_10 |  |
-| hierarchical-levels_1 | conform | `--hierarchical-levels 1` | M2,M5 | c240, c360_10 |  |
-| hierarchical-levels_2 | conform | `--hierarchical-levels 2` | M2,M5 | c480, c478_10 |  |
-| hierarchical-levels_3 | conform | `--hierarchical-levels 3` | M2,M5 | c360, c360_10 |  |
-| hierarchical-levels_4 | conform | `--hierarchical-levels 4` | M2,M5 | c480r, c478_10 |  |
-| hierarchical-levels_5 | conform | `--hierarchical-levels 5` | M2,M5 | c240, c360_10 |  |
-| enable-dg_0 | conform | `--enable-dg 0` | M2,M5 | c480, c478_10 |  |
-| enable-dg_1 | conform | `--enable-dg 1` | M2,M5 | c360, c360_10 |  |
-| startup-mg-size_0 | conform | `--startup-mg-size 0` | M2,M5 | c480r, c478_10 |  |
-| startup-mg-size_2 | conform | `--startup-mg-size 2` | M2,M5 | c240, c360_10 |  |
-| startup-mg-size_3 | conform | `--startup-mg-size 3` | M2,M5 | c480, c478_10 |  |
-| startup-mg-size_4 | conform | `--startup-mg-size 4` | M2,M5 | c360, c360_10 |  |
-| lookahead_-1 | conform | `--lookahead -1` | M2,M5 | c480r, c478_10 |  |
-| lookahead_0 | conform | `--lookahead 0` | M2,M5 | c240, c360_10 |  |
-| lookahead_16 | conform | `--lookahead 16` | M2,M5 | c480, c478_10 |  |
-| lookahead_120 | conform | `--lookahead 120` | M2,M5 | c360, c360_10 |  |
-| force-key-frames_5f | conform | `--force-key-frames 5f` | M2,M5 | c480r, c478_10 |  |
-| force-key-frames_5f_12f | conform | `--force-key-frames 5f,12f` | M2,M5 | c240, c360_10 |  |
-| force-key-frames_0.5s | conform | `--force-key-frames 0.5s` | M2,M5 | c480, c478_10 |  |
-| ld_hl0 | conform | `--pred-struct 1 --hierarchical-levels 0` | M2,M5 | c360, c360_10 | experimental |
+| pred-struct_0 | conform | `--pred-struct 0` | M2,M5 | LOW8: c480, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit | experimental |
+| pred-struct_1 | conform | `--pred-struct 1` | M2,M5 | LOW8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420, LOW10: speed_bag_640x360_60f_10bit | experimental |
+| pred-struct_2 | conform | `--pred-struct 2` | M2,M5 | LOW8: Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| keyint_-2 | conform | `--keyint -2` | M2,M5 | LOW8: VerticalVideo_360P-579c, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| keyint_-1 | conform | `--keyint -1` | M2,M5 | LOW8: thaloundeskmtg360p_60f, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| keyint_0 | conform | `--keyint 0` | M2,M5 | LOW8: NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| keyint_8 | conform | `--keyint 8` | M2,M5 | LOW8: Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720, LOW10: kirland360p_60f_10bit |  |
+| keyint_16 | conform | `--keyint 16` | M2,M5 | LOW8: mozzoom_240p, LOW10: shields_640x360_60f_10bit |  |
+| keyint_1s | conform | `--keyint 1s` | M2,M5 | LOW8: Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720, LOW10: dark720p_60f_10bit |  |
+| keyint_1 | conform | `--keyint 1` | M2,M5 | LOW8: Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720, LOW10: gipsrestat720p_60f_10bit | experimental |
+| irefresh-type_1@keyint_16 | conform | `--keyint 16 --irefresh-type 1` | M2,M5 | LOW8: c720, LOW10: c478_10 |  |
+| irefresh-type_2@keyint_16 | conform | `--keyint 16 --irefresh-type 2` | M2,M5 | LOW8: PartyScene_832x480_50, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| hierarchical-levels_0 | conform | `--hierarchical-levels 0` | M2,M5 | LOW8: Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| hierarchical-levels_1 | conform | `--hierarchical-levels 1` | M2,M5 | LOW8: LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| hierarchical-levels_2 | conform | `--hierarchical-levels 2` | M2,M5 | LOW8: LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| hierarchical-levels_3 | conform | `--hierarchical-levels 3` | M2,M5 | LOW8: station2_360p25_60f, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| hierarchical-levels_4 | conform | `--hierarchical-levels 4` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| hierarchical-levels_5 | conform | `--hierarchical-levels 5` | M2,M5 | LOW8: Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720, LOW10: kirland360p_60f_10bit |  |
+| enable-dg_0 | conform | `--enable-dg 0` | M2,M5 | LOW8: MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| enable-dg_1 | conform | `--enable-dg 1` | M2,M5 | LOW8: LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720, LOW10: dark720p_60f_10bit |  |
+| startup-mg-size_0 | conform | `--startup-mg-size 0` | M2,M5 | LOW8: MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| startup-mg-size_2 | conform | `--startup-mg-size 2` | M2,M5 | LOW8: LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720, LOW10: c478_10 |  |
+| startup-mg-size_3 | conform | `--startup-mg-size 3` | M2,M5 | LOW8: LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| startup-mg-size_4 | conform | `--startup-mg-size 4` | M2,M5 | LOW8: NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| lookahead_-1 | conform | `--lookahead -1` | M2,M5 | LOW8: Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| lookahead_0 | conform | `--lookahead 0` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| lookahead_16 | conform | `--lookahead 16` | M2,M5 | LOW8: c480r, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| lookahead_120 | conform | `--lookahead 120` | M2,M5 | LOW8: LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| force-key-frames_5f | conform | `--force-key-frames 5f` | M2,M5 | LOW8: Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720, LOW10: kirland360p_60f_10bit |  |
+| force-key-frames_5f_12f | conform | `--force-key-frames 5f,12f` | M2,M5 | LOW8: MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| force-key-frames_0.5s | conform | `--force-key-frames 0.5s` | M2,M5 | LOW8: Animation_720p, LOW10: dark720p_60f_10bit |  |
+| ld_hl0 | conform | `--pred-struct 1 --hierarchical-levels 0` | M2,M5 | LOW8: gipsrestat720p_60f, LOW10: gipsrestat720p_60f_10bit | experimental |
 | scene_cut | conform | `--lp 1` | M2,M5 | scene480 |  |
 
 ## Tools (68 tests)
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| tile-columns_0 | conform | `--tile-columns 0` | M2,M5 | c1080, c1080_10 |  |
-| tile-columns_1 | conform | `--tile-columns 1` | M2,M5 | c1080, c1080_10 |  |
-| tile-columns_2 | conform | `--tile-columns 2` | M2,M5 | c1080, c1080_10 |  |
-| tile-columns_3 | conform | `--tile-columns 3` | M2,M5 | c1080, c1080_10 |  |
-| tile-rows_0 | conform | `--tile-rows 0` | M2,M5 | c1080, c1080_10 |  |
-| tile-rows_1 | conform | `--tile-rows 1` | M2,M5 | c1080, c1080_10 |  |
-| tile-rows_2 | conform | `--tile-rows 2` | M2,M5 | c1080, c1080_10 |  |
-| tile-columns_slow_1 | conform | `--tile-columns 1` | M2,M5 | c480r, c478_10 |  |
-| tile-columns_slow_2 | conform | `--tile-columns 2` | M2,M5 | c240, c360_10 |  |
-| enable-dlf_0 | conform | `--enable-dlf 0` | M2,M5 | c480, c478_10 |  |
-| enable-dlf_1 | conform | `--enable-dlf 1` | M2,M5 | c360, c360_10 |  |
-| enable-dlf_2 | conform | `--enable-dlf 2` | M2,M5 | c480r, c478_10 |  |
-| enable-cdef_0 | conform | `--enable-cdef 0` | M2,M5 | c240, c360_10 |  |
-| enable-cdef_1 | conform | `--enable-cdef 1` | M2,M5 | c480, c478_10 |  |
-| enable-restoration_0 | conform | `--enable-restoration 0` | M2,M5 | c360, c360_10 |  |
-| enable-restoration_1 | conform | `--enable-restoration 1` | M2,M5 | c480r, c478_10 |  |
-| enable-gdf_0 | conform | `--enable-gdf 0` | M2,M5 | c240, c360_10 |  |
-| enable-gdf_1 | conform | `--enable-gdf 1` | M2,M5 | c480, c478_10 |  |
-| enable-mfmv_0 | conform | `--enable-mfmv 0` | M2,M5 | c360, c360_10 |  |
-| enable-mfmv_1 | conform | `--enable-mfmv 1` | M2,M5 | c480r, c478_10 |  |
-| enable-tf_0 | conform | `--enable-tf 0` | M2,M5 | c240, c360_10 |  |
-| enable-tf_1 | conform | `--enable-tf 1` | M2,M5 | c480, c478_10 |  |
-| enable-tf_2 | conform | `--enable-tf 2` | M2,M5 | c360, c360_10 |  |
-| enable-kf-tf_0 | conform | `--enable-kf-tf 0` | M2,M5 | c480r, c478_10 |  |
-| enable-kf-tf_1 | conform | `--enable-kf-tf 1` | M2,M5 | c240, c360_10 |  |
-| tf-strength_0 | conform | `--tf-strength 0` | M2,M5 | c480, c478_10 |  |
-| tf-strength_2 | conform | `--tf-strength 2` | M2,M5 | c360, c360_10 |  |
-| tf-strength_4 | conform | `--tf-strength 4` | M2,M5 | c480r, c478_10 |  |
-| fast-decode_0 | conform | `--fast-decode 0` | M2,M5 | c240, c360_10 |  |
-| fast-decode_1 | conform | `--fast-decode 1` | M2,M5 | c480, c478_10 |  |
-| fast-decode_2 | conform | `--fast-decode 2` | M2,M5 | c360, c360_10 |  |
-| scm_0 | conform | `--scm 0` | M2,M5 | sc1080, sc720_10, c480r |  |
-| scm_1 | conform | `--scm 1` | M2,M5 | sc1080, sc720_10, c240 |  |
-| scm_2 | conform | `--scm 2` | M2,M5 | sc1080, sc720_10, c480 |  |
-| tune_0 | conform | `--tune 0` | M2,M5 | c360, c478_10 |  |
-| tune_1 | conform | `--tune 1` | M2,M5 | c480r, c360_10 |  |
-| tune_2 | conform | `--tune 2` | M2,M5 | c240, c478_10 |  |
-| tune_4 | conform | `--tune 4` | M2,M5 | c480, c360_10 |  |
-| tune_5 | conform | `--tune 5` | M2,M5 | c360, c478_10 |  |
-| tune_3@pred-struct_0 | conform | `--pred-struct 0 --tune 3` | M2,M5 | c480r, c360_10 | experimental |
-| tune_3@pred-struct_1 | conform | `--pred-struct 1 --tune 3` | M2,M5 | c240, c478_10 | experimental |
-| fast-decode_1@tune_0 | conform | `--tune 0 --fast-decode 1` | M2,M5 | c480, c360_10 |  |
-| fast-decode_2@tune_0 | conform | `--tune 0 --fast-decode 2` | M2,M5 | c360, c478_10 |  |
-| enable-variance-boost_0 | conform | `--enable-variance-boost 0` | M2,M5 | c480r, c360_10 |  |
-| enable-variance-boost_1 | conform | `--enable-variance-boost 1` | M2,M5 | c240, c478_10 |  |
-| variance-boost-strength_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-strength 1` | M2,M5 | c480, c360_10 |  |
-| variance-boost-strength_4@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-strength 4` | M2,M5 | c360, c478_10 |  |
-| variance-octile_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-octile 1` | M2,M5 | c480r, c360_10 |  |
-| variance-octile_8@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-octile 8` | M2,M5 | c240, c478_10 |  |
-| variance-boost-curve_0@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 0` | M2,M5 | c480, c360_10 |  |
-| variance-boost-curve_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 1` | M2,M5 | c360, c478_10 |  |
-| variance-boost-curve_2@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 2` | M2,M5 | c480r, c360_10 |  |
-| qp-scale-compress-strength_0 | conform | `--qp-scale-compress-strength 0` | M2,M5 | c240, c478_10 |  |
-| qp-scale-compress-strength_3 | conform | `--qp-scale-compress-strength 3` | M2,M5 | c480, c360_10 |  |
-| luminance-qp-bias_0 | conform | `--luminance-qp-bias 0` | M2,M5 | c360, c478_10 |  |
-| luminance-qp-bias_50 | conform | `--luminance-qp-bias 50` | M2,M5 | c480r, c360_10 |  |
-| luminance-qp-bias_100 | conform | `--luminance-qp-bias 100` | M2,M5 | c240, c478_10 |  |
-| sharpness_-7 | conform | `--sharpness -7` | M2,M5 | c480, c360_10 |  |
-| sharpness_0 | conform | `--sharpness 0` | M2,M5 | c360, c478_10 |  |
-| sharpness_7 | conform | `--sharpness 7` | M2,M5 | c480r, c360_10 |  |
-| ac-bias_0 | conform | `--ac-bias 0` | M2,M5 | c240, c478_10 |  |
-| ac-bias_1.5 | conform | `--ac-bias 1.5` | M2,M5 | c480, c360_10 |  |
-| ac-bias_8 | conform | `--ac-bias 8` | M2,M5 | c360, c478_10 |  |
-| enable-stat-report_1 | conform | `--enable-stat-report 1` | M2,M5 | c480r, c360_10 |  |
-| film-grain-denoise_0 | conform | `--film-grain-denoise 0` | M2,M5 | c240 |  |
-| film-grain-denoise_1 | conform | `--film-grain-denoise 1` | M2,M5 | c480 |  |
-| adaptive-film-grain_0 | conform | `--adaptive-film-grain 0` | M2,M5 | c360 |  |
-| adaptive-film-grain_1 | conform | `--adaptive-film-grain 1` | M2,M5 | c480r |  |
+| tile-columns_0 | conform | `--tile-columns 0` | M2,M5 | HD8: Meridian_UHD4k5994_HDR_P3PQ_1920x1080_40, HD10: Netflix_Boat_1920x1080_60fps_8bit_420_60f_10bit |  |
+| tile-columns_1 | conform | `--tile-columns 1` | M2,M5 | HD8: AOV5_1920x1080_60_8bit_420, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_3 |  |
+| tile-columns_2 | conform | `--tile-columns 2` | M2,M5 | HD8: WorldCupFarSky_1920x1080_30p, HD10: STARCRAFT_60f_420_10bit |  |
+| tile-columns_3 | conform | `--tile-columns 3` | M2,M5 | HD8: Chimera_DCI4k2398p_HDR_P3PQ_1920x1080_5, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_30 |  |
+| tile-rows_0 | conform | `--tile-rows 0` | M2,M5 | HD8: crowd_run_1080p50_8bit, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_14 |  |
+| tile-rows_1 | conform | `--tile-rows 1` | M2,M5 | HD8: Wheat_1920x1080, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_6 |  |
+| tile-rows_2 | conform | `--tile-rows 2` | M2,M5 | HD8: Netflix_BoxingPractice_1920x1080_8bit_60Hz_P420, HD10: SolLevante_HDR10_r2020_ST2084_UHD_24fps_1000nit_1920x1080_8 |  |
+| tile-columns_slow_1 | conform | `--tile-columns 1` | M2,M5 | LOW8: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f, LOW10: c478_10 |  |
+| tile-columns_slow_2 | conform | `--tile-columns 2` | M2,M5 | LOW8: Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| enable-dlf_0 | conform | `--enable-dlf 0` | M2,M5 | LOW8: LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| enable-dlf_1 | conform | `--enable-dlf 1` | M2,M5 | LOW8: testsrc_852x480_100frame_420p, LOW10: red_kayak_360p_60f_10bit |  |
+| enable-dlf_2 | conform | `--enable-dlf 2` | M2,M5 | LOW8: kirland360p_60f, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| enable-cdef_0 | conform | `--enable-cdef 0` | M2,M5 | LOW8: CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| enable-cdef_1 | conform | `--enable-cdef 1` | M2,M5 | LOW8: Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| enable-restoration_0 | conform | `--enable-restoration 0` | M2,M5 | LOW8: LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720, LOW10: kirland360p_60f_10bit |  |
+| enable-restoration_1 | conform | `--enable-restoration 1` | M2,M5 | LOW8: NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720, LOW10: shields_640x360_60f_10bit |  |
+| enable-gdf_0 | conform | `--enable-gdf 0` | M2,M5 | LOW8: NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720, LOW10: dark720p_60f_10bit |  |
+| enable-gdf_1 | conform | `--enable-gdf 1` | M2,M5 | LOW8: KristenAndSara_1280x720_60f, LOW10: gipsrestat720p_60f_10bit |  |
+| enable-mfmv_0 | conform | `--enable-mfmv 0` | M2,M5 | LOW8: blue_sky_360p_60f, LOW10: c478_10 |  |
+| enable-mfmv_1 | conform | `--enable-mfmv 1` | M2,M5 | LOW8: c480, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| enable-tf_0 | conform | `--enable-tf 0` | M2,M5 | LOW8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420, LOW10: speed_bag_640x360_60f_10bit |  |
+| enable-tf_1 | conform | `--enable-tf 1` | M2,M5 | LOW8: Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| enable-tf_2 | conform | `--enable-tf 2` | M2,M5 | LOW8: VerticalVideo_360P-579c, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| enable-kf-tf_0 | conform | `--enable-kf-tf 0` | M2,M5 | LOW8: thaloundeskmtg360p_60f, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| enable-kf-tf_1 | conform | `--enable-kf-tf 1` | M2,M5 | LOW8: NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| tf-strength_0 | conform | `--tf-strength 0` | M2,M5 | LOW8: Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720, LOW10: kirland360p_60f_10bit |  |
+| tf-strength_2 | conform | `--tf-strength 2` | M2,M5 | LOW8: mozzoom_240p, LOW10: shields_640x360_60f_10bit |  |
+| tf-strength_4 | conform | `--tf-strength 4` | M2,M5 | LOW8: Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720, LOW10: dark720p_60f_10bit |  |
+| fast-decode_0 | conform | `--fast-decode 0` | M2,M5 | LOW8: Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| fast-decode_1 | conform | `--fast-decode 1` | M2,M5 | LOW8: c720, LOW10: c478_10 |  |
+| fast-decode_2 | conform | `--fast-decode 2` | M2,M5 | LOW8: PartyScene_832x480_50, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| scm_0 | conform | `--scm 0` | M2,M5 | SC: KristenAndSaraScreen_1920x1080_60p_8byuv420p, SC10: wikipedia_420_10bit, LOW8: Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720 |  |
+| scm_1 | conform | `--scm 1` | M2,M5 | SC: BigBuckBunnyStudio_1920x1080_60p_8byuv420, SC10: wikipedia_420_10bit, LOW8: LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720 |  |
+| scm_2 | conform | `--scm 2` | M2,M5 | SC: Spreadsheet_1920x1080_30fps_8bit_420, SC10: wikipedia_420_10bit, LOW8: LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720 |  |
+| tune_0 | conform | `--tune 0` | M2,M5 | LOW8: station2_360p25_60f, LOW10: speed_bag_640x360_60f_10bit |  |
+| tune_1 | conform | `--tune 1` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| tune_2 | conform | `--tune 2` | M2,M5 | LOW8: Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| tune_4 | conform | `--tune 4` | M2,M5 | LOW8: MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| tune_5 | conform | `--tune 5` | M2,M5 | LOW8: LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| tune_3@pred-struct_0 | conform | `--pred-struct 0 --tune 3` | M2,M5 | LOW8: MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720, LOW10: kirland360p_60f_10bit | experimental |
+| tune_3@pred-struct_1 | conform | `--pred-struct 1 --tune 3` | M2,M5 | LOW8: LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720, LOW10: shields_640x360_60f_10bit | experimental |
+| fast-decode_1@tune_0 | conform | `--tune 0 --fast-decode 1` | M2,M5 | LOW8: LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720, LOW10: dark720p_60f_10bit |  |
+| fast-decode_2@tune_0 | conform | `--tune 0 --fast-decode 2` | M2,M5 | LOW8: NewsClip_1080P-4241_horizontal_clip_2_k_4_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| enable-variance-boost_0 | conform | `--enable-variance-boost 0` | M2,M5 | LOW8: Sports_1080P-1bf7_horizontal_clip_0_k_8_1280x720, LOW10: c478_10 |  |
+| enable-variance-boost_1 | conform | `--enable-variance-boost 1` | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_2_k_1_1280x720, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| variance-boost-strength_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-strength 1` | M2,M5 | LOW8: c480r, LOW10: speed_bag_640x360_60f_10bit |  |
+| variance-boost-strength_4@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-strength 4` | M2,M5 | LOW8: LyricVideo_1080P-725e_horizontal_clip_0_k_6_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| variance-octile_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-octile 1` | M2,M5 | LOW8: Gaming_1080P-2927_horizontal_clip_2_k_10_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| variance-octile_8@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-octile 8` | M2,M5 | LOW8: MusicVideo_1080P-59c4_horizontal_clip_0_k_6_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| variance-boost-curve_0@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 0` | M2,M5 | LOW8: Animation_720p, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| variance-boost-curve_1@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 1` | M2,M5 | LOW8: gipsrestat720p_60f, LOW10: kirland360p_60f_10bit |  |
+| variance-boost-curve_2@enable-variance-boost_1 | conform | `--enable-variance-boost 1 --variance-boost-curve 2` | M2,M5 | LOW8: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f, LOW10: shields_640x360_60f_10bit |  |
+| qp-scale-compress-strength_0 | conform | `--qp-scale-compress-strength 0` | M2,M5 | LOW8: Sports_1080P-3eb0_horizontal_clip_0_k_3_1280x720, LOW10: dark720p_60f_10bit |  |
+| qp-scale-compress-strength_3 | conform | `--qp-scale-compress-strength 3` | M2,M5 | LOW8: LiveMusic_1080P-7948_horizontal_clip_2_k_6_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| luminance-qp-bias_0 | conform | `--luminance-qp-bias 0` | M2,M5 | LOW8: testsrc_852x480_100frame_420p, LOW10: c478_10 |  |
+| luminance-qp-bias_50 | conform | `--luminance-qp-bias 50` | M2,M5 | LOW8: kirland360p_60f, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit |  |
+| luminance-qp-bias_100 | conform | `--luminance-qp-bias 100` | M2,M5 | LOW8: CoverSong_1080P-1b0c_horizontal_clip_2_k_6_1280x720, LOW10: speed_bag_640x360_60f_10bit |  |
+| sharpness_-7 | conform | `--sharpness -7` | M2,M5 | LOW8: Gaming_1080P-51fc_horizontal_clip_2_k_2_1280x720, LOW10: red_kayak_360p_60f_10bit |  |
+| sharpness_0 | conform | `--sharpness 0` | M2,M5 | LOW8: LiveMusic_1080P-14af_horizontal_clip_2_k_6_1280x720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f |  |
+| sharpness_7 | conform | `--sharpness 7` | M2,M5 | LOW8: NewsClip_1080P-2eb0_horizontal_clip_1_k_1_1280x720, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| ac-bias_0 | conform | `--ac-bias 0` | M2,M5 | LOW8: NewsClip_1080P-48ae_horizontal_clip_0_k_3_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| ac-bias_1.5 | conform | `--ac-bias 1.5` | M2,M5 | LOW8: KristenAndSara_1280x720_60f, LOW10: kirland360p_60f_10bit |  |
+| ac-bias_8 | conform | `--ac-bias 8` | M2,M5 | LOW8: blue_sky_360p_60f, LOW10: shields_640x360_60f_10bit |  |
+| enable-stat-report_1 | conform | `--enable-stat-report 1` | M2,M5 | LOW8: c480, LOW10: dark720p_60f_10bit |  |
+| film-grain-denoise_0 | conform | `--film-grain-denoise 0` | M2,M5 | LOW8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420 |  |
+| film-grain-denoise_1 | conform | `--film-grain-denoise 1` | M2,M5 | LOW8: Gaming_1080P-4865_horizontal_clip_1_k_1_1280x720 |  |
+| adaptive-film-grain_0 | conform | `--adaptive-film-grain 0` | M2,M5 | LOW8: VerticalVideo_360P-579c |  |
+| adaptive-film-grain_1 | conform | `--adaptive-film-grain 1` | M2,M5 | LOW8: thaloundeskmtg360p_60f |  |
 
 ## Combinations (27 tests)
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| combo_tune0_vbr | conform | `--tune 0 --rc 1 --tbr 1000` | M2,M5 | c240, c478_10 |  |
-| combo_tune1_vbr | conform | `--tune 1 --rc 1 --tbr 1000` | M2,M5 | c480, c360_10 |  |
-| combo_tune1_cbr_ld | conform | `--tune 1 --pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | c360, c478_10 | experimental |
-| combo_tune0_ld | conform | `--tune 0 --pred-struct 1` | M2,M5 | c480r, c360_10 | forced to 1 |
-| combo_tune2_ai | conform | `--tune 2 --pred-struct 0` | M2,M5 | c240, c478_10 | experimental |
-| combo_tune4_ai | conform | `--tune 4 --pred-struct 0` | M2,M5 | c480, c360_10 | experimental |
-| combo_vmaf_fd2_tiles | conform | `--tune 5 --fast-decode 2 --tile-columns 1` | M2,M5 | c1080, c1080_10 |  |
-| combo_fd2_vbr_2pass | conform | `--fast-decode 2 --passes 2 --rc 1 --tbr 1000` | M2,M5 | c360, c478_10 |  |
-| combo_hl5_keyint8 | conform | `--hierarchical-levels 5 --keyint 8` | M2,M5 | c480r, c360_10 |  |
-| combo_open_gop_vbr | conform | `--irefresh-type 1 --keyint 16 --rc 1 --tbr 1000` | M2,M5 | c240, c478_10 |  |
-| combo_all_off | conform | `--enable-dlf 0 --enable-cdef 0 --enable-restoration 0 --enable-gdf 0 --enable-tf 0 --enable-mfmv 0` | M2,M5 | c480, c360_10 |  |
+| combo_tune0_vbr | conform | `--tune 0 --rc 1 --tbr 1000` | M2,M5 | LOW8: NewsClip_1080P-27fb_horizontal_clip_1_k_2_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| combo_tune1_vbr | conform | `--tune 1 --rc 1 --tbr 1000` | M2,M5 | LOW8: Animation_1080P-4be3_horizontal_clip_1_k_4_1280x720, LOW10: c478_10 |  |
+| combo_tune1_cbr_ld | conform | `--tune 1 --pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | LOW8: mozzoom_240p, LOW10: Netflix_RollerCoaster_1280x720_60fps_8bit_420_60f_10bit | experimental |
+| combo_tune0_ld | conform | `--tune 0 --pred-struct 1` | M2,M5 | LOW8: Sports_1080P-28a6_horizontal_clip_2_k_4_1280x720, LOW10: speed_bag_640x360_60f_10bit | forced to 1 |
+| combo_tune2_ai | conform | `--tune 2 --pred-struct 0` | M2,M5 | LOW8: Lecture_1080P-3ce0_horizontal_clip_2_k_4_1280x720, LOW10: red_kayak_360p_60f_10bit | experimental |
+| combo_tune4_ai | conform | `--tune 4 --pred-struct 0` | M2,M5 | LOW8: c720, LOW10: Netflix_BarScene_1280x720_60fps_true_10bit_420_60f | experimental |
+| combo_vmaf_fd2_tiles | conform | `--tune 5 --fast-decode 2 --tile-columns 1` | M2,M5 | HD8: TelevisionClip_1080P-3758_horizontal_clip_0_k_1, HD10: rush_hour_1080p25_60f_10bit |  |
+| combo_fd2_vbr_2pass | conform | `--fast-decode 2 --passes 2 --rc 1 --tbr 1000` | M2,M5 | LOW8: PartyScene_832x480_50, LOW10: KristenAndSara_1280x720_60f_10bit |  |
+| combo_hl5_keyint8 | conform | `--hierarchical-levels 5 --keyint 8` | M2,M5 | LOW8: Gaming_1080P-2e97_horizontal_clip_2_k_8_1280x720, LOW10: vidyo4_720p_60fps_60f_10bit |  |
+| combo_open_gop_vbr | conform | `--irefresh-type 1 --keyint 16 --rc 1 --tbr 1000` | M2,M5 | LOW8: LyricVideo_1080P-5a1f_horizontal_clip_0_k_7_1280x720, LOW10: kirland360p_60f_10bit |  |
+| combo_all_off | conform | `--enable-dlf 0 --enable-cdef 0 --enable-restoration 0 --enable-gdf 0 --enable-tf 0 --enable-mfmv 0` | M2,M5 | LOW8: LiveMusic_1080P-6d1a_horizontal_clip_1_k_4_1280x720, LOW10: shields_640x360_60f_10bit |  |
 | chroma_422_10_tune5 | conform | `--tune 5` | M2,M5 | c480_422_10 |  |
 | chroma_422_10_fd2 | conform | `--fast-decode 2` | M2,M5 | c480_422_10 |  |
 | chroma_422_10_vbr | conform | `--rc 1 --tbr 1000` | M2,M5 | c480_422_10 |  |
@@ -376,21 +374,21 @@ A crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| small_sizes | conform | `--lp 1` | M2,M5 | t128x64, t64x128, o177x145, o66x34, t16x16 |  |
+| small_sizes | conform | `--lp 1` | M2,M5 | Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_128x64, Meridian_UHD4k5994_HDR_P3PQ_1920x1080_8_64x128, o177x145, o66x34, t16x16 |  |
 | tiny_sizes | nocrash | `--lp 1` | M2,M5 | t8x8, t2x2, t1x1 |  |
 | content_black_noise | conform | `--lp 1` | M2,M5 | black480, noise480, corrupt480 |  |
-| still_image_avif | conform | `--avif 1` (-n 1) | M2,M5 | still360, c1080 |  |
-| single_frame | conform | `(defaults)` (-n 1) | M2,M5 | c360, c478_10 |  |
-| loop_input | conform | `--lp 1` (-n 75) | M2,M5 | c480r |  |
+| still_image_avif | conform | `--avif 1` (-n 1) | M2,M5 | STILL: KristenAndSara_1280x720_60, STILL: DrivingPOV_1280x720p_5994_10bit_420 |  |
+| single_frame | conform | `(defaults)` (-n 1) | M2,M5 | LOW8: station2_360p25_60f, LOW10: dark720p_60f_10bit |  |
+| loop_input | conform | `--lp 1` (-n 75) | M2,M5 | LOW8: LiveMusic_1080P-51f6_horizontal_clip_0_k_5_1280x720 |  |
 | skip_15 | compare | `--skip 15 \| @TAIL15` (-n 15) | M2,M5 | c480 |  |
 | buffered_input | compare | `(none) \| --nb 30` | M2,M5 | c480_yuv |  |
-| injector | compare | `(none) \| --inj 1 --inj-frm-rt 240` | M2,M5 | c240 |  |
-| lp_compare | compare | `--lp 1 \| --lp 0 \| --lp 2 \| --lp 4 \| --lp 6` | M2,M5 | c480, c360_10 |  |
-| asm_compare | compare | `--asm avx2 \| --asm c \| --asm sse2 \| --asm ssse3 \| --asm sse4_1 \| --asm avx512` | M2,M5 | c360, c478_10, c480_444_10 |  |
-| config_file | compare | `--keyint 16 --hierarchical-levels 3 --tune 0 --fast-decode 1 --enable-tf 0 \| @CFG` | M2,M5 | c480r |  |
-| svtav2_params | compare | `--keyint 16 --hierarchical-levels 3 --tune 0 --fast-decode 1 --enable-tf 0 \| --svtav2-params keyint=16:hierarchical-levels=3:tune=0:fast-decode=1:enable-tf=0` | M2,M5 | c240 |  |
+| injector | compare | `(none) \| --inj 1 --inj-frm-rt 240` | M2,M5 | LOW8: Sports_1080P-19d8_horizontal_clip_1_k_1_1280x720 |  |
+| lp_compare | compare | `--lp 1 \| --lp 0 \| --lp 2 \| --lp 4 \| --lp 6` | M2,M5 | LOW8: MusicVideo_1080P-1a53_horizontal_clip_2_k_7_1280x720, LOW10: gipsrestat720p_60f_10bit |  |
+| asm_compare | compare | `--asm avx2 \| --asm c \| --asm sse2 \| --asm ssse3 \| --asm sse4_1 \| --asm avx512` | M2,M5 | LOW8: LyricVideo_1080P-41ee_horizontal_clip_0_k_7_1280x720, LOW10: c478_10, c480_444_10 |  |
+| config_file | compare | `--keyint 16 --hierarchical-levels 3 --tune 0 --fast-decode 1 --enable-tf 0 \| @CFG` | M2,M5 | LOW8: MusicVideo_1080P-0706_horizontal_clip_2_k_9_1280x720 |  |
+| svtav2_params | compare | `--keyint 16 --hierarchical-levels 3 --tune 0 --fast-decode 1 --enable-tf 0 \| --svtav2-params keyint=16:hierarchical-levels=3:tune=0:fast-decode=1:enable-tf=0` | M2,M5 | LOW8: LiveMusic_1080P-157b_horizontal_clip_1_k_1_1280x720 |  |
 | color_description_9@transfer-characteristics_16_matrix-coefficients_9_color-range_1 | conform | `--transfer-characteristics 16 --matrix-coefficients 9 --color-range 1 --color-primaries 9` | M2,M5 | c478_10 | not signaled |
-| check_config | conform | `(defaults)` | M2,M5 | c480 |  |
+| check_config | conform | `(defaults)` | M2,M5 | LOW8: LiveMusic_1080P-48d5_horizontal_clip_0_k_5_1280x720 |  |
 
 ## Rejections (63 tests)
 
@@ -464,16 +462,16 @@ A crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h
 
 | Test | Check | Options | Presets | Clips | Warn |
 |---|---|---|---|---|---|
-| debug_r2r_ra_crf | r2r | `(defaults)` | M2,M5 | c360 |  |
-| debug_vbr | conform | `--rc 1 --tbr 1000` | M2,M5 | c480r |  |
-| debug_ld_cbr | conform | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | c240 | experimental |
-| debug_ai | conform | `--pred-struct 0` | M2,M5 | c480 | experimental |
-| debug_fd2 | conform | `--fast-decode 2` | M2,M5 | c360 |  |
-| debug_tune5 | conform | `--tune 5` | M2,M5 | c480r |  |
-| debug_10bit | conform | `(defaults)` | M2,M5 | c360_10 |  |
+| debug_r2r_ra_crf | r2r | `(defaults)` | M2,M5 | SMALL8: testsrc_852x480_100frame_420p |  |
+| debug_vbr | conform | `--rc 1 --tbr 1000` | M2,M5 | SMALL8: kirland360p_60f |  |
+| debug_ld_cbr | conform | `--pred-struct 1 --rc 2 --tbr 1000` | M2,M5 | SMALL8: blue_sky_360p_60f | experimental |
+| debug_ai | conform | `--pred-struct 0` | M2,M5 | SMALL8: c480 | experimental |
+| debug_fd2 | conform | `--fast-decode 2` | M2,M5 | SMALL8: Netflix_BarScene_640x360_lanc_8bit_60Hz_P420 |  |
+| debug_tune5 | conform | `--tune 5` | M2,M5 | SMALL8: VerticalVideo_360P-579c |  |
+| debug_10bit | conform | `(defaults)` | M2,M5 | SMALL10: kirland360p_60f_10bit |  |
 | debug_422_10 | conform | `(defaults)` | M2,M5 | c480_422_10 |  |
 | debug_444 | conform | `(defaults)` | M2,M5 | c480_444 |  |
 | debug_sc | conform | `(defaults)` | M2,M5 | sc720_10 |  |
 | debug_small | conform | `(defaults)` | M2,M5 | o177x145, t16x16 |  |
-| debug_tiles | conform | `--tile-columns 2 --tile-rows 1` | M5 | c1080 |  |
+| debug_tiles | conform | `--tile-columns 2 --tile-rows 1` | M5 | HD8: TelevisionClip_1080P-401e_horizontal_clip_2_k_8 |  |
 | debug_multiview2 | conform | `--num-views 2 --multiview-interleaved-input 1 --multiview-recon-interleaved 1` | M2,M5 | mv2_480 |  |

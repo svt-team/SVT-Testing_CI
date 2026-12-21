@@ -4,7 +4,7 @@
   python3 ci_jobs.py --mode nightly --label Ubuntu11 --matrix        # JSON list of the jobs, longest first
   python3 ci_jobs.py --mode nightly --label Ubuntu11 --part GOP_2 --out cases.txt   # the case ids of one job
 
-nightly / weekend: the cases of split_<mode>_4m/<host>.txt (host = supermicro<N-9> for label Ubuntu<N>).
+nightly / weekend: the cases of split_<mode>_4m/<host>.txt (one file per runner label).
 validate:          every case (the quick check runs all of them, 5 frames at M5, on one machine).
 The cut only depends on the files of this folder, so every job finds the same parts.
 """
@@ -17,7 +17,7 @@ PARTS = 12  # about this many jobs per machine; a group bigger than 1/PARTS of t
 def host_of(label):
     if not label.startswith("Ubuntu") or not label[6:].isdigit():
         sys.exit("label %s: want Ubuntu<N>" % label)
-    return "supermicro%d" % (int(label[6:]) - 9)
+    return label
 
 
 def parts(mode, label):
