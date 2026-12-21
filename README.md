@@ -51,9 +51,9 @@ the SVT-AV1 quick check is done (same machine).
 
 | Run | SVT-AV1 | SVT-AV2 |
 |---|---|---|
-| nightly | 223 GitLab nightly jobs on Ubuntu10, 11, 12, 14 + 3 Mac jobs, ~16 h | M2 + M5, 1128 cases on Ubuntu11-14, ~2 h |
-| weekend | 16 lanes on Ubuntu10, 11, 12, 14 + Mac, ~31 h | M0-M5, 3250 cases on Ubuntu11-14, ~10-25 h per machine |
-| quick | Cleanup, builds, 4 short lanes + Mac, ~1 h | every case at 5 frames and M5, accept/reject only, ~45 min |
+| nightly | 223 GitLab nightly jobs on Ubuntu10, 11, 12, 14 + 3 Mac jobs, ~16 h | M0-M5, 3250 cases on Ubuntu11-14, ~12 h per machine (with SVT-AV1: all done ~18 h) |
+| weekend | 16 lanes on Ubuntu10, 11, 12, 14 + Mac, ~31 h | M0-M5, 6369 cases (twice the clips per test) on Ubuntu11-14, ~24 h per machine (with SVT-AV1: all done ~45 h) |
+| quick | Cleanup, builds, 4 short lanes + Mac, ~1 h | every case of the nightly list at 5 frames and M5, accept/reject only, ~45 min |
 
 ## Layout
 

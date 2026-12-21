@@ -6,7 +6,7 @@ Writes
   split_<mode>_<N>m/<host>.txt case ids per machine, balanced by estimated cost, for N = 4 and 5 machines
   TESTS_<mode>.md              the test list for the team (generated from the same data)
 
-Every encode is 30 frames (multi-view: 30 time instants). Clips: the clips of the SVT-AV1 tests (av1_clips.tsv,
+Every encode is 30 frames (multi-view: 30 time instants; fewer when one encode would take more than 3 h). Clips: the clips of the SVT-AV1 tests (av1_clips.tsv,
 .yuv wrapped as y4m, no 4K), plus AV2-only special clips (4:2:2/4:4:4, multi-view, tiny sizes, ...). Checks:
   conform   encode OK, avmdec v1.0.0 output == encoder recon (bit-exact)
   r2r       6 identical encodes (same md5), run 1 also conform
@@ -20,13 +20,20 @@ import argparse, collections, hashlib, json, os, re, sys
 
 FRAMES = 30
 R2R_RUNS = 6
-# Two lists from the same definitions:
-#   weekend  every test at M0-M5 (MRS/MR left out)
-#   nightly  every test at M2 and M5
-MODES = {"weekend": [0, 1, 2, 3, 4, 5], "nightly": [2, 5]}
+# Two lists from the same definitions, both every test at M0-M5 (MRS/MR left out). They differ in how many clips a
+# test takes from the clip pools: CLIP_X times the clips of its list (the weekend takes about twice the nightly).
+# CLIP_X is set for ~12 h (nightly) and ~24 h (weekend) per machine with the time model below.
+MODES = {"weekend": [0, 1, 2, 3, 4, 5], "nightly": [0, 1, 2, 3, 4, 5]}
+CLIP_X = {"weekend": 2.2, "nightly": 1.0}
+TARGET_H = {"weekend": 24, "nightly": 12}
 P_CHEAP = [5]            # rejections: the preset does not matter
 HOSTS5 = ["Ubuntu10", "Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]   # runner labels
 HOSTS4 = ["Ubuntu11", "Ubuntu12", "Ubuntu13", "Ubuntu14"]               # Ubuntu10: SVT-AV1 only
+# A run of both encoders (0A0 / 1A0): each machine starts SVT-AV2 when its own SVT-AV1 jobs are done, after about
+# these hours (0A0 run of 2026-12-18, 1A0 run of 2026-12-19). split_<mode>_4m_after_av1/ gives the machines that
+# start late fewer cases, so all of them finish together; split_<mode>_4m/ (SVT-AV2 alone) is even.
+AV1_HOURS = {"nightly": {"Ubuntu11": 10.1, "Ubuntu12": 6.3, "Ubuntu13": 0.0, "Ubuntu14": 7.8},
+             "weekend": {"Ubuntu11": 23.4, "Ubuntu12": 33.4, "Ubuntu13": 0.0, "Ubuntu14": 25.6}}
 
 # ---------------------------------------------------------------------------
 # Clips: made by prep_clips.sh on every machine (30 frames each unless noted), w x h for the cost model
@@ -92,9 +99,18 @@ PAIR = ["@8", "@10"]                 # default: one 8-bit + one 10-bit clip up t
 ONE8 = ["@8"]
 PAIR_HD = ["@HD8", "@HD10"]          # one 8-bit + one 10-bit clip above 1280x720
 # wall time of a 30-frame 852x480 encode relative to M5, measured on Ubuntu12 with 30 jobs (M5 ~60 s, M0 ~30 min)
-PRESET_COST = {-2: 120.0, -1: 60.0, 0: 30.0, 1: 12.0, 2: 7.0, 3: 4.0, 4: 2.9, 5: 1.0}
-SEC_PER_COST = 60.0                  # one cost unit = one M5 852x480 encode = ~60 s of one job slot
+# Time model, calibrated on the 1A0 weekend run of 2026-12-19 (632 h of SVT-AV2 encodes, 4 machines):
+# cost = preset cost x clip size x frames x check x DEBUG_X (Debug build) x the test's factor in time_calib.json
+PRESET_COST = {-2: 100.0, -1: 50.0, 0: 25.5, 1: 10.9, 2: 5.1, 3: 2.7, 4: 1.8, 5: 1.0}
+SEC_PER_COST = 42.9                  # one cost unit = one M5 852x480 30-frame encode = ~43 s of one job slot
+DEBUG_X = 6.0
+SLOTS, USE = 30, 0.8                 # 30 encodes at a time per machine, busy ~80% of the time
+MAX_TASK_S = 3 * 3600                # a longer single encode gets fewer frames (at least MIN_FRAMES)
+MIN_FRAMES = 8
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "time_calib.json")) as _f:
+    CALIB = {k: v for k, v in json.load(_f).items() if not k.startswith("_")}
 ROT = collections.Counter()          # pool -> clips taken so far in this list
+GROW = [0.0, 1.0]                    # [carry, CLIP_X of the list being made]
 OFFSET = collections.Counter()       # pool -> where the rotation starts (seed x clips taken per list)
 
 CASES = []
@@ -117,9 +133,9 @@ def resolve(c):
 
 
 def case_timeout(p, debug):
-    """2 h; 4 h at M0 and below; Debug build: 24 h at M1 and below, 6 h otherwise."""
+    """2 h; 4 h at M0 and below; Debug build: 8 h at M1 and below, 6 h otherwise."""
     if debug:
-        return 86400 if (p is not None and p <= 1) else 21600
+        return 28800 if (p is not None and p <= 1) else 21600
     return 14400 if (p is not None and p <= 0) else 7200
 
 
@@ -129,8 +145,19 @@ def add(test, group, check, args, clips, presets, desc, variants=None, warn=None
     if test in TESTS:
         raise SystemExit("duplicate test " + test)
     spec = list(clips)
-    clips = [resolve(c) for c in clips]
+    if not debug and check != "reject" and any(c.startswith("@") for c in spec):
+        # a bigger clip set: CLIP_X times the clips (the extra ones are the next clips of the same pools)
+        want = GROW[0] + len(spec) * GROW[1]
+        n_clips = max(len(spec), int(want))
+        GROW[0] = want - n_clips
+        spec = [spec[i % len(spec)] for i in range(n_clips)]
+    clips = []
+    for c in spec:
+        r = resolve(c)
+        if r not in clips:            # a small pool can come round to the same clip
+            clips.append(r)
     n = 0
+    fx = CALIB.get(test, 1.0)
     for p in presets:
         for c in clips:
             cid = "%s__p%s__%s" % (test, ("m%d" % -p) if p is not None and p < 0 else p, c)
@@ -138,11 +165,16 @@ def add(test, group, check, args, clips, presets, desc, variants=None, warn=None
                 cid = "DBG_" + cid
             mult = {"r2r": runs or R2R_RUNS, "compare": len(variants or [1]) + 0.5, "multipass": 2.2}.get(check, 1.3)
             pc = PRESET_COST.get(p, 1.0) if p is not None else 1.0
-            cost = pc * clip_cost(c) * (frames / 30.0) * mult * (8.0 if debug else 1.0)
+            one = pc * clip_cost(c) * (frames / 30.0) * (DEBUG_X if debug else 1.0) * fx   # one encode
+            fr = frames
+            if one * SEC_PER_COST > MAX_TASK_S:
+                fr = max(MIN_FRAMES, int(frames * MAX_TASK_S / (one * SEC_PER_COST)))
+                one *= fr / float(frames)
+            cost = one * mult
             if check == "reject":
                 cost = 0.02
             CASES.append(dict(id=cid, test=test, group=group, check=check, preset=p, clip=c, args=args,
-                              variants=variants, warn=warn, frames=frames, debug=debug,
+                              variants=variants, warn=warn, frames=fr, debug=debug,
                               runs=runs or (R2R_RUNS if check == "r2r" else 1), cost=round(cost, 3),
                               timeout=timeout or case_timeout(p, debug)))
             n += 1
@@ -176,6 +208,7 @@ def define(mode, seed=0):
     del CASES[:]
     TESTS.clear()
     ROT.clear()
+    GROW[:] = [0.0, CLIP_X[mode]]
     P_ALL = P_FEAT = P_ONE = MODES[mode]
     EXPERIMENTAL = "experimental"
     NOT_SIGNALED = "not signaled"
@@ -480,9 +513,10 @@ def define(mode, seed=0):
 
 
 # ---------------------------------------------------------------------------
-def split(hosts):
-    """Longest-processing-time-first: sort by cost, give each case to the least-loaded host."""
-    load = {h: 0.0 for h in hosts}
+def split(hosts, start=None):
+    """Longest-processing-time-first: sort by cost, give each case to the least-loaded host.
+    start: hours each host is busy before its first case (SVT-AV1 in a run of both encoders)."""
+    load = {h: (start or {}).get(h, 0.0) * 3600 * SLOTS * USE / SEC_PER_COST for h in hosts}
     out = {h: [] for h in hosts}
     for c in sorted(CASES, key=lambda c: -c["cost"]):
         h = min(hosts, key=lambda x: load[x])
@@ -494,12 +528,16 @@ def split(hosts):
 def task_sec(c):
     """Estimated wall seconds of one task (one encode) of a case, in one job slot."""
     pc = PRESET_COST.get(c["preset"], 1.0) if c["preset"] is not None else 1.0
-    return pc * clip_cost(c["clip"]) * (c["frames"] / 30.0) * (8.0 if c["debug"] else 1.0) * SEC_PER_COST
+    return (pc * clip_cost(c["clip"]) * (c["frames"] / 30.0) * (DEBUG_X if c["debug"] else 1.0)
+            * CALIB.get(c["test"], 1.0) * SEC_PER_COST)
+
+
+def machine_hours(load):
+    return max(load.values()) * SEC_PER_COST / SLOTS / USE / 3600
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--jobs", type=int, default=30, help="jobs per machine, for the time estimate")
     ap.add_argument("--seed", type=int, default=0, help="shifts the clip rotation (the CI gives the run number)")
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
@@ -518,9 +556,17 @@ def main():
             for h, ids in out.items():
                 with open(os.path.join(d, h + ".txt"), "w", newline="\n") as f:
                     f.write("\n".join(ids) + "\n")
-            hours = max(load.values()) * SEC_PER_COST / args.jobs / 3600
-            print("%s, %d machines: ~%.1f h at %d jobs (cost per machine %s)" % (
-                mode, len(hosts), hours, args.jobs, ", ".join("%.0f" % l for l in load.values())))
+            print("%s, %d machines: ~%.1f h per machine (target %d h; cost per machine %s)" % (
+                mode, len(hosts), machine_hours(load), TARGET_H[mode], ", ".join("%.0f" % l for l in load.values())))
+        d = os.path.join(here, "split_%s_4m_after_av1" % mode)
+        os.makedirs(d, exist_ok=True)
+        out, load = split(HOSTS4, AV1_HOURS[mode])
+        for h, ids in out.items():
+            with open(os.path.join(d, h + ".txt"), "w", newline="\n") as f:
+                f.write("\n".join(ids) + "\n")
+        print("%s after SVT-AV1: every machine done ~%.1f h after the start (SVT-AV2 per machine: %s)" % (
+            mode, machine_hours(load), ", ".join("%s %.1f h" % (h, machine_hours({h: load[h]}) - AV1_HOURS[mode][h])
+                                                 for h in HOSTS4)))
         longest = max(CASES, key=task_sec)
         encodes = sum(c["runs"] if c["check"] == "r2r" else (len(c["variants"]) if c["variants"] else (2 if c["check"] == "multipass" else 1))
                       for c in CASES)
@@ -546,13 +592,15 @@ def write_md(here, encodes, mode):
     L.append("# SVT-AV2 stability run (%s list: %s)\n" % (mode, ", ".join(pname(p) for p in MODES[mode])))
     L.append("Encoder: SVT-AV2 master (built Release and Debug on each machine). Decoder: libavm `avmdec` v1.0.0 "
              "(the AV2 reference decoder; the same version SVT-AV2's own CI uses).\n")
-    L.append("Every encode is %d frames (multi-view: %d time instants), on 1 to 3 clips per test. The clips are the clips of the "
+    per = [len(t["clips"]) for t in TESTS.values()]
+    L.append("Every encode is %d frames (multi-view: %d time instants; fewer for the few encodes that would take more than 3 h), "
+             "on %d to %d clips per test. The clips are the clips of the "
              "SVT-AV1 tests (y4m; the SVT-AV1 .yuv clips are wrapped as y4m with the same pixels; 4K left out). They rotate from "
              "test to test through the pools below, and each run starts where the previous one stopped (the run number shifts the "
              "rotation), so the runs go through all of them. AV2-only special clips (4:2:2/4:4:4, multi-view, tiny sizes, ...) are "
              "made from SVT-AV1 clips. %d tests, %d cases, about %d encodes, split over the 4 SVT-AV2 machines (Ubuntu11-14). "
-             "The clip names below are those of the list with run number 0.\n"
-             % (FRAMES, FRAMES, len(TESTS), len(CASES), encodes))
+             "About %d h per machine. The clip names below are those of the list with run number 0.\n"
+             % (FRAMES, FRAMES, min(per), max(per), len(TESTS), len(CASES), encodes, TARGET_H[mode]))
     L.append("Base command: `svtav2 -i <clip> -b out.ivf -n 30 --progress 0 --preset <P> <options> -o recon.yuv`\n")
     L.append("## Checks\n")
     L.append("| Check | Pass when |\n|---|---|")
@@ -562,7 +610,7 @@ def write_md(here, encodes, mode):
     L.append("| reject | the encoder refuses the command line with an error: exit code 1-127, no crash signal, no bitstream |")
     L.append("| nocrash | conform, or a clean rejection: never a crash or a hang |")
     L.append("| multipass | `--pass 1` then `--pass 2` with the same `--stats` file; pass 2 conform |")
-    L.append("\nA crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 24 h at M0/M1), a decode error or a recon/decode mismatch fails any test. "
+    L.append("\nA crash (signal), a hang (timeout: 2 h; 4 h at M0; 6 h for the Debug build, 8 h at M0/M1), a decode error or a recon/decode mismatch fails any test. "
              "Some tests also require a warning in the encoder output (column Warn).\n")
     L.append("## Clips\n")
     L.append("| Pool | In a clip list | Clips |\n|---|---|---|")

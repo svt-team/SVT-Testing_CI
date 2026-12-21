@@ -5,7 +5,8 @@
   python3 ci_jobs.py --mode nightly --label Ubuntu11 --part GOP_2 --out cases.txt   # the case ids of one job
 
 nightly / weekend: the cases of split_<mode>_4m/<host>.txt (one file per runner label).
-validate:          every case (the quick check runs all of them, 5 frames at M5, on one machine).
+validate:          every case of the nightly list (the quick check, 5 frames at M5, on one machine).
+In a run of both encoders (SVT_AV2_AFTER_AV1=1) nightly / weekend take split_<mode>_4m_after_av1/<label>.txt.
 The cut only depends on the files of this folder, so every job finds the same parts.
 """
 import argparse, collections, json, math, os, sys
@@ -27,10 +28,18 @@ def parts(mode, label):
             c = json.loads(l)
             cases[c["id"]] = c
     if mode == "validate":
-        ids = list(cases)
+        # every case of the nightly list (every test; the weekend only adds clips)
+        ids = []
+        for h in sorted(os.listdir(os.path.join(HERE, "split_nightly_4m"))):
+            with open(os.path.join(HERE, "split_nightly_4m", h)) as f:
+                ids += [l.strip() for l in f if l.strip()]
+        pos = {c: k for k, c in enumerate(cases)}
+        ids.sort(key=pos.get)
         cost = {i: 1.0 for i in ids}          # validate: every case is one short M5 encode
     else:
-        path = os.path.join(HERE, "split_%s_4m" % mode, host_of(label) + ".txt")
+        # a run of both encoders (SVT_AV2_AFTER_AV1=1): the split that allows for each machine's SVT-AV1 time
+        sub = "split_%s_4m_after_av1" if os.environ.get("SVT_AV2_AFTER_AV1") == "1" else "split_%s_4m"
+        path = os.path.join(HERE, sub % mode, host_of(label) + ".txt")
         with open(path) as f:
             ids = [l.strip() for l in f if l.strip()]
         cost = {i: max(cases[i]["cost"], 0.02) for i in ids}

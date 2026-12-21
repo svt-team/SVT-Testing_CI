@@ -1733,6 +1733,7 @@ jobs:
     with:
       machine: Ubuntu11
       run: nightly
+      after_av1: true
 
   av2-prep-ubuntu12:
     name: SVT-AV2 prepare Ubuntu12
@@ -1750,6 +1751,7 @@ jobs:
     with:
       machine: Ubuntu12
       run: nightly
+      after_av1: true
 
   av2-prep-ubuntu13:
     name: SVT-AV2 prepare Ubuntu13
@@ -1767,6 +1769,7 @@ jobs:
     with:
       machine: Ubuntu13
       run: nightly
+      after_av1: true
 
   av2-prep-ubuntu14:
     name: SVT-AV2 prepare Ubuntu14
@@ -1784,3 +1787,4 @@ jobs:
     with:
       machine: Ubuntu14
       run: nightly
+      after_av1: true

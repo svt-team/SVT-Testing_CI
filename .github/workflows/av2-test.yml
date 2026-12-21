@@ -1,6 +1,6 @@
 # SVT-AV2 on one machine, part 2: the tests, one GitHub job per test group (big groups in parts, av2/ci_jobs.py),
 # 4 at a time on the machine's 4 runners, sharing its encode slots. Needs the binaries of av2-prep.yml.
-#   nightly:  M2 + M5, ~280 cases per machine      weekend: M0-M5, ~810 cases per machine
+#   nightly:  M0-M5, ~810 cases per machine (~12 h)      weekend: M0-M5, ~1590 cases per machine (~24 h)
 #   validate: every case at 5 frames and M5, accept/reject only (quick check, one machine)
 name: SVT-AV2 tests
 
@@ -15,6 +15,10 @@ on:
         description: nightly, weekend or validate
         type: string
         required: true
+      after_av1:
+        description: the machine runs SVT-AV1 first (0A0 / 1A0); takes the list that allows for it
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,6 +26,7 @@ permissions:
 env:
   AVM_TAG: v1.0.0
   SVT_LABEL: ${{ inputs.machine }}   # the machine in job summaries (runner label)
+  SVT_AV2_AFTER_AV1: ${{ inputs.after_av1 && '1' || '0' }}
   SVT_AV2_SEED: ${{ github.run_number }}   # shifts the clip rotation: each run takes the next SVT-AV1 clips
 
 jobs:
