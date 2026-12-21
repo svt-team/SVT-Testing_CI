@@ -95,7 +95,7 @@ def finished_times(workdir, since, cache):
 
 
 def key_of(comm, argv):
-    return (comm[:15], arg(argv, '--preset', '--enc-mode'), arg(argv, '-i'))
+    return (comm, arg(argv, '--preset', '--enc-mode'), arg(argv, '-i'))
 
 
 def procs(workdir):
@@ -103,7 +103,9 @@ def procs(workdir):
     for p in os.listdir('/proc'):
         if not p.isdigit():
             continue
-        comm = read('/proc/%s/comm' % p).strip()
+        # by program name: the encoder renames its main thread (comm is "svt-app-main")
+        argv = read('/proc/%s/cmdline' % p).split('\0')[:-1]
+        comm = os.path.basename(argv[0]) if argv else ''
         if comm not in NAMES:
             continue
         try:
@@ -112,8 +114,7 @@ def procs(workdir):
         except OSError:
             continue
         stat = read('/proc/%s/stat' % p)
-        argv = read('/proc/%s/cmdline' % p).split('\0')[:-1]
-        if stat and argv:
+        if stat:
             rest = stat[stat.rfind(')') + 2:].split()
             out[int(p)] = (comm, argv, cpu_ticks(stat), int(rest[19]) / HZ if len(rest) > 19 else None)
     return out
