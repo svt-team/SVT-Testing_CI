@@ -18,7 +18,7 @@ for t in git cmake make gcc g++ ninja nasm python3 flock md5sum; do
   if command -v $t >/dev/null; then row "$t" "$($t --version 2>&1 | head -1 | cut -c1-60)" OK
   else row "$t" "missing" FAIL; fi
 done
-for p in /home/inteladmin/stream/weekend_run_set /home/CI_Script/scripts/tools/ffmpeg; do
+for p in /home/svt_test/stream/weekend_run_set /home/CI_Script/scripts/tools/ffmpeg; do
   [ -e "$p" ] && row "clip library" "$p" OK || row "clip library" "$p missing" FAIL
 done
 mkdir -p "$CACHE/run-$ID/bin/rel" "$CACHE/run-$ID/bin/dbg"

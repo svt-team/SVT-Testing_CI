@@ -2,7 +2,7 @@
 # Makes the 30-frame test clips in $ROOT/clips from the CI clip library (read only).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")" && pwd)
-S=/home/inteladmin/stream/weekend_run_set
+S=/home/svt_test/stream/weekend_run_set
 FF=/home/CI_Script/scripts/tools/ffmpeg
 T="python3 $ROOT/y4mtool.py"
 C=$ROOT/clips

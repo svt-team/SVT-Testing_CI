@@ -49,7 +49,7 @@ jobs:
           rm -rf /home/Weekend_Script/bitstreams/
           rm -rf /home/CI_Script/bitstreams/
           rm -rf /dev/shm/bitstreams/*
-          rm -rf /home/inteladmin/stream/weekend_run_set/8bit/random_res
+          rm -rf /home/svt_test/stream/weekend_run_set/8bit/random_res
           [ ! -d /home/gitlab-runner/builds ] || find /home/gitlab-runner/builds -name "bitstreams" -type d -prune -exec rm -rf '{}' +
           [ ! -d /var/lib/gitlab-runner/builds ] || find /var/lib/gitlab-runner/builds -name "bitstreams" -type d -prune -exec rm -rf '{}' +
           find /home/gitlab-runner/actions-runner-*/_work -name "bitstreams" -type d -prune -exec rm -rf '{}' +
@@ -59,6 +59,9 @@ jobs:
           curl "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master" | cut -d '"' -f 40 | base64 -d > /home/CI_Script/PyIssueTracker.py
           chmod +x /home/CI_Script/PyFeaturesControl.py
           chmod +x /home/CI_Script/PyIssueTracker.py
+          # the clip library is /home/svt_test (the downloaded scripts still say /home/inteladmin)
+          sed -i 's#/home/inteladmin/#/home/svt_test/#g; s#/Users/inteladmin/#/Users/svt_test/#g' /home/CI_Script/PyFeaturesControl.py /home/CI_Script/PyIssueTracker.py
+          if grep -n inteladmin /home/CI_Script/PyFeaturesControl.py /home/CI_Script/PyIssueTracker.py; then echo "the test scripts still use /home/inteladmin"; exit 1; fi
       - name: Result
         if: ${{ always() }}
         run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (${{ matrix.machine }})" 
@@ -162,11 +165,14 @@ jobs:
           rm -rf /Users/Nightly_Script/bitstreams || true
           rm -rf /Users/Weekend_Script/bitstreams || true
           rm -rf /Users/CI_Script/bitstreams || true
-          rm -rf /Users/inteladmin/stream/weekend_run_set/8bit/random_res || true
+          rm -rf /Users/svt_test/stream/weekend_run_set/8bit/random_res || true
           mkdir -p /Users/CI_Script/bitstreams
           curl -sSLo /Users/CI_Script/PyFeaturesControl.py "https://gitlab.com/api/v4/projects/21956795/repository/files/.gitlab%2Fworkflows%2Fweekend-testing%2FPyFeaturesControl%2Epy/raw?ref=ci-build-testing"
           curl -sSLo /Users/CI_Script/PyIssueTracker.py "https://gitlab.com/api/v4/projects/21956795/repository/files/scripts%2Fdebug_testing%2FPyIssueTracker%2Epy?ref=master"
           chmod +x /Users/CI_Script/PyFeaturesControl.py /Users/CI_Script/PyIssueTracker.py
+          # the clip library is /Users/svt_test (the downloaded scripts still say /Users/inteladmin)
+          sed -i '' 's#/Users/inteladmin/#/Users/svt_test/#g; s#/home/inteladmin/#/home/svt_test/#g' /Users/CI_Script/PyFeaturesControl.py /Users/CI_Script/PyIssueTracker.py
+          if grep -n inteladmin /Users/CI_Script/PyFeaturesControl.py /Users/CI_Script/PyIssueTracker.py; then echo "the test scripts still use /Users/inteladmin"; exit 1; fi
       - name: Result
         if: ${{ always() }}
         run: bash ci/av1/job_result.sh "${{ job.status }}" "Cleanup (mac)" 
